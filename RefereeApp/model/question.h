@@ -9,9 +9,12 @@ using std::string;
 using std::vector;
 
 class Question : public QObject
-{
+{ 
     Q_OBJECT
 public:
+    explicit Question(QObject *parent = nullptr);
+
+
     /// \brief Constructs a new Question.
     /// \param questionString - the text of the question
     Question(string questionString);

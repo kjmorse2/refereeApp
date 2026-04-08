@@ -8,6 +8,7 @@ CONFIG += c++17
 
 SOURCES += \
     model/course.cpp \
+    model/explanation.cpp \
     model/module.cpp \
     model/question.cpp \
     model/topic.cpp \
@@ -16,6 +17,7 @@ SOURCES += \
 
 HEADERS += \
     model/course.h \
+    model/explanation.h \
     model/module.h \
     model/question.h \
     model/topic.h \
