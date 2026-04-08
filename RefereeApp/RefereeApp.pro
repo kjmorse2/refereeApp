@@ -12,6 +12,8 @@ SOURCES += \
     model/module.cpp \
     model/question.cpp \
     model/topic.cpp \
+    model/soccerfield.cpp \
+    view/soccerfieldwidget.cpp \
     view/mainwindow.cpp \
     main.cpp \
 
@@ -21,6 +23,8 @@ HEADERS += \
     model/module.h \
     model/question.h \
     model/topic.h \
+    model/soccerfield.h \
+    view/soccerfieldwidget.h \
     view/mainwindow.h \
 
 FORMS += \
