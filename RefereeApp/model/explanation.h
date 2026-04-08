@@ -13,7 +13,7 @@ public:
     explicit Explanation(QObject *parent = nullptr);
 
     /// \brief Constructs a new Explanation.
-    /// \param questionString - the text of the explanation
+    /// \param explanationString - the text of the explanation
     Explanation(string explanationString);
 
 signals:

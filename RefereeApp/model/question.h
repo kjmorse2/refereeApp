@@ -32,6 +32,11 @@ public:
     /// \return true if the index is that of the correct answer, false otherwise
     bool isCorrect(int index);
 
+    /// \brief Gets the answer choice at the given index.
+    /// \param index - the index of the desired answer choice in the list
+    /// \return the answer choice's text
+    string getAnswerChoice(int index);
+
 private:
     /// \brief The question itself.
     string questionString;
