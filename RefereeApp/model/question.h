@@ -19,11 +19,30 @@ public:
     /// \param questionString - the text of the question
     Question(string questionString);
 
-    /// \brief Adds a possible answer choice.
+    /// \brief Appends a possible answer choice.
     /// \param answerChoice - the text of the possible answer to add
     void addAnswerChoice(string answerChoice);
 
-    /// \brief Sets the correct answer choice.
+    /// \brief Removes the answer choice at the given index.
+    ///        The index must be within bounds of the list.
+    /// \param index - the index of the list to remove
+    void removeAnswerChoice(int index);
+
+    /// \brief Modifies the current answer at the given index with
+    ///        the given new answer choice text.
+    ///        The index must be within bounds of the list.
+    /// \param index - the index of the answer choice to modify
+    /// \param newAnswerChoice - the text of the new answer choice
+    void modifyAnswerChoice(int index, string newAnswerChoice);
+
+    /// \brief Gets the answer choice at the given index.
+    ///        The index must be within bounds of the list.
+    /// \param index - the index of the desired answer choice in the list
+    /// \return the answer choice's text, empty if index is outside of bounds
+    string getAnswerChoice(int index);
+
+    /// \brief Sets the correct answer choice to the given index.
+    ///        The index must be within bounds of the list.
     /// \param correctIndex - the index of the correct answer in the list
     void setCorrectAnswer(int correctIndex);
 
@@ -31,11 +50,6 @@ public:
     /// \param index - the index of the answer choice to check its correctness
     /// \return true if the index is that of the correct answer, false otherwise
     bool isCorrect(int index);
-
-    /// \brief Gets the answer choice at the given index.
-    /// \param index - the index of the desired answer choice in the list
-    /// \return the answer choice's text
-    string getAnswerChoice(int index);
 
 private:
     /// \brief The question itself.
