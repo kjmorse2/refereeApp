@@ -441,7 +441,7 @@ Fouls/Penalties:
                  <qlist>
                   <item>
                    <MClassMember>
-                    <uid>{1ce4a48a-6b90-4c91-ab25-9936c1ac20cb}</uid>
+                    <uid>{1553723f-2a5f-4f95-ac81-a83920eb80e7}</uid>
                     <type>1</type>
                     <declaration>Module[] modules</declaration>
                    </MClassMember>
