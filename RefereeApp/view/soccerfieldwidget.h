@@ -20,6 +20,7 @@ class SoccerFieldWidget : public QWidget
         void paintEvent(QPaintEvent *event) override;
     
     private:
+        ///\brief Snapshot of field data used for rendering
         SoccerField m_field;
 };
 
