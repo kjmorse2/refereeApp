@@ -43,3 +43,13 @@ std::vector<Player> SoccerField::getPlayers() const
     }
     return players;
 }
+
+std::pair<float, float> SoccerField::getBallPosition() const
+{
+    if (m_ballBody == nullptr)
+    {
+        return {0.5f, 0.5f};
+    }
+    b2Vec2 pos = m_ballBody->GetPosition();
+    return {pos.x / m_fieldWidth, pos.y / m_fieldHeight};
+}
