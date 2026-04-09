@@ -31,3 +31,15 @@ void SoccerField::setBallPosition(float x, float y)
     b2Body* body = m_world.CreateBody(&bodyDef);
     m_ballBody = body;
 }
+
+std::vector<Player> SoccerField::getPlayers() const
+{
+    std::vector<Player> players = m_players;
+    for (int i = 0; i < (int)m_playerBodies.size(); i++)
+    {
+        b2Vec2 pos = m_playerBodies[i]->GetPosition();
+        players[i].x = pos.x / m_fieldWidth;
+        players[i].y = pos.y / m_fieldHeight;
+    }
+    return players;
+}
