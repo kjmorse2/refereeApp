@@ -2,14 +2,13 @@
 #include <QJsonArray>
 
 Module::Module(QObject *parent)
-    : QObject{parent}, score(0.0)
+    : QObject{parent}
 {}
 
 Module::Module(const QJsonObject& json, QObject *parent)
     : QObject{parent}
 {
     title = json["title"].toString();
-    score = json["score"].toDouble();
 
     QJsonArray topicsArray = json["topics"].toArray();
     for (int i = 0; i < topicsArray.size(); ++i) {
@@ -23,10 +22,23 @@ void Module::addTopic(Topic* topic)
     topics.push_back(topic);
 }
 
-QString Module::getTitle(){
+QString Module::getTitle() const
+{
     return title;
 }
 
-double Module::getScore(){
-    return score;
+Topic* Module::getTopic(int index) const
+{
+    Q_ASSERT(index >= 0 && index < topics.size());
+    return topics[index];
+}
+
+const vector<Topic*>& Module::getTopics() const
+{
+    return topics;
+}
+
+int Module::getTopicCount() const
+{
+    return static_cast<int>(topics.size());
 }

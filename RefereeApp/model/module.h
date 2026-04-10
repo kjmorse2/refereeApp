@@ -14,7 +14,6 @@ class Module : public QObject
     Q_OBJECT
 private:
     QString title;
-    double score;
     vector<Topic*> topics;
 
 public:
@@ -25,13 +24,13 @@ public:
 
     void addTopic(Topic* topic);
 
-    /// \brief returns the title of the module.
-    /// \return QString respresenting the title.
-    QString getTitle();
+    QString getTitle() const;
 
-    /// \brief returns the score the user has for this module.
-    /// \return returns a double representing the score.
-    double getScore();
+    Topic* getTopic(int index) const;
+
+    const vector<Topic*>& getTopics() const;
+
+    int getTopicCount() const;
 
 signals:
 };
