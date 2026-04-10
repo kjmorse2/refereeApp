@@ -42,3 +42,8 @@ int Module::getTopicCount() const
 {
     return static_cast<int>(topics.size());
 }
+
+double Module::getScore() const
+{
+    return score;
+}

@@ -14,6 +14,7 @@ class Module : public QObject
     Q_OBJECT
 private:
     QString title;
+    double score;
     vector<Topic*> topics;
 
 public:
@@ -31,6 +32,8 @@ public:
     const vector<Topic*>& getTopics() const;
 
     int getTopicCount() const;
+
+    double getScore() const;
 
 signals:
 };

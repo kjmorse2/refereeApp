@@ -61,8 +61,7 @@ ModuleOverviewScreen::ModuleOverviewScreen(QVector<Module*> &modules, QWidget *p
         auto *selectBtn = new QPushButton("Start", card);
         selectBtn->setFixedSize(80, 36);
         selectBtn->setProperty("moduleIndex", i);
-        connect(selectBtn, &QPushButton::clicked, this, [this, i]() {
-            emit moduleSelected(i);
+        connect(selectBtn, &QPushButton::clicked, this, [this, i]() {emit moduleSelected(i);
         });
 
         cardLayout->addWidget(badge);
