@@ -25,6 +25,14 @@ public:
 
     void addTopic(Topic* topic);
 
+    /// \brief returns the title of the module.
+    /// \return QString respresenting the title.
+    QString getTitle();
+
+    /// \brief returns the score the user has for this module.
+    /// \return returns a double representing the score.
+    double getScore();
+
 signals:
 };
 

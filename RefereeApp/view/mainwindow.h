@@ -1,23 +1,27 @@
-#ifndef MAINWINDOW_H
-#define MAINWINDOW_H
-
+#pragma once
 #include <QMainWindow>
+#include <QStackedWidget>
+#include <QVector>
+#include "../model/course.h"
 
-QT_BEGIN_NAMESPACE
-namespace Ui {
-class MainWindow;
-}
-QT_END_NAMESPACE
+class StartScreen;
+class ModuleOverviewScreen;
 
-class MainWindow : public QMainWindow
-{
+class MainWindow : public QMainWindow {
     Q_OBJECT
 
 public:
     explicit MainWindow(QWidget *parent = nullptr);
-    ~MainWindow() override;
+
+private slots:
+    void showModuleOverview();
+    void onModuleSelected(int moduleIndex);
 
 private:
-    Ui::MainWindow *ui;
+    QStackedWidget       *m_stack;
+    StartScreen          *m_startScreen;
+    ModuleOverviewScreen *m_moduleOverview;
+    QVector<Module*>       m_modules;
+
+    void buildModuleData();
 };
-#endif // MAINWINDOW_H

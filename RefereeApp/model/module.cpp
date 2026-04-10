@@ -22,3 +22,11 @@ void Module::addTopic(Topic* topic)
     topic->setParent(this);
     topics.push_back(topic);
 }
+
+QString Module::getTitle(){
+    return title;
+}
+
+double Module::getScore(){
+    return score;
+}

@@ -59,9 +59,11 @@ SOURCES += \
     model/question.cpp \
     model/topic.cpp \
     model/soccerfield.cpp \
+    view/moduleoverviewscreen.cpp \
     view/soccerfieldwidget.cpp \
     view/mainwindow.cpp \
     main.cpp \
+    view/startscreen.cpp
 
 HEADERS += \
     Box2D/Box2D.h \
@@ -119,6 +121,8 @@ HEADERS += \
     model/soccerfield.h \
     view/soccerfieldwidget.h \
     view/mainwindow.h \
+    view/startscreen.h \
+    view/moduleoverviewscreen.h \
 
 FORMS += \
     ui/mainwindow.ui \
