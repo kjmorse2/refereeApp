@@ -1,0 +1,3 @@
+https://ai-fodder.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiMWFiZGM3MTUzMjg3NDRmMTk5Zjk3ZjJlYWNjYjZmZmIiLCJwIjoiaiJ9
+
+None of us had access to create a new GitHub project, so for now we have provided a link to our Jira board above, which contains the progress board, sprint & product backlog, and user stories.
