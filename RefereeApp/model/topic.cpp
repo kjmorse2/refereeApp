@@ -21,3 +21,11 @@ bool Topic::passed()
 {
     return bestAccuracy >= requiredAccuracy;
 }
+
+double Topic::getBestAccuracy() const{
+    return bestAccuracy;
+}
+
+QString Topic::getTitle() const{
+    return title;
+}

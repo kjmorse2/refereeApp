@@ -47,7 +47,7 @@ ModuleOverviewScreen::ModuleOverviewScreen(QVector<Module*> &modules, QWidget *p
         tFont.setBold(true);
         titleLabel->setFont(tFont);
 
-        QString score = score.fromStdString(std::to_string(mod->getScore()));
+        QString score = QString::fromStdString(std::to_string(mod->getScore()));
         auto *descLabel = new QLabel(score, card);
         descLabel->setWordWrap(true);
         QFont dFont = descLabel->font();

@@ -34,6 +34,14 @@ public:
     /// \return boolean representing if the user has passed the topic.
     bool passed();
 
+    /// \brief returns the user's best score.
+    /// \return returns the best score in double format.
+    double getBestAccuracy() const;
+
+    /// \brief returns the title of this topic.
+    /// \return returns the title as a QString.
+    QString getTitle() const;
+
 signals:
 };
 

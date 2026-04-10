@@ -63,7 +63,8 @@ SOURCES += \
     view/soccerfieldwidget.cpp \
     view/mainwindow.cpp \
     main.cpp \
-    view/startscreen.cpp
+    view/startscreen.cpp \
+    view/topicoverviewscreen.cpp
 
 HEADERS += \
     Box2D/Box2D.h \
@@ -123,6 +124,7 @@ HEADERS += \
     view/mainwindow.h \
     view/startscreen.h \
     view/moduleoverviewscreen.h \
+    view/topicoverviewscreen.h \
 
 FORMS += \
     ui/mainwindow.ui \
