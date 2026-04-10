@@ -14,7 +14,6 @@ class Module : public QObject
     Q_OBJECT
 private:
     QString title;
-    double score;
     vector<Topic*> topics;
 
 public:
@@ -24,6 +23,14 @@ public:
     Module(const QJsonObject& json, QObject *parent = nullptr);
 
     void addTopic(Topic* topic);
+
+    QString getTitle() const;
+
+    Topic* getTopic(int index) const;
+
+    const vector<Topic*>& getTopics() const;
+
+    int getTopicCount() const;
 
 signals:
 };
