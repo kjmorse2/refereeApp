@@ -3,8 +3,12 @@
 
 #include <QObject>
 #include <vector>
+#include <QString>
+#include <QJsonObject>
 #include "explanation.h"
 #include "question.h"
+
+using std::vector;
 
 class Topic : public QObject
 {
@@ -12,21 +16,33 @@ class Topic : public QObject
 
 private:
     // member variables
-    Explanation explanation; // TODO: should this be a list?
+    Explanation* explanation; // TODO: should this be a list?
     vector<Question> questions; // list of questions contained for the topic
     bool topicPassed = false; // indicates if the user has passed the topic
     int score; // score for the topic
     const double requiredScore = .8; // score percentage needed to pass a topic
+    QString title;
 
     // methods
 
 
 public:
     explicit Topic(QObject *parent = nullptr);
+    
+    /// \brief Constructs a Topic from a JSON object.
+    Topic(const QJsonObject& json, QObject *parent = nullptr);
 
     /// \brief returns if the user has passed this topic.
     /// \return boolean representing if the user has passed the topic.
     bool passed();
+
+    /// \brief returns the user's best score.
+    /// \return returns the best score in double format.
+    double getBestAccuracy() const;
+
+    /// \brief returns the title of this topic.
+    /// \return returns the title as a QString.
+    QString getTitle() const;
 
 signals:
     /// \brief returns if the user has passed this topic.

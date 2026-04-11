@@ -2,19 +2,20 @@
 #define EXPLANATION_H
 
 #include <QObject>
-#include <string>
-
-using std::string;
+#include <QStringList>
+#include <QJsonArray>
 
 class Explanation : public QObject
 {
     Q_OBJECT
+private:
+    QStringList textStrings;
 public:
     explicit Explanation(QObject *parent = nullptr);
 
-    /// \brief Constructs a new Explanation.
-    /// \param explanationString - the text of the explanation
-    Explanation(string explanationString);
+    /// \brief Constructs a new Explanation from a JSON array.
+    /// \param json - the JSON array containing the text of the explanation
+    Explanation(const QJsonArray& json, QObject *parent = nullptr);
 
 signals:
 };

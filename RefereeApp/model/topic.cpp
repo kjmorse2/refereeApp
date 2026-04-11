@@ -1,7 +1,14 @@
 #include "topic.h"
+#include <QJsonArray>
 
-Topic::Topic(QObject *parent)
-    : QObject{parent}{}
+Topic::Topic(const QJsonObject& json, QObject *parent)
+    : QObject{parent}
+{
+    title = json["title"].toString();
+    explanation = new Explanation(json["explanations"].toArray(), this);
+    
+    // Future: Parse questions array here if present
+}
 
 bool Topic::passed() {
     return this->topicPassed;
@@ -14,4 +21,8 @@ void Topic::updateScore(int score) {
     if(percentage >= this->requiredScore)
         this->topicPassed = true;
     emit userPassedTopic(this);
+}
+
+QString Topic::getTitle() const{
+    return title;
 }

@@ -5,6 +5,10 @@
 using std::string;
 using std::vector;
 
+Question::Question(QObject *parent) : QObject(parent), correctAnswer(0)
+{
+}
+
 Question::Question(string questionString):
     questionString(questionString),
     correctAnswer(0)
