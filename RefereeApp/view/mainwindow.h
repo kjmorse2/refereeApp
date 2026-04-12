@@ -1,7 +1,6 @@
 #pragma once
 #include <QMainWindow>
 #include <QStackedWidget>
-#include <QVector>
 #include "../model/course.h"
 
 class StartScreen;
@@ -22,17 +21,8 @@ private slots:
 private:
     QStackedWidget *m_stack;
     StartScreen *m_startScreen;
-
     ModuleOverviewScreen *m_moduleOverview;
-    QVector<Module*> m_modules;
+    QVector<TopicOverviewScreen*> m_topicOverviews;
 
-    TopicOverviewScreen *m_topic1Overview;
-    TopicOverviewScreen *m_topic2Overview;
-    TopicOverviewScreen *m_topic3Overview;
-    QVector<Topic*> m_topics1;
-    QVector<Topic*> m_topics2;
-    QVector<Topic*> m_topics3;
-
-    void buildModuleData();
-    void buildTopicData();
+    Course *m_course;
 };

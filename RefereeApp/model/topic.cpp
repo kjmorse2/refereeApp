@@ -1,8 +1,12 @@
 #include "topic.h"
 #include <QJsonArray>
 
+Topic::Topic(QObject *parent)
+    : QObject{parent}, explanation(nullptr), score(0)
+{}
+
 Topic::Topic(const QJsonObject& json, QObject *parent)
-    : QObject{parent}
+    : QObject{parent}, score(0)
 {
     title = json["title"].toString();
     explanation = new Explanation(json["explanations"].toArray(), this);
@@ -10,7 +14,7 @@ Topic::Topic(const QJsonObject& json, QObject *parent)
     // Future: Parse questions array here if present
 }
 
-bool Topic::passed() {
+bool Topic::passed() const {
     return this->topicPassed;
 }
 
@@ -25,4 +29,10 @@ void Topic::updateScore(int score) {
 
 QString Topic::getTitle() const{
     return title;
+}
+
+double Topic::getBestAccuracy() const{
+    if (questions.empty())
+        return 0.0;
+    return static_cast<double>(score) / static_cast<double>(questions.size());
 }

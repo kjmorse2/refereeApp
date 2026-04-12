@@ -5,7 +5,8 @@
 #include <QLabel>
 #include <QPushButton>
 
-ModuleOverviewScreen::ModuleOverviewScreen(QVector<Module*> &modules, QWidget *parent) : QWidget(parent)
+ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
+    : QWidget(parent), m_course(course)
 {
     auto *outerLayout = new QVBoxLayout(this);
     outerLayout->setAlignment(Qt::AlignCenter);
@@ -19,13 +20,25 @@ ModuleOverviewScreen::ModuleOverviewScreen(QVector<Module*> &modules, QWidget *p
     heading->setFont(hFont);
     outerLayout->addWidget(heading);
 
+    const auto& modules = m_course->getModules();
+
     // One card-style button per module
-    for (int i = 0; i < modules.size(); ++i) {
-        Module *&mod = modules[i];
+    for (int i = 0; i < static_cast<int>(modules.size()); ++i) {
+        Module *mod = modules[i];
+
+        // Lock logic: module 0 always unlocked, module N unlocked iff module N-1 completed
+        bool unlocked = (i == 0) || modules[i - 1]->isCompleted();
 
         auto *card = new QWidget(this);
         card->setFixedWidth(480);
-        card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; " "background: palette(base); padding: 12px; }");
+
+        if (unlocked) {
+            card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
+                                "background: palette(base); padding: 12px; }");
+        } else {
+            card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
+                                "background: #e9ecef; padding: 12px; }");
+        }
 
         auto *cardLayout = new QHBoxLayout(card);
         cardLayout->setContentsMargins(16, 16, 16, 16);
@@ -35,7 +48,17 @@ ModuleOverviewScreen::ModuleOverviewScreen(QVector<Module*> &modules, QWidget *p
         auto *badge = new QLabel(QString::number(i + 1), card);
         badge->setFixedSize(40, 40);
         badge->setAlignment(Qt::AlignCenter);
-        badge->setStyleSheet("QLabel { background: #2c7be5; color: white; " "border-radius: 20px; font-weight: bold; font-size: 16px; " "border: none; padding: 0; }");
+
+        if (unlocked) {
+            badge->setStyleSheet("QLabel { background: #2c7be5; color: white; "
+                                 "border-radius: 20px; font-weight: bold; font-size: 16px; "
+                                 "border: none; padding: 0; }");
+        } else {
+            badge->setText(QStringLiteral("\xF0\x9F\x94\x92")); // lock emoji
+            badge->setStyleSheet("QLabel { background: #adb5bd; color: white; "
+                                 "border-radius: 20px; font-weight: bold; font-size: 16px; "
+                                 "border: none; padding: 0; }");
+        }
 
         // Text area
         auto *textLayout = new QVBoxLayout();
@@ -47,12 +70,23 @@ ModuleOverviewScreen::ModuleOverviewScreen(QVector<Module*> &modules, QWidget *p
         tFont.setBold(true);
         titleLabel->setFont(tFont);
 
-        QString score = QString::fromStdString(std::to_string(mod->getScore()));
-        auto *descLabel = new QLabel(score, card);
+        auto *descLabel = new QLabel(card);
         descLabel->setWordWrap(true);
         QFont dFont = descLabel->font();
         dFont.setPointSize(11);
         descLabel->setFont(dFont);
+
+        if (unlocked) {
+            QString score = QString::fromStdString(std::to_string(mod->getScore()));
+            descLabel->setText(score);
+        } else {
+            descLabel->setText("Locked");
+            descLabel->setStyleSheet("QLabel { color: #6c757d; border: none; }");
+        }
+
+        if (!unlocked) {
+            titleLabel->setStyleSheet("QLabel { color: #6c757d; border: none; }");
+        }
 
         textLayout->addWidget(titleLabel);
         textLayout->addWidget(descLabel);
@@ -60,8 +94,14 @@ ModuleOverviewScreen::ModuleOverviewScreen(QVector<Module*> &modules, QWidget *p
         // Select button
         auto *selectBtn = new QPushButton("Start", card);
         selectBtn->setFixedSize(80, 36);
-        selectBtn->setProperty("moduleIndex", i);
-        connect(selectBtn, &QPushButton::clicked, this, [this, i]() {emit moduleSelected(i);
+        selectBtn->setEnabled(unlocked);
+
+        if (!unlocked) {
+            selectBtn->setStyleSheet("QPushButton { background: #cccccc; color: #888888; }");
+        }
+
+        connect(selectBtn, &QPushButton::clicked, this, [this, i]() {
+            emit moduleSelected(i);
         });
 
         cardLayout->addWidget(badge);

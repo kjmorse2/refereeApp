@@ -35,6 +35,8 @@ public:
 
     double getScore() const;
 
+    bool isCompleted() const;
+
 public slots: // ** My current plan is that if a user tries to select a module that isn't unlocked yet, we just do nothing. **
     /// \brief when a user selects a module from the view, this slot is called. It will emit a signal to update the view if
     ///     the module is unlocked.

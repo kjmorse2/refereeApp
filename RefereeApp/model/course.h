@@ -21,6 +21,10 @@ public:
     /// \brief Loads a course from a JSON file.
     Course(const QString& jsonFilePath, QObject* parent = nullptr);
 
+    const vector<Module*>& getModules() const;
+    Module* getModule(int index) const;
+    int getModuleCount() const;
+
 signals:
 };
 

@@ -47,3 +47,20 @@ double Module::getScore() const
 {
     return score;
 }
+
+bool Module::isCompleted() const
+{
+    if (topics.empty())
+        return false;
+    for (const Topic* t : topics) {
+        if (!t->passed())
+            return false;
+    }
+    return true;
+}
+
+void Module::moduleSelected()
+{
+    // Check if unlocked before emitting
+    emit validModuleSelected();
+}

@@ -34,3 +34,19 @@ Course::Course(const QString& jsonFilePath, QObject* parent)
         }
     }
 }
+
+const vector<Module*>& Course::getModules() const
+{
+    return modules;
+}
+
+Module* Course::getModule(int index) const
+{
+    Q_ASSERT(index >= 0 && index < static_cast<int>(modules.size()));
+    return modules[index];
+}
+
+int Course::getModuleCount() const
+{
+    return static_cast<int>(modules.size());
+}

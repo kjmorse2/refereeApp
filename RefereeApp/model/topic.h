@@ -34,7 +34,7 @@ public:
 
     /// \brief returns if the user has passed this topic.
     /// \return boolean representing if the user has passed the topic.
-    bool passed();
+    bool passed() const;
 
     /// \brief returns the user's best score.
     /// \return returns the best score in double format.
