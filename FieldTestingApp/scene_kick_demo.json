@@ -1,0 +1,19 @@
+{
+  "boundaryMode": "open",
+  "ball": {
+    "position": { "x": 52.0, "y": 16.9 },
+    "velocity": { "x": 0.0, "y": -7.8 }
+  },
+  "players": [
+    {
+      "team": "home",
+      "position": { "x": 52.0, "y": 18.0 },
+      "velocity": { "x": 0.0, "y": 0.0 }
+    },
+    {
+      "team": "away",
+      "position": { "x": 52.0, "y": 8.3 },
+      "velocity": { "x": 0.0, "y": 0.0 }
+    }
+  ]
+}
