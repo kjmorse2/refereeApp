@@ -59,7 +59,6 @@ SOURCES += \
     model/question.cpp \
     model/topic.cpp \
     model/soccerfield.cpp \
-    view/Explanationscreen.cpp \
     view/explanationscreen.cpp \
     view/moduleoverviewscreen.cpp \
     view/soccerfieldwidget.cpp \
@@ -122,7 +121,6 @@ HEADERS += \
     model/question.h \
     model/topic.h \
     model/soccerfield.h \
-    view/Explanationscreen.h \
     view/explanationscreen.h \
     view/soccerfieldwidget.h \
     view/mainwindow.h \
