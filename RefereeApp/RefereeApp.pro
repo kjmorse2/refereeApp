@@ -61,6 +61,7 @@ SOURCES += \
     model/soccerfield.cpp \
     view/explanationscreen.cpp \
     view/moduleoverviewscreen.cpp \
+    view/questionscreen.cpp \
     view/soccerfieldwidget.cpp \
     view/mainwindow.cpp \
     main.cpp \
