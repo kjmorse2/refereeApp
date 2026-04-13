@@ -1,23 +1,23 @@
 #include "question.h"
-#include <string>
+#include <QString>
 #include <vector>
 
-using std::string;
 using std::vector;
 
 Question::Question(QObject *parent) : QObject(parent), correctAnswer(0)
 {
 }
 
-Question::Question(string questionString):
+Question::Question(QString questionString, QObject *parent):
+    QObject{parent},
     questionString(questionString),
     correctAnswer(0)
 {
 }
 
-void Question::addAnswerChoice(string answerString)
+void Question::addAnswerChoice(QString answerChoice)
 {
-    answerChoices.push_back(answerString);
+    answerChoices.push_back(answerChoice);
 }
 
 void Question::removeAnswerChoice(int index)
@@ -26,13 +26,13 @@ void Question::removeAnswerChoice(int index)
         answerChoices.erase(answerChoices.begin() + index);
 }
 
-void Question::modifyAnswerChoice(int index, string newAnswerChoice)
+void Question::modifyAnswerChoice(int index, QString newAnswerChoice)
 {
     if(index >= 0 && (size_t)index < answerChoices.size())
         answerChoices[index] = newAnswerChoice;
 }
 
-string Question::getAnswerChoice(int index)
+QString Question::getAnswerChoice(int index)
 {
     if(index >= 0 && (size_t)index < answerChoices.size())
         return answerChoices.at(index);

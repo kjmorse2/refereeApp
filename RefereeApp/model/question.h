@@ -3,9 +3,8 @@
 
 #include <QObject>
 #include <vector>
-#include <string>
+#include <QString>
 
-using std::string;
 using std::vector;
 
 class Question : public QObject
@@ -17,11 +16,11 @@ public:
 
     /// \brief Constructs a new Question.
     /// \param questionString - the text of the question
-    Question(string questionString);
+    Question(QString questionString, QObject *parent = nullptr);
 
     /// \brief Appends a possible answer choice.
     /// \param answerChoice - the text of the possible answer to add
-    void addAnswerChoice(string answerChoice);
+    void addAnswerChoice(QString answerChoice);
 
     /// \brief Removes the answer choice at the given index.
     ///        The index must be within bounds of the list.
@@ -33,13 +32,13 @@ public:
     ///        The index must be within bounds of the list.
     /// \param index - the index of the answer choice to modify
     /// \param newAnswerChoice - the text of the new answer choice
-    void modifyAnswerChoice(int index, string newAnswerChoice);
+    void modifyAnswerChoice(int index, QString newAnswerChoice);
 
     /// \brief Gets the answer choice at the given index.
     ///        The index must be within bounds of the list.
     /// \param index - the index of the desired answer choice in the list
     /// \return the answer choice's text, empty if index is outside of bounds
-    string getAnswerChoice(int index);
+    QString getAnswerChoice(int index);
 
     /// \brief Sets the correct answer choice to the given index.
     ///        The index must be within bounds of the list.
@@ -53,10 +52,10 @@ public:
 
 private:
     /// \brief The question itself.
-    string questionString;
+    QString questionString;
 
     /// \brief The list of possible answer choices.
-    vector<string> answerChoices;
+    vector<QString> answerChoices;
 
     /// \brief The index of the correct answer choice.
     int correctAnswer;
