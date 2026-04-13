@@ -123,6 +123,7 @@ HEADERS += \
     model/topic.h \
     model/soccerfield.h \
     view/explanationscreen.h \
+    view/questionscreen.h \
     view/soccerfieldwidget.h \
     view/mainwindow.h \
     view/startscreen.h \
