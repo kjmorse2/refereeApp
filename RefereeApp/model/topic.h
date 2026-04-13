@@ -17,7 +17,7 @@ class Topic : public QObject
 private:
     // member variables
     Explanation* explanation; // TODO: should this be a list?
-    vector<Question> questions; // list of questions contained for the topic
+    vector<Question*> questions; // list of questions contained for the topic
     bool topicPassed = false; // indicates if the user has passed the topic
     int score; // score for the topic
     const double requiredScore = .8; // score percentage needed to pass a topic
@@ -47,6 +47,14 @@ public:
     /// \brief Returns the explanation for this topic.
     /// \return pointer to the Explanation object.
     Explanation* getExplanation() const;
+
+    /// \brief Returns the questions for this topic.
+    /// \return reference to the list of Questions for this topic.
+    const vector<Question*>& getQuestions() const;
+
+    /// \brief Returns the number of questions for this topic.
+    /// \return the number of questions for this topic
+    int getQuestionCount() const;
 
 signals:
     /// \brief returns if the user has passed this topic.

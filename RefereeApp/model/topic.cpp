@@ -41,3 +41,13 @@ Explanation* Topic::getExplanation() const
 {
     return explanation;
 }
+
+const vector<Question*>& Topic::getQuestions() const
+{
+    return questions;
+}
+
+int Topic::getQuestionCount() const
+{
+    return static_cast<int>(questions.size());
+}
