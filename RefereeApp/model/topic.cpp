@@ -36,3 +36,8 @@ double Topic::getBestAccuracy() const{
         return 0.0;
     return static_cast<double>(score) / static_cast<double>(questions.size());
 }
+
+Explanation* Topic::getExplanation() const
+{
+    return explanation;
+}

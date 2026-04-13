@@ -17,6 +17,10 @@ public:
     /// \param json - the JSON array containing the text of the explanation
     Explanation(const QJsonArray& json, QObject *parent = nullptr);
 
+    QString getText(int index) const;
+
+    int getCount() const;
+
 signals:
 };
 

@@ -12,3 +12,13 @@ Explanation::Explanation(const QJsonArray& json, QObject *parent)
         textStrings.append(val.toString());
     }
 }
+
+QString Explanation::getText(int index) const
+{
+    return textStrings[index];
+}
+
+int Explanation::getCount() const
+{
+    return textStrings.count();
+}

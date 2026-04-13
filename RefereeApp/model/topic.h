@@ -44,6 +44,10 @@ public:
     /// \return returns the title as a QString.
     QString getTitle() const;
 
+    /// \brief Returns the explanation for this topic.
+    /// \return pointer to the Explanation object.
+    Explanation* getExplanation() const;
+
 signals:
     /// \brief returns if the user has passed this topic.
     void userPassedTopic(Topic* topic);
