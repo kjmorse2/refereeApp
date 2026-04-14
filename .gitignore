@@ -1,4 +1,14 @@
 ### C++ template
+# Broad build-output ignores (all subdirectories)
+**/build/
+**/build-*/
+**/.qmake.stash
+**/Desktop-*/
+**/cmake-build-*/
+
+# Known local binaries
+FieldTestingApp/FieldTestingApp
+
 # Prerequisites
 *.d
 
