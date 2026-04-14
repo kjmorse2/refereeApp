@@ -48,9 +48,10 @@ public:
     /// \return pointer to the Explanation object.
     Explanation* getExplanation() const;
 
-    /// \brief Returns the questions for this topic.
-    /// \return reference to the list of Questions for this topic.
-    const vector<Question*>& getQuestions() const;
+    /// \brief Returns the Question at the given index.
+    /// \param index - the index of the Question
+    /// \return pointer to the Question stored at the given index
+    Question* getQuestion(int index) const;
 
     /// \brief Returns the number of questions for this topic.
     /// \return the number of questions for this topic
@@ -60,10 +61,19 @@ signals:
     /// \brief returns if the user has passed this topic.
     void userPassedTopic(Topic* topic);
 
+    /// \brief Emitted when a Question's answer choice validity was checked.
+    /// /param isCorrect - true if answer choice was correct, false if not
+    void answerValidityChecked(bool isCorrect);
+
 public slots:
     /// \brief returns if the user has passed this topic.
     /// \param score to update the topic to.
     void updateScore(int score);
+
+    /// \brief Checks if the answer chosen for the given Question was correct or not.
+    /// \param currentQuestionIndex - the index of the current Question
+    /// \param answerChoiceIndex - the index of the answer chosen
+    void checkAnswerChoice(int currentQuestionIndex, int answerChoiceIndex);
 };
 
 #endif // TOPIC_H

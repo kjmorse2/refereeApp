@@ -42,12 +42,17 @@ Explanation* Topic::getExplanation() const
     return explanation;
 }
 
-const vector<Question*>& Topic::getQuestions() const
+Question* Topic::getQuestion(int index) const
 {
-    return questions;
+    return questions[index];
 }
 
 int Topic::getQuestionCount() const
 {
     return static_cast<int>(questions.size());
+}
+
+void Topic::checkAnswerChoice(int currentQuestionIndex, int answerChoiceIndex)
+{
+    emit answerValidityChecked(questions[currentQuestionIndex]->isCorrect(answerChoiceIndex));
 }
