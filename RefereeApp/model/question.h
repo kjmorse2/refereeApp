@@ -18,6 +18,10 @@ public:
     /// \param questionString - the text of the question
     Question(QString questionString, QObject *parent = nullptr);
 
+    /// \brief Returns the text of this Question.
+    /// \return the text of this Question as a string
+    QString getQuestionText();
+
     /// \brief Appends a possible answer choice.
     /// \param answerChoice - the text of the possible answer to add
     void addAnswerChoice(QString answerChoice);

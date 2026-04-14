@@ -15,6 +15,11 @@ Question::Question(QString questionString, QObject *parent):
 {
 }
 
+QString Question::getQuestionText()
+{
+    return questionString;
+}
+
 void Question::addAnswerChoice(QString answerChoice)
 {
     answerChoices.push_back(answerChoice);
