@@ -13,4 +13,5 @@ void SoccerFieldWidget::setFieldState(const SoccerField& field)
 void SoccerFieldWidget::paintEvent(QPaintEvent *event)
 {
 
+    Q_UNUSED(event);
 }
