@@ -32,7 +32,6 @@ ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *pare
     outerLayout->addWidget(m_nextButton);
 
     connect(m_nextButton, &QPushButton::clicked, this, &ExplanationScreen::onNextClicked);
-
 }
 
 void ExplanationScreen::onNextClicked()

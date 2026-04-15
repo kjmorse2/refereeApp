@@ -105,6 +105,7 @@ void SoccerFieldWidget::paintEvent(QPaintEvent *event)
     if (m_orientation == FieldOrientation::Horizontal) {
         focusedOrientedRect = focusedWorldRect;
     } else {
+        // Convert world-space focus rectangle into the rotated oriented-space view.
         focusedOrientedRect = QRectF(
             focusedWorldRect.top(),
             fieldWidth - (focusedWorldRect.left() + focusedWorldRect.width()),
@@ -129,6 +130,7 @@ void SoccerFieldWidget::paintEvent(QPaintEvent *event)
     }
 
     const auto mapToScreen = [&](const b2Vec2& worldPoint) {
+        // Project world coordinates into oriented coordinates, then normalize inside focus rect.
         const QPointF orientedPoint = toOrientedPoint(worldPoint, fieldWidth);
         const float xNormalized = (orientedPoint.x() - focusedOrientedRect.left()) / focusedOrientedRect.width();
         const float yNormalized = (orientedPoint.y() - focusedOrientedRect.top()) / focusedOrientedRect.height();
@@ -150,6 +152,7 @@ void SoccerFieldWidget::paintEvent(QPaintEvent *event)
         focusedOrientedRect.width() * m_backgroundPixelsPerMeter,
         focusedOrientedRect.height() * m_backgroundPixelsPerMeter);
 
+    // Draw only the focused portion of the pre-rendered static field background.
     painter.drawPixmap(fieldRect, m_fieldBackground, sourceRectPixels);
 
     for (const PlayerSnapshot& player : m_model->players()) {
@@ -207,6 +210,7 @@ void SoccerFieldWidget::ensureFieldBackground(float fieldWidth, float fieldHeigh
         m_cachedFieldWidth == fieldWidth &&
         m_cachedFieldHeight == fieldHeight &&
         m_cachedOrientation == m_orientation) {
+        // Reuse cached background while dimensions and orientation are unchanged.
         return;
     }
 
@@ -235,6 +239,7 @@ void SoccerFieldWidget::rebuildFieldBackground(float fieldWidth, float fieldHeig
         return mapOrientedMetersToPixels(toOrientedPoint(worldPoint, fieldWidth));
     };
 
+    // Field markings are rendered once into a full-field pixmap, independent of focus window.
     painter.setPen(QPen(Qt::white, 2));
     painter.setBrush(Qt::NoBrush);
     painter.drawRect(QRectF(0.0, 0.0, widthPx, heightPx));

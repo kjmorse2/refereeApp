@@ -39,6 +39,7 @@ void MainWindow::onSimulationStep()
     m_fieldModel.step(m_timeStepSeconds);
     m_fieldWidget->refresh();
 
+    // Keep a deterministic wall-clock-like simulation budget for this run.
     m_simulationTimeRemaining -= m_timeStepSeconds;
     if (!m_outOfBoundsReported && m_fieldModel.isBallOutOfBounds()) {
         m_outOfBoundsReported = true;
@@ -52,12 +53,14 @@ void MainWindow::onSimulationStep()
     if (m_simulationTimeRemaining <= 0.0f) {
         statusBar()->showMessage("Simulation finished", 0);
         m_simulationTimer.stop();
+        // Replay is only available after the configured run duration completes.
         m_fieldWidget->setReplayEnabled(true);
     }
 }
 
 void MainWindow::onReplayRequested()
 {
+    // Rebuild initial scene state and replay for the same configured duration.
     setupOutOfBoundsScenario();
     startSimulation(m_maxSimulationDuration > 0.0f ? m_maxSimulationDuration : 5.0f);
 }
@@ -67,6 +70,7 @@ void MainWindow::setupOutOfBoundsScenario()
     setWindowTitle("Field Testing App - Scene Loader Demo");
 
     const QString appDir = QCoreApplication::applicationDirPath();
+    // Resolve scene path relative to build output directory.
     const QString scenePath = QDir(appDir).filePath("../../scene_kick_demo.json");
 
     QString errorMessage;

@@ -10,7 +10,7 @@
 
 namespace {
 
-constexpr float kBallRadiusFieldWidthRatio = 0.22f / 105.0f;
+constexpr float kBallRadiusFieldWidthRatio = 0.42f / 105.0f;
 constexpr float kPlayerRadiusFieldWidthRatio = 0.95f / 105.0f;
 
 void assignError(QString* errorMessage, const QString& message)
@@ -239,6 +239,7 @@ bool SoccerFieldModel::loadSceneFromJsonFile(const QString& filePath, QString* e
 
 bool SoccerFieldModel::loadSceneFromJson(const QByteArray& jsonBytes, QString* errorMessage)
 {
+    // Parse and validate the root object once, then fail fast with explicit messages.
     QJsonParseError parseError;
     const QJsonDocument document = QJsonDocument::fromJson(jsonBytes, &parseError);
     if (parseError.error != QJsonParseError::NoError || !document.isObject()) {
@@ -312,6 +313,7 @@ bool SoccerFieldModel::loadSceneFromJson(const QByteArray& jsonBytes, QString* e
         }
     }
 
+    // Apply scene atomically: clear old state, then rebuild from parsed values.
     clearPlayers();
     resetBallTouchPlayerFlag();
     setBoundaryMode(sceneBoundaryMode);
@@ -374,6 +376,7 @@ bool SoccerFieldModel::isBallOutOfBounds() const
     }
 
     const b2Vec2 center = m_ballBody->GetPosition();
+    // Treat out-of-bounds as the whole ball crossing the boundary, not center-only crossing.
     return center.x + m_ballRadius < 0.0f ||
            center.x - m_ballRadius > m_fieldWidthMeters ||
            center.y + m_ballRadius < 0.0f ||
@@ -431,6 +434,7 @@ void SoccerFieldModel::step(float deltaTimeSeconds, int velocityIterations, int 
         return;
     }
     m_world.Step(deltaTimeSeconds, velocityIterations, positionIterations);
+    // Latch contact state after stepping so callers can query scenario outcomes.
     updateBallTouchPlayerFlag();
 }
 
@@ -499,6 +503,7 @@ void SoccerFieldModel::createFieldBoundary()
 
     b2FixtureDef fixtureDef;
     fixtureDef.shape = &perimeter;
+    // A slightly bouncy perimeter helps visibly confirm boundary interactions in demos.
     fixtureDef.friction = 0.2f;
     fixtureDef.restitution = 0.6f;
 
@@ -521,6 +526,7 @@ void SoccerFieldModel::updateBallTouchPlayerFlag()
 
         if ((bodyA == m_ballBody && isPlayerBody(bodyB)) ||
             (bodyB == m_ballBody && isPlayerBody(bodyA))) {
+            // Keep this latched until explicit reset so one touch is enough for scenario checks.
             m_ballTouchedPlayer = true;
             return;
         }
@@ -540,6 +546,7 @@ bool SoccerFieldModel::isPlayerBody(const b2Body* body) const
 BodyPhysics SoccerFieldModel::defaultBallPhysics() const
 {
     BodyPhysics physics;
+    // Ball and player sizes are derived from field width so small/large fields scale consistently.
     physics.radius = defaultBallRadiusMeters();
     physics.density = 0.6f;
     physics.friction = 0.2f;
@@ -553,6 +560,7 @@ BodyPhysics SoccerFieldModel::defaultPlayerPhysics() const
 {
     BodyPhysics physics;
     physics.radius = defaultPlayerRadiusMeters();
+    // High damping keeps players effectively stationary unless actively driven.
     physics.density = 85.0f;
     physics.friction = 0.9f;
     physics.restitution = 0.0f;
