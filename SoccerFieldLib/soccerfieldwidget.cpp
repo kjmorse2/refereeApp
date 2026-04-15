@@ -159,7 +159,7 @@ void SoccerFieldWidget::paintEvent(QPaintEvent *event)
         const QPointF position = mapToScreen(player.position);
         const float radius = metersToPixels(player.radius);
 
-        const QColor fillColor = (player.team == TeamId::Home)
+        const QColor fillColor = (player.team == TeamId::Attacker)
             ? QColor(45, 105, 255)
             : QColor(220, 65, 65);
 

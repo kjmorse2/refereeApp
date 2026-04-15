@@ -59,11 +59,11 @@ bool parseTeamId(const QJsonValue& value, TeamId* outTeam)
     if (value.isDouble()) {
         const int teamValue = value.toInt(-1);
         if (teamValue == 0) {
-            *outTeam = TeamId::Home;
+            *outTeam = TeamId::Attacker;
             return true;
         }
         if (teamValue == 1) {
-            *outTeam = TeamId::Away;
+            *outTeam = TeamId::Defender;
             return true;
         }
         return false;
@@ -71,12 +71,12 @@ bool parseTeamId(const QJsonValue& value, TeamId* outTeam)
 
     if (value.isString()) {
         const QString teamText = value.toString().trimmed().toLower();
-        if (teamText == "home") {
-            *outTeam = TeamId::Home;
+        if (teamText == "attacker" || teamText == "home") {
+            *outTeam = TeamId::Attacker;
             return true;
         }
-        if (teamText == "away") {
-            *outTeam = TeamId::Away;
+        if (teamText == "defender" || teamText == "away") {
+            *outTeam = TeamId::Defender;
             return true;
         }
     }

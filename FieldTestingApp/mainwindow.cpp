@@ -176,7 +176,7 @@ void MainWindow::setupOutOfBoundsScenario()
     const QString appDir = QCoreApplication::applicationDirPath();
     // Resolve scene path relative to build output directory.
     // Placeholder: update this relative path to whichever visual you want to test.
-    const QString sceneRelativePath = "../../json_visuals/Topic1/Questions/oob_4.json";
+    const QString sceneRelativePath = "../../json_visuals/Topic2/Questions/off_attacker_5.json";
     const QString scenePath = QDir(appDir).filePath(sceneRelativePath);
 
     QFile sceneFile(scenePath);

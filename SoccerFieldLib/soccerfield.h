@@ -12,10 +12,10 @@
 /// \brief Identifies which team a player belongs to.
 enum class TeamId
 {
-    /// \brief Home team.
-    Home = 0,
-    /// \brief Away team.
-    Away = 1
+    /// \brief Attacking side in the scenario.
+    Attacker = 0,
+    /// \brief Defending side in the scenario.
+    Defender = 1
 };
 
 /// \brief Configures how the field boundary behaves.
@@ -50,7 +50,7 @@ struct PlayerSnapshot
     /// \brief Stable player identifier assigned by the model.
     int id = -1;
     /// \brief Team assignment.
-    TeamId team = TeamId::Home;
+    TeamId team = TeamId::Attacker;
     /// \brief Current world position in meters.
     b2Vec2 position = b2Vec2_zero;
     /// \brief Current linear velocity in meters per second.
@@ -74,7 +74,7 @@ struct BallSnapshot
 struct PlayerCreateInfo
 {
     /// \brief Team assignment.
-    TeamId team = TeamId::Home;
+    TeamId team = TeamId::Attacker;
     /// \brief Initial world position in meters.
     b2Vec2 position = b2Vec2_zero;
     /// \brief Initial linear velocity in meters per second.
