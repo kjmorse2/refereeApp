@@ -1,0 +1,18 @@
+{
+  "windowTitle": "Question - Out of Bounds 2",
+  "simulationDurationSeconds": 2.5,
+  "view": {
+    "orientation": "vertical",
+    "focusRegionNormalized": {
+      "x": 0.44,
+      "y": 0.0,
+      "width": 0.20,
+      "height": 0.14
+    }
+  },
+  "boundaryMode": "open",
+  "ball": {
+    "position": { "x": 52.0, "y": 5.0 },
+    "velocity": { "x": -0.9, "y": -6.0 }
+  }
+}

@@ -116,7 +116,6 @@ SoccerFieldModel::SoccerFieldModel(float fieldWidthMeters, float fieldHeightMete
     , m_boundaryBody(nullptr)
     , m_ballBody(nullptr)
     , m_ballRadius(defaultBallRadiusMeters())
-    , m_ballTouchedPlayer(false)
 {
     createFieldBoundary();
 
@@ -315,7 +314,6 @@ bool SoccerFieldModel::loadSceneFromJson(const QByteArray& jsonBytes, QString* e
 
     // Apply scene atomically: clear old state, then rebuild from parsed values.
     clearPlayers();
-    resetBallTouchPlayerFlag();
     setBoundaryMode(sceneBoundaryMode);
 
     for (const PlayerCreateInfo& player : parsedPlayers) {
@@ -363,36 +361,6 @@ BoundaryMode SoccerFieldModel::boundaryMode() const
     return m_boundaryMode;
 }
 
-bool SoccerFieldModel::isPointOutOfBounds(const b2Vec2& point) const
-{
-    return point.x < 0.0f || point.x > m_fieldWidthMeters ||
-           point.y < 0.0f || point.y > m_fieldHeightMeters;
-}
-
-bool SoccerFieldModel::isBallOutOfBounds() const
-{
-    if (m_ballBody == nullptr) {
-        return false;
-    }
-
-    const b2Vec2 center = m_ballBody->GetPosition();
-    // Treat out-of-bounds as the whole ball crossing the boundary, not center-only crossing.
-    return center.x + m_ballRadius < 0.0f ||
-           center.x - m_ballRadius > m_fieldWidthMeters ||
-           center.y + m_ballRadius < 0.0f ||
-           center.y - m_ballRadius > m_fieldHeightMeters;
-}
-
-bool SoccerFieldModel::didBallTouchPlayer() const
-{
-    return m_ballTouchedPlayer;
-}
-
-void SoccerFieldModel::resetBallTouchPlayerFlag()
-{
-    m_ballTouchedPlayer = false;
-}
-
 std::vector<PlayerSnapshot> SoccerFieldModel::players() const
 {
     std::vector<PlayerSnapshot> snapshots;
@@ -434,8 +402,6 @@ void SoccerFieldModel::step(float deltaTimeSeconds, int velocityIterations, int 
         return;
     }
     m_world.Step(deltaTimeSeconds, velocityIterations, positionIterations);
-    // Latch contact state after stepping so callers can query scenario outcomes.
-    updateBallTouchPlayerFlag();
 }
 
 void SoccerFieldModel::runSimulation(float durationSeconds, float fixedStepSeconds,
@@ -508,39 +474,6 @@ void SoccerFieldModel::createFieldBoundary()
     fixtureDef.restitution = 0.6f;
 
     m_boundaryBody->CreateFixture(&fixtureDef);
-}
-
-void SoccerFieldModel::updateBallTouchPlayerFlag()
-{
-    if (m_ballTouchedPlayer || m_ballBody == nullptr) {
-        return;
-    }
-
-    for (b2Contact* contact = m_world.GetContactList(); contact != nullptr; contact = contact->GetNext()) {
-        if (!contact->IsTouching()) {
-            continue;
-        }
-
-        const b2Body* bodyA = contact->GetFixtureA()->GetBody();
-        const b2Body* bodyB = contact->GetFixtureB()->GetBody();
-
-        if ((bodyA == m_ballBody && isPlayerBody(bodyB)) ||
-            (bodyB == m_ballBody && isPlayerBody(bodyA))) {
-            // Keep this latched until explicit reset so one touch is enough for scenario checks.
-            m_ballTouchedPlayer = true;
-            return;
-        }
-    }
-}
-
-bool SoccerFieldModel::isPlayerBody(const b2Body* body) const
-{
-    for (const auto& [_, player] : m_players) {
-        if (player.body == body) {
-            return true;
-        }
-    }
-    return false;
 }
 
 BodyPhysics SoccerFieldModel::defaultBallPhysics() const

@@ -1,0 +1,18 @@
+{
+  "windowTitle": "Field Testing App - Sideline Out-of-Bounds Demo",
+  "simulationDurationSeconds": 2.5,
+  "view": {
+    "orientation": "vertical",
+    "focusRegionNormalized": {
+      "x": 0.40,
+      "y": 0.0,
+      "width": 0.20,
+      "height": 0.14
+    }
+  },
+  "boundaryMode": "open",
+  "ball": {
+    "position": { "x": 52.0, "y": 5.2 },
+    "velocity": { "x": 1.0, "y": -6.2 }
+  }
+}

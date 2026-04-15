@@ -142,15 +142,6 @@ public:
     /// \brief Returns the active field boundary mode.
     BoundaryMode boundaryMode() const;
 
-    /// \brief Returns true when a point lies outside the field rectangle.
-    bool isPointOutOfBounds(const b2Vec2& point) const;
-    /// \brief Returns true when the full ball has crossed out of bounds.
-    bool isBallOutOfBounds() const;
-    /// \brief Returns whether the ball has touched any player since reset.
-    bool didBallTouchPlayer() const;
-    /// \brief Clears the ball-player contact flag.
-    void resetBallTouchPlayerFlag();
-
     /// \brief Returns sorted snapshots for all players.
     std::vector<PlayerSnapshot> players() const;
     /// \brief Returns the current ball snapshot.
@@ -183,10 +174,6 @@ private:
     b2Body* createDynamicCircle(const b2Vec2& position, const b2Vec2& velocity, const BodyPhysics& physics);
     /// \brief Creates the static perimeter chain for the field boundary.
     void createFieldBoundary();
-    /// \brief Sets contact flag if the ball is touching any player.
-    void updateBallTouchPlayerFlag();
-    /// \brief Returns true if the body belongs to a registered player.
-    bool isPlayerBody(const b2Body* body) const;
     /// \brief Returns default physics values for the ball.
     BodyPhysics defaultBallPhysics() const;
     /// \brief Returns default physics values for players.
@@ -216,8 +203,6 @@ private:
     b2Body* m_ballBody;
     /// \brief Cached ball radius used for rendering and bounds checks.
     float m_ballRadius;
-    /// \brief Latching flag indicating whether ball-player contact occurred.
-    bool m_ballTouchedPlayer;
 };
 
 #endif

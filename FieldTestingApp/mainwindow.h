@@ -51,7 +51,7 @@ private:
     float m_simulationTimeRemaining;
     /// \brief Most recent run duration used for replay.
     float m_maxSimulationDuration;
-    /// \brief Guard to avoid repeated out-of-bounds status messages.
-    bool m_outOfBoundsReported;
+    /// \brief Scene-configured duration used when starting a fresh replay cycle.
+    float m_sceneDurationSeconds;
 };
 #endif // MAINWINDOW_H

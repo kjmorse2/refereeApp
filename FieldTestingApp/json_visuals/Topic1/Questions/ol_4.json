@@ -1,0 +1,18 @@
+{
+  "windowTitle": "Question - On Line 4",
+  "simulationDurationSeconds": 2.5,
+  "view": {
+    "orientation": "vertical",
+    "focusRegionNormalized": {
+      "x": 0.82,
+      "y": 0.86,
+      "width": 0.18,
+      "height": 0.14
+    }
+  },
+  "boundaryMode": "open",
+  "ball": {
+    "position": { "x": 96.0, "y": 62.1 },
+    "velocity": { "x": -0.5, "y": 5.7 }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "windowTitle": "Question - In Bounds 2",
+  "simulationDurationSeconds": 2.5,
+  "view": {
+    "orientation": "vertical",
+    "focusRegionNormalized": {
+      "x": 0.72,
+      "y": 0.86,
+      "width": 0.20,
+      "height": 0.14
+    }
+  },
+  "boundaryMode": "open",
+  "ball": {
+    "position": { "x": 84.0, "y": 63.0 },
+    "velocity": { "x": -0.8, "y": 1.1 }
+  }
+}
