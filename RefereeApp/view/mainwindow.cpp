@@ -3,6 +3,7 @@
 #include "moduleoverviewscreen.h"
 #include "topicoverviewscreen.h"
 #include "explanationscreen.h"
+#include "questionscreen.h"
 
 #include <QDebug>
 
@@ -37,12 +38,18 @@ MainWindow::MainWindow(QWidget *parent)
     for (int i = 0; i < m_course->getModuleCount(); i++)
     {
         Module* mod = m_course->getModule(i);
-        for (Topic* topic : mod->getTopics())
+        for (int i = 0; i < mod->getTopicCount(); i++)
         {
-            auto *explanationScreen = new ExplanationScreen(topic, this);
+            Topic* topic = mod->getTopic(i);
+            auto *explanationScreen = new ExplanationScreen(topic, i, this);
             m_explanationScreens.append(explanationScreen);
             m_stack->addWidget(explanationScreen);
             connect(explanationScreen, &ExplanationScreen::explanationsFinished, this, &MainWindow::onExplanationsFinished);
+
+            auto *questionScreen = new QuestionScreen(topic, i, this);
+            m_questionScreens.append(questionScreen);
+            m_stack->addWidget(questionScreen);
+            connect(questionScreen, &QuestionScreen::questionsFinished, this, &MainWindow::onQuestionsFinished);
         }
     }
 
@@ -72,7 +79,17 @@ void MainWindow::onTopicSelected(int topicIndex) {
     m_stack->setCurrentWidget(m_explanationScreens[offset + topicIndex]);
 }
 
-void MainWindow::onExplanationsFinished()
+void MainWindow::onExplanationsFinished(int topicIndex)
 {
-    //TODO
+    int offset = 0;
+    for (int i = 0; i < m_currentModuleIndex; i++)
+    {
+        offset += m_course->getModule(i)->getTopics().size();
+    }
+    m_stack->setCurrentWidget(m_questionScreens[offset + topicIndex]);
+}
+
+void MainWindow::onQuestionsFinished(int topicIndex)
+{
+    // TODO: transition to score screen for topic
 }

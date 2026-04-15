@@ -7,6 +7,7 @@ class StartScreen;
 class ModuleOverviewScreen;
 class TopicOverviewScreen;
 class ExplanationScreen;
+class QuestionScreen;
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -18,7 +19,8 @@ private slots:
     void showModuleOverview();
     void onModuleSelected(int moduleIndex);
     void onTopicSelected(int topicIndex);
-    void onExplanationsFinished();
+    void onExplanationsFinished(int topicIndex);
+    void onQuestionsFinished(int topicIndex);
 
 private:
     QStackedWidget *m_stack;
@@ -26,6 +28,7 @@ private:
     ModuleOverviewScreen *m_moduleOverview;
     QVector<TopicOverviewScreen*> m_topicOverviews;
     QVector<ExplanationScreen*> m_explanationScreens;
+    QVector<QuestionScreen*> m_questionScreens;
     int m_currentModuleIndex;
 
     Course *m_course;
