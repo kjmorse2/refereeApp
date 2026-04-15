@@ -45,6 +45,11 @@ void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
         }
     }
 
+    m_nextButton->setVisible(true);
+}
+
+void QuestionScreen::onNextClicked()
+{
     m_currentQuestionIndex++;
     if (m_currentQuestionIndex >= m_topic->getQuestionCount())
     {
@@ -52,6 +57,7 @@ void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
     }
     else
     {
+        m_nextButton->setVisible(false);
         m_questionTextLabel->setText(m_topic->getQuestion(m_currentQuestionIndex)->getQuestionText());
         m_callOnTeam1->setText(m_topic->getQuestion(m_currentQuestionIndex)->getAnswerChoice(0));
         m_callOnTeam2->setText(m_topic->getQuestion(m_currentQuestionIndex)->getAnswerChoice(1));

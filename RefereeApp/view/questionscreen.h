@@ -13,7 +13,7 @@ class QuestionScreen : public QWidget
 public:
     explicit QuestionScreen(Topic* topic, int topicIndex, QWidget *parent = nullptr);
 public slots:
-    /// \brief Sequence for showing answer validity and moving to the next question.
+    /// \brief Sequence for showing answer validity and making 'Next' button visible
     /// /param isCorrect - true if the answer chosen was correct, false if not
     void onAnswerValidityChecked(bool isCorrect);
 signals:
@@ -43,12 +43,19 @@ private:
     QPushButton* m_callOnTeam1;
     QPushButton* m_callOnTeam2;
 
+    /// \brief Moves to the next question.
+    QPushButton* m_nextButton;
+
     /// \brief The index of the answer choice selected,
     ///        0 for Team 1 button, 1 for Team 2 button.
     int m_answerChoiceIndex;
 
     /// \brief The index of the question being shown.
     int m_currentQuestionIndex;
+
+private slots:
+    /// \brief Moves to the next Question.
+    void onNextClicked();
 };
 
 #endif // QUESTIONSCREEN_H
