@@ -45,11 +45,13 @@ MainWindow::MainWindow(QWidget *parent)
             m_explanationScreens.append(explanationScreen);
             m_stack->addWidget(explanationScreen);
             connect(explanationScreen, &ExplanationScreen::explanationsFinished, this, &MainWindow::onExplanationsFinished);
+            connect(explanationScreen, &ExplanationScreen::backRequested, this, &MainWindow::onBackToTopicOverview);
 
             auto *questionScreen = new QuestionScreen(topic, i, this);
             m_questionScreens.append(questionScreen);
             m_stack->addWidget(questionScreen);
             connect(questionScreen, &QuestionScreen::questionsFinished, this, &MainWindow::onQuestionsFinished);
+            connect(questionScreen, &QuestionScreen::backRequested, this, &MainWindow::onBackToTopicOverview);
         }
     }
 
@@ -57,6 +59,16 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(m_startScreen, &StartScreen::startClicked, this, &MainWindow::showModuleOverview);
     connect(m_moduleOverview, &ModuleOverviewScreen::moduleSelected, this, &MainWindow::onModuleSelected);
+
+    // Back from module overview to start screen
+    connect(m_moduleOverview, &ModuleOverviewScreen::backClicked,
+            this, &MainWindow::onBackToStart);
+
+    // Back from each topic overview to module overview
+    for (auto *topicScreen : m_topicOverviews) {
+        connect(topicScreen, &TopicOverviewScreen::backClicked,
+                this, &MainWindow::onBackToModuleOverview);
+    }
 }
 
 void MainWindow::showModuleOverview() {
@@ -92,4 +104,17 @@ void MainWindow::onExplanationsFinished(int topicIndex)
 void MainWindow::onQuestionsFinished(int topicIndex)
 {
     // TODO: transition to score screen for topic
+}
+
+void MainWindow::onBackToStart() {
+    m_stack->setCurrentWidget(m_startScreen);
+}
+
+void MainWindow::onBackToModuleOverview() {
+    m_stack->setCurrentWidget(m_moduleOverview);
+}
+
+void MainWindow::onBackToTopicOverview() {
+    if (m_currentModuleIndex >= 0 && m_currentModuleIndex < m_topicOverviews.size())
+        m_stack->setCurrentWidget(m_topicOverviews[m_currentModuleIndex]);
 }

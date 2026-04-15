@@ -26,6 +26,8 @@ signals:
     /// \param topicIndex - the index of the topic for these questions
     void questionsFinished(int topicIndex);
 
+    void backRequested();
+
 private:
     /// \brief Pointer to a Topic for read-only.
     Topic* m_topic;

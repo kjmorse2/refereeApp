@@ -12,6 +12,12 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
     outerLayout->setAlignment(Qt::AlignCenter);
     outerLayout->setSpacing(20);
 
+    // Back button
+    auto *backBtn = new QPushButton("← Back", this);
+    backBtn->setFixedSize(80, 32);
+    connect(backBtn, &QPushButton::clicked, this, &ModuleOverviewScreen::backClicked);
+    outerLayout->insertWidget(0, backBtn, 0, Qt::AlignLeft);
+
     auto *heading = new QLabel("Select a Module", this);
     heading->setAlignment(Qt::AlignCenter);
     QFont hFont = heading->font();

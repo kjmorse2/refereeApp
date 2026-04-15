@@ -26,6 +26,10 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     auto *topLayout = new QVBoxLayout(topSection);
     topLayout->setContentsMargins(24, 20, 24, 20);
 
+    // Back button
+    auto *backBtn = new QPushButton("← Back", this);
+    connect(backBtn, &QPushButton::clicked, this, &QuestionScreen::backRequested);
+
     m_questionTextLabel = new QLabel(topSection);
     m_questionTextLabel->setWordWrap(true);
     m_questionTextLabel->setAlignment(Qt::AlignCenter);

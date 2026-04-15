@@ -10,6 +10,10 @@ ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *pare
     outerLayout->setAlignment(Qt::AlignCenter);
     outerLayout->setSpacing(20);
 
+    // Back button
+    auto *backBtn = new QPushButton("← Back", this);
+    connect(backBtn, &QPushButton::clicked, this, &ExplanationScreen::backRequested);
+
     auto *heading = new QLabel("Explanations", this);
     heading->setAlignment(Qt::AlignCenter);
     QFont hFont = heading->font();

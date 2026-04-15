@@ -15,6 +15,7 @@ public:
 
 signals:
     void explanationsFinished(int topicIndex);
+    void backRequested();
 
 private slots:
     void onNextClicked();

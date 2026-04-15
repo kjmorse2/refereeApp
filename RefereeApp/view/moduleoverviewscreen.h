@@ -10,6 +10,7 @@ public:
 
 signals:
     void moduleSelected(int moduleIndex);
+    void backClicked();
 
 private:
     Course* m_course;

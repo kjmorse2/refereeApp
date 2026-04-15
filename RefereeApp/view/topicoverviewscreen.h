@@ -13,6 +13,7 @@ public:
 
 signals:
     void topicSelected(int topicIndex);
+    void backClicked();
 };
 
 #endif // TOPICOVERVIEWSCREEN_H

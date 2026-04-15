@@ -11,6 +11,12 @@ TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *paren
     outerLayout->setAlignment(Qt::AlignCenter);
     outerLayout->setSpacing(20);
 
+    // Back button
+    auto *backBtn = new QPushButton("← Back", this);
+    backBtn->setFixedSize(80, 32);
+    connect(backBtn, &QPushButton::clicked, this, &TopicOverviewScreen::backClicked);
+    outerLayout->addWidget(backBtn, 0, Qt::AlignLeft);
+
     auto *heading = new QLabel("Select a topic", this);
     heading->setAlignment(Qt::AlignCenter);
     QFont hFont = heading->font();

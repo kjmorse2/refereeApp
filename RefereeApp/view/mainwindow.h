@@ -21,6 +21,9 @@ private slots:
     void onTopicSelected(int topicIndex);
     void onExplanationsFinished(int topicIndex);
     void onQuestionsFinished(int topicIndex);
+    void onBackToStart();
+    void onBackToModuleOverview();
+    void onBackToTopicOverview();
 
 private:
     QStackedWidget *m_stack;
