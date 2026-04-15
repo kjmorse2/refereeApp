@@ -12,6 +12,22 @@ Topic::Topic(const QJsonObject& json, QObject *parent)
     explanation = new Explanation(json["explanations"].toArray(), this);
     
     // Future: Parse questions array here if present
+    QJsonArray questionArray = json["questions"].toArray();
+    for (const QJsonValue& value : questionArray)
+    {
+        QJsonObject questionObj = value.toObject();
+
+        QString questionText = questionObj["question"].toString();
+        Question* q = new Question(questionText, this);
+
+        QJsonArray answers = questionObj["answers"].toArray();
+        for (const QJsonValue& answerValue : answers)
+            q ->addAnswerChoice(answerValue.toString());
+
+        q -> setCorrectAnswer(questionObj["correctAnswer"].toInt());
+
+        questions.push_back(q);
+    }
 }
 
 bool Topic::passed() const {
@@ -19,12 +35,21 @@ bool Topic::passed() const {
 }
 
 void Topic::updateScore(int score) {
-    this->score = qBound(0, score, 10);
+    if (questions.empty()) {
+        this->score = 0;
+        topicPassed = false;
+        return;
+    }
+
+    this->score = qBound(0, score, getQuestionCount());
+
     // get a score for the topic so we can see if the user passed or not
     double percentage = static_cast<double>(this->score) / static_cast<double>(this->questions.size());
-    if(percentage >= this->requiredScore)
-        this->topicPassed = true;
-    emit userPassedTopic(this);
+
+    topicPassed = (percentage >= requiredScore);
+
+    if(topicPassed)
+        emit userPassedTopic(this);
 }
 
 QString Topic::getTitle() const{
@@ -54,5 +79,18 @@ int Topic::getQuestionCount() const
 
 void Topic::checkAnswerChoice(int currentQuestionIndex, int answerChoiceIndex)
 {
-    emit answerValidityChecked(questions[currentQuestionIndex]->isCorrect(answerChoiceIndex));
+    //emit answerValidityChecked(questions[currentQuestionIndex]->isCorrect(answerChoiceIndex));
+    if (currentQuestionIndex < 0 || currentQuestionIndex >= static_cast<int>(questions.size())) {
+        qDebug() << "Invalid question index";
+        return;
+    }
+
+    Question* q = questions[currentQuestionIndex];
+
+    if (q == nullptr){
+        qDebug() << "Questions pointer is null";
+        return;
+    }
+
+    emit answerValidityChecked(q -> isCorrect(answerChoiceIndex));
 }
