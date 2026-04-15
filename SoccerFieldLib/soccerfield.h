@@ -57,6 +57,8 @@ struct PlayerSnapshot
     b2Vec2 velocity = b2Vec2_zero;
     /// \brief Render and collision radius in meters.
     float radius = 0.8f;
+        /// \brief Jersey identifier shown on top of player marker (for example "9" or "G").
+        QString number;
 };
 
 /// \brief Read-only ball state returned by the model.
@@ -81,6 +83,8 @@ struct PlayerCreateInfo
     b2Vec2 velocity = b2Vec2_zero;
     /// \brief Optional physics values for player creation.
     BodyPhysics physics;
+        /// \brief Optional jersey identifier (for example "9" or "G").
+        QString number;
 };
 
 /// \brief Owns soccer-field physics state and simulation controls.
@@ -166,6 +170,8 @@ private:
         TeamId team;
         /// \brief Cached fixture radius in meters.
         float radius;
+            /// \brief Jersey identifier shown on top of player marker.
+            QString number;
         /// \brief Owned Box2D body pointer.
         b2Body* body;
     };

@@ -18,11 +18,13 @@
   "players": [
     {
       "team": "defender",
+      "number": "G",
       "position": { "x": 50.3, "y": 3.0 },
       "velocity": { "x": 0.0, "y": 0.0 }
     },
     {
       "team": "attacker",
+      "number": 11,
       "position": { "x": 53.9, "y": 8.4 },
       "velocity": { "x": 0.0, "y": 0.0 }
     }

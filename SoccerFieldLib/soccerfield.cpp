@@ -7,6 +7,7 @@
 #include <QJsonValue>
 
 #include <algorithm>
+#include <cctype>
 
 namespace {
 
@@ -105,6 +106,55 @@ bool parseBoundaryMode(const QJsonValue& value, BoundaryMode* outBoundaryMode)
     return false;
 }
 
+bool isAllDigits(const QString& text)
+{
+    if (text.isEmpty()) {
+        return false;
+    }
+
+    for (const QChar character : text) {
+        if (!character.isDigit()) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bool parsePlayerNumber(const QJsonValue& value, QString* outNumber)
+{
+    if (outNumber == nullptr) {
+        return false;
+    }
+
+    if (value.isDouble()) {
+        const int numberValue = value.toInt(-1);
+        if (numberValue < 0) {
+            return false;
+        }
+
+        *outNumber = QString::number(numberValue);
+        return true;
+    }
+
+    if (!value.isString()) {
+        return false;
+    }
+
+    const QString rawText = value.toString().trimmed();
+    if (rawText.compare("g", Qt::CaseInsensitive) == 0) {
+        *outNumber = "G";
+        return true;
+    }
+
+    if (isAllDigits(rawText)) {
+        *outNumber = rawText;
+        return true;
+    }
+
+    return false;
+}
+
 }
 
 SoccerFieldModel::SoccerFieldModel(float fieldWidthMeters, float fieldHeightMeters)
@@ -141,7 +191,12 @@ int SoccerFieldModel::addPlayer(const PlayerCreateInfo& player)
     const BodyPhysics playerPhysics = defaultPlayerPhysics();
     b2Body* body = createDynamicCircle(player.position, player.velocity, playerPhysics);
 
-    m_players.emplace(playerId, PlayerBody{player.team, playerPhysics.radius, body});
+    QString playerNumber = player.number.trimmed();
+    if (playerNumber.compare("g", Qt::CaseInsensitive) == 0) {
+        playerNumber = "G";
+    }
+
+    m_players.emplace(playerId, PlayerBody{player.team, playerPhysics.radius, playerNumber, body});
     return playerId;
 }
 
@@ -308,6 +363,12 @@ bool SoccerFieldModel::loadSceneFromJson(const QByteArray& jsonBytes, QString* e
                 return false;
             }
 
+            if (!playerObject.contains("number") ||
+                !parsePlayerNumber(playerObject.value("number"), &playerInfo.number)) {
+                assignError(errorMessage, QStringLiteral("Player %1 number is invalid. Use a non-negative integer or 'G'.").arg(index));
+                return false;
+            }
+
             parsedPlayers.push_back(playerInfo);
         }
     }
@@ -372,7 +433,8 @@ std::vector<PlayerSnapshot> SoccerFieldModel::players() const
             player.team,
             player.body->GetPosition(),
             player.body->GetLinearVelocity(),
-            player.radius
+            player.radius,
+            player.number
         });
     }
 

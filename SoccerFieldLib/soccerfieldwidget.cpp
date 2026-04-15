@@ -166,6 +166,22 @@ void SoccerFieldWidget::paintEvent(QPaintEvent *event)
         painter.setBrush(fillColor);
         painter.setPen(QPen(Qt::black, 1));
         painter.drawEllipse(position, radius, radius);
+
+        QFont labelFont = painter.font();
+        labelFont.setBold(true);
+        labelFont.setPointSizeF(qMax(8.0, radius * 0.8));
+        painter.setFont(labelFont);
+
+        const QRectF labelRect(
+            position.x() - radius,
+            position.y() - radius,
+            radius * 2.0,
+            radius * 2.0);
+
+        painter.setPen(QPen(Qt::black, 2));
+        painter.drawText(labelRect.translated(1.0, 1.0), Qt::AlignCenter, player.number);
+        painter.setPen(Qt::white);
+        painter.drawText(labelRect, Qt::AlignCenter, player.number);
     }
 
     const BallSnapshot ball = m_model->ball();
