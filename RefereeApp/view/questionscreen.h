@@ -53,6 +53,9 @@ private:
     /// \brief The index of the question being shown.
     int m_currentQuestionIndex;
 
+    /// \brief Helper method for flashing button color and displaying answer validity.
+    void flashButton(QPushButton *button, const QString &color, const QString &text);
+
 private slots:
     /// \brief Moves to the next Question.
     void onNextClicked();
