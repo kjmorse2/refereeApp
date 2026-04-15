@@ -1,6 +1,6 @@
 #include "questionscreen.h"
 
-QuestionScreen::QuestionScreen(Topic* topic, QWidget *parent)
+QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     : QWidget{parent}
 {
     // TODO: build layout
@@ -22,12 +22,12 @@ void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
     {
         if (m_answerChoiceIndex == 0)
         {
-            // TODO: code to change Team 1 button color to green, text to white, for 1.5 secs
+            // TODO: code to change Team 1 button color to green, text to white saying 'Correct', for 1.5 secs
             // then back to normal colors
         }
         else
         {
-            // TODO: code to change Team 2 button color to green, text to white, for 1.5 secs
+            // TODO: code to change Team 2 button color to green, text to white saying 'Correct', for 1.5 secs
             // then back to normal colors
         }
     }
@@ -35,12 +35,12 @@ void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
     {
         if (m_answerChoiceIndex == 0)
         {
-            // TODO: code to change Team 1 button color to red, text to white, for 1.5 secs
+            // TODO: code to change Team 1 button color to red, text to white saying 'Incorrect', for 1.5 secs
             // then back to normal colors
         }
         else
         {
-            // TODO: code to change Team 2 button color to red, text to white, for 1.5 secs
+            // TODO: code to change Team 2 button color to red, text to white saying 'Incorrect', for 1.5 secs
             // then back to normal colors
         }
     }
@@ -48,7 +48,7 @@ void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
     m_currentQuestionIndex++;
     if (m_currentQuestionIndex >= m_topic->getQuestionCount())
     {
-        emit questionsFinished();
+        emit questionsFinished(m_topicIndex);
     }
     else
     {

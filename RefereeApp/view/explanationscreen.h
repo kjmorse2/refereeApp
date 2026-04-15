@@ -11,17 +11,18 @@ class ExplanationScreen : public QWidget
     Q_OBJECT
 
 public:
-    explicit ExplanationScreen(Topic* topic, QWidget *parent = nullptr);
+    explicit ExplanationScreen(Topic* topic, int topicIndex, QWidget *parent = nullptr);
 
 signals:
-    void explanationsFinished();
+    void explanationsFinished(int topicIndex);
 
 private slots:
     void onNextClicked();
 
 private:
     Topic* m_topic;
-    int m_currentIndex;
+    int m_topicIndex;
+    int m_currentSlideIndex;
     QLabel* m_textLabel;
     QPushButton* m_nextButton;
 };

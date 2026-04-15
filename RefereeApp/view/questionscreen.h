@@ -11,7 +11,7 @@ class QuestionScreen : public QWidget
 {
     Q_OBJECT
 public:
-    explicit QuestionScreen(Topic* topic, QWidget *parent = nullptr);
+    explicit QuestionScreen(Topic* topic, int topicIndex, QWidget *parent = nullptr);
 public slots:
     /// \brief Sequence for showing answer validity and moving to the next question.
     /// /param isCorrect - true if the answer chosen was correct, false if not
@@ -23,11 +23,15 @@ signals:
     void answerChoiceSelected(int currentQuestionIndex, int answerChoiceIndex);
 
     /// \brief Emitted when all questions for the topic are finished.
-    void questionsFinished();
+    /// \param topicIndex - the index of the topic for these questions
+    void questionsFinished(int topicIndex);
 
 private:
     /// \brief Pointer to a Topic for read-only.
     Topic* m_topic;
+
+    /// \brief The index of the Topic.
+    int m_topicIndex;
 
     /// \brief The text of the question itself.
     QLabel* m_questionTextLabel;

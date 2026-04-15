@@ -4,7 +4,7 @@
 #include <QLabel>
 #include <QPushButton>
 
-ExplanationScreen::ExplanationScreen(Topic* topic, QWidget *parent) :QWidget(parent) 
+ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *parent) :QWidget(parent)
 {
     auto *outerLayout = new QVBoxLayout(this);
     outerLayout->setAlignment(Qt::AlignCenter);
@@ -19,11 +19,12 @@ ExplanationScreen::ExplanationScreen(Topic* topic, QWidget *parent) :QWidget(par
     outerLayout->addWidget(heading);
 
     m_topic = topic;
-    m_currentIndex = 0;
+    m_topicIndex = topicIndex;
+    m_currentSlideIndex = 0;
 
     m_textLabel = new QLabel(this);
     m_textLabel->setWordWrap(true);
-    m_textLabel->setText(m_topic->getExplanation()->getText(m_currentIndex));
+    m_textLabel->setText(m_topic->getExplanation()->getText(m_currentSlideIndex));
 
     m_nextButton = new QPushButton("Next", this);
 
@@ -36,14 +37,14 @@ ExplanationScreen::ExplanationScreen(Topic* topic, QWidget *parent) :QWidget(par
 
 void ExplanationScreen::onNextClicked()
 {
-     m_currentIndex++;
-     if (m_currentIndex >= m_topic->getExplanation()->getCount())
+     m_currentSlideIndex++;
+     if (m_currentSlideIndex >= m_topic->getExplanation()->getCount())
      {
-        emit explanationsFinished();
+        emit explanationsFinished(m_topicIndex);
      }
      else 
      {
-        m_textLabel->setText(m_topic->getExplanation()->getText(m_currentIndex));
+        m_textLabel->setText(m_topic->getExplanation()->getText(m_currentSlideIndex));
      }
 
 }
