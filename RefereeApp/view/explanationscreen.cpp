@@ -13,7 +13,7 @@ ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *pare
     outerLayout->setSpacing(20);
 
     // Back button
-    auto *backBtn = new QPushButton("← Back", this);
+    auto *backBtn = new QPushButton("← Exit Topic", this);
     connect(backBtn, &QPushButton::clicked, this, &ExplanationScreen::backRequested);
    outerLayout->addWidget(backBtn, 0, Qt::AlignLeft);
 

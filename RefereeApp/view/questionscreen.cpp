@@ -32,7 +32,7 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     topLayout->setContentsMargins(24, 20, 24, 20);
 
     // Back button
-    auto *backBtn = new QPushButton("← Back", this);
+    auto *backBtn = new QPushButton("← Exit Topic", this);
     connect(backBtn, &QPushButton::clicked, this, &QuestionScreen::backRequested);
     topLayout->addWidget(backBtn, 0, Qt::AlignLeft);
 
