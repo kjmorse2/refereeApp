@@ -190,19 +190,18 @@ MainWindow::MainWindow(QWidget *parent)
     setCentralWidget(m_fieldWidget);
     m_fieldWidget->setModel(&m_fieldModel);
     m_fieldWidget->setReplayEnabled(false);
-    m_fieldWidget->setInteractiveEditingEnabled(true);
 
     connect(&m_simulationTimer, &QTimer::timeout, this, &MainWindow::onSimulationStep);
     connect(m_fieldWidget, &SoccerFieldWidget::replayRequested, this, &MainWindow::onReplayRequested);
     m_simulationTimer.setInterval(16);
 
-    setupEditorToolbar();
-    if (!setupOutOfBoundsScenario()) {
-        refreshEditorUiState();
+    setupPlaybackToolbar();
+    if (!loadConfiguredScene()) {
+        refreshPlaybackUiState();
         return;
     }
 
-    refreshEditorUiState();
+    refreshPlaybackUiState();
 }
 
 void MainWindow::onSimulationStep()
@@ -222,7 +221,10 @@ void MainWindow::onSimulationStep()
 void MainWindow::onReplayRequested()
 {
     onResetRequested();
-    startSimulation(m_sceneDurationSeconds);
+    const float replayDuration = (m_maxSimulationDuration > 0.0f)
+        ? m_maxSimulationDuration
+        : m_sceneDurationSeconds;
+    startSimulation(replayDuration);
 }
 
 void MainWindow::onPlayPauseRequested()
@@ -277,7 +279,7 @@ void MainWindow::onSaveRequested()
     statusBar()->showMessage(QString("Saved scene to %1").arg(m_loadedScenePath), 2200);
 }
 
-bool MainWindow::setupOutOfBoundsScenario()
+bool MainWindow::loadConfiguredScene()
 {
     const QString appDir = QCoreApplication::applicationDirPath();
     // Resolve scene path relative to build output directory.
@@ -288,7 +290,7 @@ bool MainWindow::setupOutOfBoundsScenario()
     QFile sceneFile(scenePath);
     if (!sceneFile.open(QIODevice::ReadOnly)) {
         statusBar()->showMessage(
-            QString("Scene load failed: unable to open %1 (update sceneRelativePath in setupOutOfBoundsScenario)")
+            QString("Scene load failed: unable to open %1 (update sceneRelativePath in loadConfiguredScene)")
                 .arg(scenePath),
             0);
         return false;
@@ -357,17 +359,17 @@ bool MainWindow::applySceneBytes(const QByteArray& sceneBytes, QString* errorMes
     return true;
 }
 
-void MainWindow::setupEditorToolbar()
+void MainWindow::setupPlaybackToolbar()
 {
-    QToolBar* editorToolbar = addToolBar("Scenario Editor");
-    editorToolbar->setMovable(false);
+    QToolBar* playbackToolbar = addToolBar("Playback Controls");
+    playbackToolbar->setMovable(false);
 
-    m_playPauseAction = editorToolbar->addAction("Play", this, &MainWindow::onPlayPauseRequested);
-    m_resetAction = editorToolbar->addAction("Reset", this, &MainWindow::onResetRequested);
-    m_saveAction = editorToolbar->addAction("Save", this, &MainWindow::onSaveRequested);
+    m_playPauseAction = playbackToolbar->addAction("Play", this, &MainWindow::onPlayPauseRequested);
+    m_resetAction = playbackToolbar->addAction("Reset", this, &MainWindow::onResetRequested);
+    m_saveAction = playbackToolbar->addAction("Save", this, &MainWindow::onSaveRequested);
 }
 
-void MainWindow::refreshEditorUiState()
+void MainWindow::refreshPlaybackUiState()
 {
     const bool running = m_simulationTimer.isActive();
 
@@ -381,7 +383,6 @@ void MainWindow::refreshEditorUiState()
         m_saveAction->setEnabled(!running && !m_loadedScenePath.isEmpty());
     }
 
-    m_fieldWidget->setInteractiveEditingEnabled(!running);
 }
 
 QByteArray MainWindow::buildSceneJsonBytes() const
@@ -449,7 +450,7 @@ void MainWindow::startSimulation(float durationSeconds)
     m_fieldWidget->setReplayEnabled(false);
     statusBar()->showMessage("Simulation running...", 1000);
     m_simulationTimer.start();
-    refreshEditorUiState();
+    refreshPlaybackUiState();
 }
 
 void MainWindow::stopSimulation()
@@ -459,7 +460,7 @@ void MainWindow::stopSimulation()
     }
 
     m_fieldWidget->setReplayEnabled(true);
-    refreshEditorUiState();
+    refreshPlaybackUiState();
 }
 
 MainWindow::~MainWindow()
