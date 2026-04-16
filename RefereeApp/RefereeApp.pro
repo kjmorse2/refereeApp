@@ -2,6 +2,8 @@ QT += widgets
 
 CONFIG += c++17
 
+INCLUDEPATH += ../SoccerFieldLib
+
 # You can make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
@@ -58,11 +60,11 @@ SOURCES += \
     model/module.cpp \
     model/question.cpp \
     model/topic.cpp \
-    model/soccerfield.cpp \
+    ../SoccerFieldLib/soccerfield.cpp \
+    ../SoccerFieldLib/soccerfieldwidget.cpp \
     view/explanationscreen.cpp \
     view/moduleoverviewscreen.cpp \
     view/questionscreen.cpp \
-    view/soccerfieldwidget.cpp \
     view/mainwindow.cpp \
     main.cpp \
     view/startscreen.cpp \
@@ -121,10 +123,11 @@ HEADERS += \
     model/module.h \
     model/question.h \
     model/topic.h \
-    model/soccerfield.h \
+    ../SoccerFieldLib/SoccerFieldLib_global.h \
+    ../SoccerFieldLib/soccerfield.h \
+    ../SoccerFieldLib/soccerfieldwidget.h \
     view/explanationscreen.h \
     view/questionscreen.h \
-    view/soccerfieldwidget.h \
     view/mainwindow.h \
     view/startscreen.h \
     view/moduleoverviewscreen.h \
@@ -143,4 +146,5 @@ DISTFILES += \
     Box2D/CMakeLists.txt
 
 RESOURCES += \
-    course.qrc
+    course.qrc \
+    ../SoccerFieldLib/images.qrc
