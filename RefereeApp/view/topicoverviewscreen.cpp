@@ -53,7 +53,14 @@ TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *paren
         tFont.setBold(true);
         titleLabel->setFont(tFont);
 
-        QString score = QString::fromStdString(std::to_string(top->getBestAccuracy()));
+        // Display Score
+        QString score;
+        if(top->getBestAccuracy() == 0){
+            score = "0%";
+        }
+        else{
+            score = QString::fromStdString(std::to_string(top->getBestAccuracy()) + "%");
+        }
         auto *descLabel = new QLabel(score, card);
         descLabel->setWordWrap(true);
         QFont dFont = descLabel->font();
