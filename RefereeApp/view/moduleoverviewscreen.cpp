@@ -82,8 +82,18 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
         dFont.setPointSize(11);
         descLabel->setFont(dFont);
 
+        // Display how many topics are complete
         if (unlocked) {
-            QString score = QString::fromStdString(std::to_string(mod->getScore()));
+            auto topics = mod->getTopics();
+            int completedTopics = 0;
+            int totalTopics = 0;
+            for(auto topic : topics){
+                if(topic->passed()){
+                    completedTopics++;
+                }
+                totalTopics++;
+            }
+            QString score = QString::fromStdString(std::to_string(completedTopics) + " / " + std::to_string(totalTopics) + " topics completed.");
             descLabel->setText(score);
         } else {
             descLabel->setText("Locked");
