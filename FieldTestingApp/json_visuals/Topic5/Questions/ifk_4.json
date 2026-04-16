@@ -1,0 +1,62 @@
+{
+    "ball": {
+        "position": {
+            "x": 80.97787475585938,
+            "y": 42.49980926513672
+        },
+        "velocity": {
+            "x": 20.710716247558594,
+            "y": -9.450187683105469
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "13",
+            "position": {
+                "x": 78.9370346069336,
+                "y": 43.27196502685547
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 16.942100524902344,
+                "y": -7.5305938720703125
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 96.37022399902344,
+                "y": 32.88386535644531
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -1.5858078002929688,
+                "y": 10.830307006835938
+            }
+        },
+        {
+            "number": "6",
+            "position": {
+                "x": 78.95286560058594,
+                "y": 40.794307708740234
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 52.55035400390625,
+                "y": -14.964523315429688
+            }
+        }
+    ],
+    "simulationDurationSeconds": 2,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.68,
+            "width": 0.32,
+            "x": 0.68,
+            "y": 0.16
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 5 Question - Indirect Goal 4"
+}

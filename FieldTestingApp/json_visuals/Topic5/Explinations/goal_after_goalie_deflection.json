@@ -1,0 +1,62 @@
+{
+    "ball": {
+        "position": {
+            "x": 85.85609436035156,
+            "y": 33.24279022216797
+        },
+        "velocity": {
+            "x": 3.0918502807617188,
+            "y": -1.2885475158691406
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "9",
+            "position": {
+                "x": 83.1872329711914,
+                "y": 33.2248420715332
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 29.528160095214844,
+                "y": -1.2970161437988281
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 96.17427825927734,
+                "y": 29.800458908081055
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 0.05252838134765625,
+                "y": 12.824487686157227
+            }
+        },
+        {
+            "number": "4",
+            "position": {
+                "x": 92,
+                "y": 37
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 0.15140533447265625,
+                "y": -1.872406005859375
+            }
+        }
+    ],
+    "simulationDurationSeconds": 1.8,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.64,
+            "width": 0.3,
+            "x": 0.7,
+            "y": 0.18
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 5 - Goal After Goalie Deflection"
+}

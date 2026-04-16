@@ -1,0 +1,62 @@
+{
+    "ball": {
+        "position": {
+            "x": 81.71141815185547,
+            "y": 26.896699905395508
+        },
+        "velocity": {
+            "x": 0.1599884033203125,
+            "y": -0.36002159118652344
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "11",
+            "position": {
+                "x": 75.59446716308594,
+                "y": 24.111764907836914
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 33.79829406738281,
+                "y": 13.739900588989258
+            }
+        },
+        {
+            "number": "2",
+            "position": {
+                "x": 76.09849548339844,
+                "y": 27.924955368041992
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 25.8282470703125,
+                "y": -58.46649169921875
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 97,
+                "y": 34
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 0,
+                "y": 0
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.72,
+            "width": 0.44,
+            "x": 0.56,
+            "y": 0.14
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 6 - Foul Outside Penalty Area (Static)"
+}

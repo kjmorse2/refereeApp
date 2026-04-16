@@ -1,0 +1,62 @@
+{
+    "ball": {
+        "position": {
+            "x": 88.44673919677734,
+            "y": 28.49220848083496
+        },
+        "velocity": {
+            "x": 0.253753662109375,
+            "y": -0.3771781921386719
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "G",
+            "position": {
+                "x": 95.82756042480469,
+                "y": 32.07761764526367
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -0.32947540283203125,
+                "y": -16.42070770263672
+            }
+        },
+        {
+            "number": "4",
+            "position": {
+                "x": 90.45806121826172,
+                "y": 35.61995315551758
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 14.123954772949219,
+                "y": -7.119598388671875
+            }
+        },
+        {
+            "number": "10",
+            "position": {
+                "x": 86.17559051513672,
+                "y": 28.155086517333984
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 28.259544372558594,
+                "y": 3.9334678649902344
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.44,
+            "width": 0.24,
+            "x": 0.76,
+            "y": 0.28
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 3 Question - Corner Kick 1"
+}

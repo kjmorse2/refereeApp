@@ -1,0 +1,62 @@
+{
+    "ball": {
+        "position": {
+            "x": 90.38510131835938,
+            "y": 34.317352294921875
+        },
+        "velocity": {
+            "x": 1.1048126220703125,
+            "y": 0.6229019165039062
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "9",
+            "position": {
+                "x": 84.85903930664062,
+                "y": 36.29423904418945
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 41.724510192871094,
+                "y": -12.861766815185547
+            }
+        },
+        {
+            "number": "2",
+            "position": {
+                "x": 90.88379669189453,
+                "y": 37.50421905517578
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -55.11962890625,
+                "y": -27.435998916625977
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 97.15123748779297,
+                "y": 32.051307678222656
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -12.391242980957031,
+                "y": -1.06292724609375
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.72,
+            "width": 0.44,
+            "x": 0.56,
+            "y": 0.14
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 6 Question - Penalty Kick 3"
+}

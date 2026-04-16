@@ -1,0 +1,50 @@
+{
+    "ball": {
+        "position": {
+            "x": 64.52393341064453,
+            "y": 12.917535781860352
+        },
+        "velocity": {
+            "x": 0.16735076904296875,
+            "y": -0.14344215393066406
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "12",
+            "position": {
+                "x": 64.15167236328125,
+                "y": 14.699610710144043
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 3.3703231811523438,
+                "y": -23.85908317565918
+            }
+        },
+        {
+            "number": "3",
+            "position": {
+                "x": 62.70326614379883,
+                "y": 8.88652229309082
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 11.946544647216797,
+                "y": -0.9152841567993164
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.32,
+            "width": 0.418,
+            "x": 0.461,
+            "y": 0
+        },
+        "orientation": "vertical"
+    },
+    "windowTitle": "Topic 2 Question - Off Defender 2"
+}

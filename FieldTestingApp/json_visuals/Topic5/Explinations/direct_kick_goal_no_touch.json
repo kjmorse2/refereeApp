@@ -1,0 +1,50 @@
+{
+    "ball": {
+        "position": {
+            "x": 82.24639129638672,
+            "y": 34.866085052490234
+        },
+        "velocity": {
+            "x": 4.957479953765869,
+            "y": 0.4603557586669922
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "10",
+            "position": {
+                "x": 80.65835571289062,
+                "y": 34.8016357421875
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 21.29497528076172,
+                "y": 1.9540977478027344
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 97.48127746582031,
+                "y": 31.921241760253906
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 1.3049697875976562,
+                "y": 13.625736236572266
+            }
+        }
+    ],
+    "simulationDurationSeconds": 1,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.6,
+            "width": 0.3,
+            "x": 0.7,
+            "y": 0.2
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 5 - Direct Kick Goal"
+}

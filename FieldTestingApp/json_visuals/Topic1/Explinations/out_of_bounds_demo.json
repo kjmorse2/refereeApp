@@ -1,18 +1,26 @@
 {
-  "windowTitle": "Field Testing App - Sideline Out-of-Bounds Demo",
-  "simulationDurationSeconds": 2.5,
-  "view": {
-    "orientation": "vertical",
-    "focusRegionNormalized": {
-      "x": 0.40,
-      "y": 0.0,
-      "width": 0.20,
-      "height": 0.14
-    }
-  },
-  "boundaryMode": "open",
-  "ball": {
-    "position": { "x": 52.0, "y": 5.2 },
-    "velocity": { "x": 1.0, "y": -6.2 }
-  }
+    "ball": {
+        "position": {
+            "x": 54.982635498046875,
+            "y": 16.54916000366211
+        },
+        "velocity": {
+            "x": 5.41015625,
+            "y": -13.240036964416504
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+    ],
+    "simulationDurationSeconds": 2.5,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.42,
+            "width": 0.48,
+            "x": 0.36,
+            "y": 0
+        },
+        "orientation": "vertical"
+    },
+    "windowTitle": "Field Testing App - Sideline Out-of-Bounds Demo"
 }

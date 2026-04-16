@@ -1,0 +1,86 @@
+{
+    "ball": {
+        "position": {
+            "x": 71.33525085449219,
+            "y": 36.11812210083008
+        },
+        "velocity": {
+            "x": 4.021415710449219,
+            "y": -2.95257568359375
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "8",
+            "position": {
+                "x": 69.00865173339844,
+                "y": 37.49704360961914
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 27.964706420898438,
+                "y": -25.922260284423828
+            }
+        },
+        {
+            "number": "11",
+            "position": {
+                "x": 86.50921630859375,
+                "y": 26.224382400512695
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 4.878578186035156,
+                "y": -1.0767745971679688
+            }
+        },
+        {
+            "number": "4",
+            "position": {
+                "x": 83.06402587890625,
+                "y": 21.724632263183594
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 5.537376403808594,
+                "y": -2.375802993774414
+            }
+        },
+        {
+            "number": "5",
+            "position": {
+                "x": 73.20362091064453,
+                "y": 25.488359451293945
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 0.7011032104492188,
+                "y": -0.6323146820068359
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 95.76322937011719,
+                "y": 33.97301483154297
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -0.5106353759765625,
+                "y": 0.5423736572265625
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 1,
+            "width": 1,
+            "x": 0.5,
+            "y": 0
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 4 - Illegal Offside Receive"
+}

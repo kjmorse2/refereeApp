@@ -282,7 +282,7 @@ bool MainWindow::setupOutOfBoundsScenario()
     const QString appDir = QCoreApplication::applicationDirPath();
     // Resolve scene path relative to build output directory.
     // Placeholder: update this relative path to whichever visual you want to test.
-    const QString sceneRelativePath = "../../json_visuals/Topic2/Explinations/attacker_throw_in.json";
+    const QString sceneRelativePath = "../../json_visuals/Topic6/Questions/pk_5.json";
     const QString scenePath = QDir(appDir).filePath(sceneRelativePath);
 
     QFile sceneFile(scenePath);
@@ -423,6 +423,7 @@ QByteArray MainWindow::buildSceneJsonBytes() const
     for (const PlayerSnapshot& player : m_fieldModel.players()) {
         QJsonObject playerObject;
         playerObject.insert("team", teamIdToString(player.team));
+        playerObject.insert("number", player.number);
 
         QJsonObject positionObject;
         positionObject.insert("x", player.position.x);

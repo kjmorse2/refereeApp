@@ -1,0 +1,50 @@
+{
+    "ball": {
+        "position": {
+            "x": 78.83000183105469,
+            "y": 56.867271423339844
+        },
+        "velocity": {
+            "x": 0.5566787719726562,
+            "y": 15.80575942993164
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "2",
+            "position": {
+                "x": 75.80340576171875,
+                "y": 59.8071174621582
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 11.143951416015625,
+                "y": 0.6915855407714844
+            }
+        },
+        {
+            "number": "9",
+            "position": {
+                "x": 78.94168090820312,
+                "y": 54.89735794067383
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 0.05634307861328125,
+                "y": 14.8614501953125
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.32,
+            "width": 0.418,
+            "x": 0.582,
+            "y": 0.68
+        },
+        "orientation": "vertical"
+    },
+    "windowTitle": "Topic 2 Question - Off Attacker 3"
+}

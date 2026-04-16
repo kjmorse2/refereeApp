@@ -1,0 +1,86 @@
+{
+    "ball": {
+        "position": {
+            "x": 34.264774322509766,
+            "y": 32.58604049682617
+        },
+        "velocity": {
+            "x": 6.740608215332031,
+            "y": -2.5769805908203125
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "8",
+            "position": {
+                "x": 31.700761795043945,
+                "y": 34.376155853271484
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 31.679162979125977,
+                "y": -27.291574478149414
+            }
+        },
+        {
+            "number": "10",
+            "position": {
+                "x": 52.96142578125,
+                "y": 21.8631534576416
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 16.398143768310547,
+                "y": 4.635839462280273
+            }
+        },
+        {
+            "number": "4",
+            "position": {
+                "x": 30.096832275390625,
+                "y": 28.4488582611084
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 2.374601364135742,
+                "y": 13.68626594543457
+            }
+        },
+        {
+            "number": "5",
+            "position": {
+                "x": 77.38514709472656,
+                "y": 28.030067443847656
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -6.0372161865234375,
+                "y": -4.799289703369141
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 98.27235412597656,
+                "y": 34.3205680847168
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -19.32384490966797,
+                "y": 0.3885650634765625
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 1,
+            "width": 1,
+            "x": 0,
+            "y": 0
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 4 Question - Onside 1"
+}
