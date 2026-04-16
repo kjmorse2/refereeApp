@@ -123,11 +123,20 @@ SoccerFieldWidget::SoccerFieldWidget(QWidget *parent)
     , m_cachedFieldHeight(-1.0f)
     , m_cachedOrientation(FieldOrientation::Horizontal)
     , m_sceneSimulationDurationSeconds(5.0f)
+    , m_hostReplayEnabled(false)
+    , m_replayLocked(false)
+    , m_replayUnlockTimer(new QTimer(this))
     , m_replayButton(new QPushButton("Replay", this))
 {
-    m_replayButton->setEnabled(false);
+    m_replayUnlockTimer->setSingleShot(true);
+    connect(m_replayUnlockTimer, &QTimer::timeout, this, [this]() {
+        m_replayLocked = false;
+        applyReplayButtonEnabledState();
+    });
+
     m_replayButton->setFixedHeight(30);
     m_replayButton->setFixedWidth(92);
+    applyReplayButtonEnabledState();
     connect(m_replayButton, &QPushButton::clicked, this, &SoccerFieldWidget::replayRequested);
 }
 
@@ -193,6 +202,7 @@ bool SoccerFieldWidget::loadSceneFromJsonObject(const QJsonObject& sceneObject, 
     m_sceneSimulationDurationSeconds = viewConfig.simulationDurationSeconds;
     setOrientation(viewConfig.orientation);
     setFocusRegionNormalized(viewConfig.focusRegionNormalized);
+    lockReplayUntilSceneCompletes();
     refresh();
     return true;
 }
@@ -218,7 +228,8 @@ float SoccerFieldWidget::sceneSimulationDurationSeconds() const
 
 void SoccerFieldWidget::setReplayEnabled(bool enabled)
 {
-    m_replayButton->setEnabled(enabled);
+    m_hostReplayEnabled = enabled;
+    applyReplayButtonEnabledState();
 }
 
 void SoccerFieldWidget::refresh()
@@ -445,4 +456,25 @@ QRectF SoccerFieldWidget::clampedNormalizedRegion(const QRectF& normalizedRegion
     }
 
     return QRectF(QPointF(minX, minY), QPointF(maxX, maxY));
+}
+
+void SoccerFieldWidget::applyReplayButtonEnabledState()
+{
+    const bool enabled = m_hostReplayEnabled && !m_replayLocked;
+    m_replayButton->setEnabled(enabled);
+}
+
+void SoccerFieldWidget::lockReplayUntilSceneCompletes()
+{
+    m_replayLocked = true;
+    applyReplayButtonEnabledState();
+
+    const int durationMs = qMax(0, qRound(m_sceneSimulationDurationSeconds * 1000.0f));
+    if (durationMs == 0) {
+        m_replayLocked = false;
+        applyReplayButtonEnabledState();
+        return;
+    }
+
+    m_replayUnlockTimer->start(durationMs);
 }

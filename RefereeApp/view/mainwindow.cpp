@@ -77,6 +77,7 @@ MainWindow::MainWindow(QWidget *parent)
 }
 
 void MainWindow::showModuleOverview() {
+    m_moduleOverview->refreshModuleStates();
     m_stack->setCurrentWidget(m_moduleOverview);
 }
 
@@ -93,6 +94,7 @@ void MainWindow::onTopicSelected(int topicIndex) {
     {
         offset += m_course->getModule(i)->getTopics().size();
     }
+    m_explanationScreens[offset + topicIndex]->resetForTopicStart();
     m_stack->setCurrentWidget(m_explanationScreens[offset + topicIndex]);
 }
 
@@ -103,6 +105,7 @@ void MainWindow::onExplanationsFinished(int topicIndex)
     {
         offset += m_course->getModule(i)->getTopics().size();
     }
+    m_questionScreens[offset + topicIndex]->resetForTopicStart();
     m_stack->setCurrentWidget(m_questionScreens[offset + topicIndex]);
 }
 
@@ -117,6 +120,7 @@ void MainWindow::onBackToStart() {
 }
 
 void MainWindow::onBackToModuleOverview() {
+    m_moduleOverview->refreshModuleStates();
     m_stack->setCurrentWidget(m_moduleOverview);
 }
 

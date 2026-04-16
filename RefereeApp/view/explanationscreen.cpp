@@ -49,6 +49,14 @@ ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *pare
    loadCurrentExplanationScene();
 }
 
+void ExplanationScreen::resetForTopicStart()
+{
+   m_simulationTimer.stop();
+   m_currentSlideIndex = 0;
+   m_textLabel->setText(m_topic->getExplanation()->getText(m_currentSlideIndex));
+   loadCurrentExplanationScene();
+}
+
 void ExplanationScreen::onNextClicked()
 {
     m_simulationTimer.stop();

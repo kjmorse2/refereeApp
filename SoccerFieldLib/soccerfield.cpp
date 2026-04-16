@@ -377,12 +377,22 @@ bool SoccerFieldModel::loadSceneFromJson(const QByteArray& jsonBytes, QString* e
     clearPlayers();
     setBoundaryMode(sceneBoundaryMode);
 
+    if (m_ballBody != nullptr) {
+        m_world.DestroyBody(m_ballBody);
+        m_ballBody = nullptr;
+    }
+
+    const BodyPhysics ballPhysics = defaultBallPhysics();
+    m_ballRadius = ballPhysics.radius;
+    m_ballBody = createDynamicCircle(ballPosition, ballVelocity, ballPhysics);
+    m_ballBody->SetAngularVelocity(0.0f);
+    m_ballBody->SetAwake(true);
+
     for (const PlayerCreateInfo& player : parsedPlayers) {
         addPlayer(player);
     }
 
-    setBallPosition(ballPosition);
-    setBallVelocity(ballVelocity);
+    m_world.ClearForces();
 
     if (errorMessage != nullptr) {
         errorMessage->clear();

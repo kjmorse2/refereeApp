@@ -13,6 +13,7 @@ class QuestionScreen : public QWidget
     Q_OBJECT
 public:
     explicit QuestionScreen(Topic* topic, int topicIndex, QWidget *parent = nullptr);
+    void resetForTopicStart();
 public slots:
     /// \brief Sequence for showing answer validity and making 'Next' button visible
     /// /param isCorrect - true if the answer chosen was correct, false if not

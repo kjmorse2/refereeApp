@@ -5,6 +5,8 @@
 #include <QRectF>
 #include <QPixmap>
 
+#include <QTimer>
+
 #include <memory>
 
 class QPushButton;
@@ -82,6 +84,10 @@ private:
     void ensureFieldBackground(float fieldWidth, float fieldHeight);
     /// \brief Rebuilds cached static field markings pixmap.
     void rebuildFieldBackground(float fieldWidth, float fieldHeight);
+    /// \brief Re-applies replay button enabled state using host + lock constraints.
+    void applyReplayButtonEnabledState();
+    /// \brief Locks replay button for the loaded scene duration.
+    void lockReplayUntilSceneCompletes();
 
     /// \brief Model used as the render data source.
     SoccerFieldModel* m_model;
@@ -103,6 +109,12 @@ private:
     FieldOrientation m_cachedOrientation;
     /// \brief Last parsed simulation duration from scene metadata.
     float m_sceneSimulationDurationSeconds;
+    /// \brief Host-controlled replay enable preference.
+    bool m_hostReplayEnabled;
+    /// \brief Temporary replay lock active while scenario is expected to be running.
+    bool m_replayLocked;
+    /// \brief Timer used to release replay lock after scenario duration.
+    QTimer* m_replayUnlockTimer;
     /// \brief Overlay replay button anchored to top-right.
     QPushButton* m_replayButton;
 };

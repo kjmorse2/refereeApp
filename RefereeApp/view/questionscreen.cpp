@@ -118,6 +118,26 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     loadCurrentQuestionScene();
 }
 
+void QuestionScreen::resetForTopicStart()
+{
+    m_simulationTimer.stop();
+    m_currentQuestionIndex = 0;
+    m_answerChoiceIndex = 0;
+    m_correctAnswerCount = 0;
+    m_hasAnsweredCurrentQuestion = false;
+    m_nextButton->setVisible(false);
+    m_callOnTeam1->setEnabled(true);
+    m_callOnTeam2->setEnabled(true);
+
+    if (m_topic->getQuestionCount() > 0) {
+        m_questionTextLabel->setText(m_topic->getQuestion(0)->getQuestionText());
+        m_callOnTeam1->setText(m_topic->getQuestion(0)->getAnswerChoice(0));
+        m_callOnTeam2->setText(m_topic->getQuestion(0)->getAnswerChoice(1));
+    }
+
+    loadCurrentQuestionScene();
+}
+
 void QuestionScreen::flashButton(QPushButton *button, const QString &color, const QString &text)
 {
     const QString originalText = button->text();

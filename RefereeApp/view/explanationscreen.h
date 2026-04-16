@@ -14,6 +14,7 @@ class ExplanationScreen : public QWidget
 
 public:
     explicit ExplanationScreen(Topic* topic, int topicIndex, QWidget *parent = nullptr);
+    void resetForTopicStart();
 
 signals:
     void explanationsFinished(int topicIndex);
