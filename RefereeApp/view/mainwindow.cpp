@@ -35,23 +35,28 @@ MainWindow::MainWindow(QWidget *parent)
         connect(topicScreen, &TopicOverviewScreen::topicSelected, this, &MainWindow::onTopicSelected);
     }
 
-    for (int i = 0; i < m_course->getModuleCount(); i++)
+    int globalTopicNumber = 1;
+    for (int moduleIndex = 0; moduleIndex < m_course->getModuleCount(); moduleIndex++)
     {
-        Module* mod = m_course->getModule(i);
-        for (int i = 0; i < mod->getTopicCount(); i++)
+        Module* mod = m_course->getModule(moduleIndex);
+        for (int topicIndex = 0; topicIndex < mod->getTopicCount(); topicIndex++)
         {
-            Topic* topic = mod->getTopic(i);
-            auto *explanationScreen = new ExplanationScreen(topic, i, this);
+            Topic* topic = mod->getTopic(topicIndex);
+            topic->setVisualTopicNumber(globalTopicNumber);
+
+            auto *explanationScreen = new ExplanationScreen(topic, topicIndex, this);
             m_explanationScreens.append(explanationScreen);
             m_stack->addWidget(explanationScreen);
             connect(explanationScreen, &ExplanationScreen::explanationsFinished, this, &MainWindow::onExplanationsFinished);
             connect(explanationScreen, &ExplanationScreen::backRequested, this, &MainWindow::onBackToTopicOverview);
 
-            auto *questionScreen = new QuestionScreen(topic, i, this);
+            auto *questionScreen = new QuestionScreen(topic, topicIndex, this);
             m_questionScreens.append(questionScreen);
             m_stack->addWidget(questionScreen);
             connect(questionScreen, &QuestionScreen::questionsFinished, this, &MainWindow::onQuestionsFinished);
             connect(questionScreen, &QuestionScreen::backRequested, this, &MainWindow::onBackToTopicOverview);
+
+            ++globalTopicNumber;
         }
     }
 
@@ -103,7 +108,8 @@ void MainWindow::onExplanationsFinished(int topicIndex)
 
 void MainWindow::onQuestionsFinished(int topicIndex)
 {
-    // TODO: transition to score screen for topic
+    Q_UNUSED(topicIndex);
+    onBackToTopicOverview();
 }
 
 void MainWindow::onBackToStart() {
@@ -115,6 +121,8 @@ void MainWindow::onBackToModuleOverview() {
 }
 
 void MainWindow::onBackToTopicOverview() {
-    if (m_currentModuleIndex >= 0 && m_currentModuleIndex < m_topicOverviews.size())
+    if (m_currentModuleIndex >= 0 && m_currentModuleIndex < m_topicOverviews.size()) {
+        m_topicOverviews[m_currentModuleIndex]->refreshScores();
         m_stack->setCurrentWidget(m_topicOverviews[m_currentModuleIndex]);
+    }
 }

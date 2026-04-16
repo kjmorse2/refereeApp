@@ -3,6 +3,8 @@
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QFile>
+#include <QDebug>
 
 ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *parent) :QWidget(parent)
 {
@@ -13,6 +15,7 @@ ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *pare
     // Back button
     auto *backBtn = new QPushButton("← Back", this);
     connect(backBtn, &QPushButton::clicked, this, &ExplanationScreen::backRequested);
+   outerLayout->addWidget(backBtn, 0, Qt::AlignLeft);
 
     auto *heading = new QLabel("Explanations", this);
     heading->setAlignment(Qt::AlignCenter);
@@ -25,21 +28,30 @@ ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *pare
     m_topic = topic;
     m_topicIndex = topicIndex;
     m_currentSlideIndex = 0;
+   m_simulationTimeRemainingSeconds = 0.0f;
 
     m_textLabel = new QLabel(this);
     m_textLabel->setWordWrap(true);
     m_textLabel->setText(m_topic->getExplanation()->getText(m_currentSlideIndex));
 
+   m_soccerField = new SoccerFieldWidget(this);
+
     m_nextButton = new QPushButton("Next", this);
 
     outerLayout->addWidget(m_textLabel);
+   outerLayout->addWidget(m_soccerField, 1);
     outerLayout->addWidget(m_nextButton);
 
     connect(m_nextButton, &QPushButton::clicked, this, &ExplanationScreen::onNextClicked);
+   connect(&m_simulationTimer, &QTimer::timeout, this, &ExplanationScreen::onSimulationStep);
+   connect(m_soccerField, &SoccerFieldWidget::replayRequested, this, &ExplanationScreen::onReplayRequested);
+
+   loadCurrentExplanationScene();
 }
 
 void ExplanationScreen::onNextClicked()
 {
+    m_simulationTimer.stop();
      m_currentSlideIndex++;
      if (m_currentSlideIndex >= m_topic->getExplanation()->getCount())
      {
@@ -48,6 +60,78 @@ void ExplanationScreen::onNextClicked()
      else 
      {
         m_textLabel->setText(m_topic->getExplanation()->getText(m_currentSlideIndex));
+      loadCurrentExplanationScene();
      }
 
+}
+
+void ExplanationScreen::loadCurrentExplanationScene()
+{
+   const QString scenePath = m_topic->getExplanationVisualPathForSlide(m_currentSlideIndex);
+   if (scenePath.isEmpty()) {
+      m_currentSceneBytes.clear();
+      m_soccerField->setReplayEnabled(false);
+      m_soccerField->refresh();
+      return;
+   }
+
+   QFile sceneFile(scenePath);
+   if (!sceneFile.open(QIODevice::ReadOnly)) {
+      qWarning() << "Failed to open explanation scene" << scenePath;
+      m_currentSceneBytes.clear();
+      m_soccerField->setReplayEnabled(false);
+      return;
+   }
+
+   m_currentSceneBytes = sceneFile.readAll();
+
+   QString errorMessage;
+   if (!m_soccerField->loadSceneFromJson(m_currentSceneBytes, &errorMessage)) {
+      qWarning() << "Failed to load explanation scene" << scenePath << errorMessage;
+      m_currentSceneBytes.clear();
+      m_soccerField->setReplayEnabled(false);
+      return;
+   }
+
+   m_soccerField->setReplayEnabled(true);
+   startScenePlayback();
+}
+
+void ExplanationScreen::startScenePlayback()
+{
+   m_simulationTimeRemainingSeconds = m_soccerField->sceneSimulationDurationSeconds();
+   m_simulationTimer.start(16);
+}
+
+void ExplanationScreen::onSimulationStep()
+{
+   SoccerFieldModel* fieldModel = m_soccerField->model();
+   if (fieldModel == nullptr) {
+      m_simulationTimer.stop();
+      return;
+   }
+
+   constexpr float kTimeStepSeconds = 1.0f / 60.0f;
+   fieldModel->step(kTimeStepSeconds);
+   m_soccerField->refresh();
+
+   m_simulationTimeRemainingSeconds -= kTimeStepSeconds;
+   if (m_simulationTimeRemainingSeconds <= 0.0f) {
+      m_simulationTimer.stop();
+   }
+}
+
+void ExplanationScreen::onReplayRequested()
+{
+   if (m_currentSceneBytes.isEmpty()) {
+      return;
+   }
+
+   QString errorMessage;
+   if (!m_soccerField->loadSceneFromJson(m_currentSceneBytes, &errorMessage)) {
+      qWarning() << "Failed to replay explanation scene:" << errorMessage;
+      return;
+   }
+
+   startScenePlayback();
 }

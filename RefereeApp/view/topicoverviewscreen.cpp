@@ -5,8 +5,24 @@
 #include <QLabel>
 #include <QPushButton>
 
+namespace {
+
+QString formatScoreText(const Topic* topic)
+{
+    if (topic == nullptr) {
+        return "0%";
+    }
+
+    const int percent = static_cast<int>(topic->getBestAccuracy() * 100.0);
+    return QString::number(percent) + "%";
+}
+
+}
+
 TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *parent) : QWidget(parent)
 {
+    m_topics = topics;
+
     auto *outerLayout = new QVBoxLayout(this);
     outerLayout->setAlignment(Qt::AlignCenter);
     outerLayout->setSpacing(20);
@@ -26,8 +42,8 @@ TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *paren
     outerLayout->addWidget(heading);
 
     // One card-style button per topic
-    for (int i = 0; i < topics.size(); ++i) {
-        Topic *&top = topics[i];
+    for (int i = 0; i < m_topics.size(); ++i) {
+        Topic *top = m_topics[i];
 
         auto *card = new QWidget(this);
         card->setFixedWidth(480);
@@ -54,18 +70,13 @@ TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *paren
         titleLabel->setFont(tFont);
 
         // Display Score
-        QString score;
-        if(top->getBestAccuracy() == 0){
-            score = "0%";
-        }
-        else{
-            score = QString::fromStdString(std::to_string(top->getBestAccuracy()) + "%");
-        }
+        const QString score = formatScoreText(top);
         auto *descLabel = new QLabel(score, card);
         descLabel->setWordWrap(true);
         QFont dFont = descLabel->font();
         dFont.setPointSize(11);
         descLabel->setFont(dFont);
+        m_scoreLabels.append(descLabel);
 
         textLayout->addWidget(titleLabel);
         textLayout->addWidget(descLabel);
@@ -84,4 +95,12 @@ TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *paren
     }
 
     outerLayout->addStretch();
+}
+
+void TopicOverviewScreen::refreshScores()
+{
+    const int labelCount = qMin(m_topics.size(), m_scoreLabels.size());
+    for (int i = 0; i < labelCount; ++i) {
+        m_scoreLabels[i]->setText(formatScoreText(m_topics[i]));
+    }
 }

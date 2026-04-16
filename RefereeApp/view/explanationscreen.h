@@ -4,7 +4,9 @@
 #include <QWidget>
 #include <QLabel>
 #include <QPushButton>
+#include <QTimer>
 #include "../model/topic.h"
+#include "../../SoccerFieldLib/soccerfieldwidget.h"
 
 class ExplanationScreen : public QWidget
 {
@@ -19,13 +21,23 @@ signals:
 
 private slots:
     void onNextClicked();
+    void onSimulationStep();
+    void onReplayRequested();
 
 private:
     Topic* m_topic;
     int m_topicIndex;
     int m_currentSlideIndex;
     QLabel* m_textLabel;
+    SoccerFieldWidget* m_soccerField;
     QPushButton* m_nextButton;
+
+    QTimer m_simulationTimer;
+    float m_simulationTimeRemainingSeconds;
+    QByteArray m_currentSceneBytes;
+
+    void loadCurrentExplanationScene();
+    void startScenePlayback();
 };
 
 #endif // EXPLANATIONSCREEN_H

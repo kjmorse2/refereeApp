@@ -4,8 +4,9 @@
 #include <QWidget>
 #include <QLabel>
 #include <QPushButton>
+#include <QTimer>
 #include "../model/topic.h"
-#include "soccerfieldwidget.h"
+#include "../../SoccerFieldLib/soccerfieldwidget.h"
 
 class QuestionScreen : public QWidget
 {
@@ -55,8 +56,35 @@ private:
     /// \brief The index of the question being shown.
     int m_currentQuestionIndex;
 
+    /// \brief Count of correct answers for the current topic run.
+    int m_correctAnswerCount;
+
+    /// \brief True after the current question has been answered once.
+    bool m_hasAnsweredCurrentQuestion;
+
     /// \brief Helper method for flashing button color and displaying answer validity.
     void flashButton(QPushButton *button, const QString &color, const QString &text);
+
+    /// \brief Loads and starts playback for the current question visual scene.
+    void loadCurrentQuestionScene();
+
+    /// \brief Starts stepping the loaded scene simulation.
+    void startScenePlayback();
+
+    /// \brief Steps simulation and redraws field.
+    void onSimulationStep();
+
+    /// \brief Reloads current scene and replays from start.
+    void onReplayRequested();
+
+    /// \brief Timer driving simulation playback.
+    QTimer m_simulationTimer;
+
+    /// \brief Remaining playback budget in seconds.
+    float m_simulationTimeRemainingSeconds;
+
+    /// \brief Raw bytes for currently loaded scene, used for replay reset.
+    QByteArray m_currentSceneBytes;
 
 private slots:
     /// \brief Moves to the next Question.

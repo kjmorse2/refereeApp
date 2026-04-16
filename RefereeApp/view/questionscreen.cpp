@@ -5,6 +5,8 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QTimer>
+#include <QFile>
+#include <QDebug>
 
 QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     : QWidget{parent}
@@ -13,6 +15,9 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     m_topicIndex = topicIndex;
     m_currentQuestionIndex = 0;
     m_answerChoiceIndex = 0;
+    m_correctAnswerCount = 0;
+    m_hasAnsweredCurrentQuestion = false;
+    m_simulationTimeRemainingSeconds = 0.0f;
 
     auto *outerLayout = new QVBoxLayout(this);
     outerLayout->setSpacing(0);
@@ -29,6 +34,7 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     // Back button
     auto *backBtn = new QPushButton("← Back", this);
     connect(backBtn, &QPushButton::clicked, this, &QuestionScreen::backRequested);
+    topLayout->addWidget(backBtn, 0, Qt::AlignLeft);
 
     m_questionTextLabel = new QLabel(topSection);
     m_questionTextLabel->setWordWrap(true);
@@ -36,8 +42,9 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     QFont qFont = m_questionTextLabel->font();
     qFont.setPointSize(14);
     m_questionTextLabel->setFont(qFont);
-    if (m_topic->getQuestionCount() > 0)
+    if (m_topic->getQuestionCount() > 0) {
         m_questionTextLabel->setText(m_topic->getQuestion(0)->getQuestionText());
+    }
     topLayout->addWidget(m_questionTextLabel);
 
     outerLayout->addWidget(topSection);
@@ -100,6 +107,15 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     connect(this, &QuestionScreen::answerChoiceSelected, m_topic, &Topic::checkAnswerChoice);
     connect(m_topic, &Topic::answerValidityChecked, this, &QuestionScreen::onAnswerValidityChecked);
     connect(m_nextButton, &QPushButton::clicked, this, &QuestionScreen::onNextClicked);
+    connect(&m_simulationTimer, &QTimer::timeout, this, &QuestionScreen::onSimulationStep);
+    connect(m_soccerField, &SoccerFieldWidget::replayRequested, this, &QuestionScreen::onReplayRequested);
+
+    if (m_topic->getQuestionCount() > 0) {
+        m_callOnTeam1->setText(m_topic->getQuestion(0)->getAnswerChoice(0));
+        m_callOnTeam2->setText(m_topic->getQuestion(0)->getAnswerChoice(1));
+    }
+
+    loadCurrentQuestionScene();
 }
 
 void QuestionScreen::flashButton(QPushButton *button, const QString &color, const QString &text)
@@ -119,17 +135,35 @@ void QuestionScreen::flashButton(QPushButton *button, const QString &color, cons
 
 void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
 {
+    if (m_hasAnsweredCurrentQuestion) {
+        return;
+    }
+
+    m_hasAnsweredCurrentQuestion = true;
     const QString feedbackColor = isCorrect ? "#28a745" : "#dc3545";
     const QString feedbackText  = isCorrect ? "Correct"  : "Incorrect";
 
     QPushButton *chosenButton = (m_answerChoiceIndex == 0) ? m_callOnTeam1 : m_callOnTeam2;
     flashButton(chosenButton, feedbackColor, feedbackText);
 
+    if (isCorrect) {
+        ++m_correctAnswerCount;
+    }
+
+    m_callOnTeam1->setEnabled(false);
+    m_callOnTeam2->setEnabled(false);
+
     m_nextButton->setVisible(true);
+
+    if (m_currentQuestionIndex == m_topic->getQuestionCount() - 1) {
+        m_topic->updateScore(m_correctAnswerCount);
+    }
 }
 
 void QuestionScreen::onNextClicked()
 {
+    m_simulationTimer.stop();
+
     m_currentQuestionIndex++;
     if (m_currentQuestionIndex >= m_topic->getQuestionCount())
     {
@@ -137,9 +171,84 @@ void QuestionScreen::onNextClicked()
     }
     else
     {
+        m_hasAnsweredCurrentQuestion = false;
+        m_callOnTeam1->setEnabled(true);
+        m_callOnTeam2->setEnabled(true);
         m_nextButton->setVisible(false);
         m_questionTextLabel->setText(m_topic->getQuestion(m_currentQuestionIndex)->getQuestionText());
         m_callOnTeam1->setText(m_topic->getQuestion(m_currentQuestionIndex)->getAnswerChoice(0));
         m_callOnTeam2->setText(m_topic->getQuestion(m_currentQuestionIndex)->getAnswerChoice(1));
+        loadCurrentQuestionScene();
     }
+}
+
+void QuestionScreen::loadCurrentQuestionScene()
+{
+    const QString scenePath = m_topic->getQuestionVisualPath(m_currentQuestionIndex);
+    if (scenePath.isEmpty()) {
+        m_currentSceneBytes.clear();
+        m_soccerField->setReplayEnabled(false);
+        m_soccerField->refresh();
+        return;
+    }
+
+    QFile sceneFile(scenePath);
+    if (!sceneFile.open(QIODevice::ReadOnly)) {
+        qWarning() << "Failed to open question scene" << scenePath;
+        m_currentSceneBytes.clear();
+        m_soccerField->setReplayEnabled(false);
+        return;
+    }
+
+    m_currentSceneBytes = sceneFile.readAll();
+
+    QString errorMessage;
+    if (!m_soccerField->loadSceneFromJson(m_currentSceneBytes, &errorMessage)) {
+        qWarning() << "Failed to load question scene" << scenePath << errorMessage;
+        m_currentSceneBytes.clear();
+        m_soccerField->setReplayEnabled(false);
+        return;
+    }
+
+    m_soccerField->setReplayEnabled(true);
+    startScenePlayback();
+}
+
+void QuestionScreen::startScenePlayback()
+{
+    m_simulationTimeRemainingSeconds = m_soccerField->sceneSimulationDurationSeconds();
+    m_simulationTimer.start(16);
+}
+
+void QuestionScreen::onSimulationStep()
+{
+    SoccerFieldModel* fieldModel = m_soccerField->model();
+    if (fieldModel == nullptr) {
+        m_simulationTimer.stop();
+        return;
+    }
+
+    constexpr float kTimeStepSeconds = 1.0f / 60.0f;
+    fieldModel->step(kTimeStepSeconds);
+    m_soccerField->refresh();
+
+    m_simulationTimeRemainingSeconds -= kTimeStepSeconds;
+    if (m_simulationTimeRemainingSeconds <= 0.0f) {
+        m_simulationTimer.stop();
+    }
+}
+
+void QuestionScreen::onReplayRequested()
+{
+    if (m_currentSceneBytes.isEmpty()) {
+        return;
+    }
+
+    QString errorMessage;
+    if (!m_soccerField->loadSceneFromJson(m_currentSceneBytes, &errorMessage)) {
+        qWarning() << "Failed to replay question scene:" << errorMessage;
+        return;
+    }
+
+    startScenePlayback();
 }

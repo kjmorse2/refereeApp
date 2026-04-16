@@ -1,12 +1,35 @@
 #include "topic.h"
 #include <QJsonArray>
+#include <QDir>
+#include <QDebug>
+
+namespace {
+
+QStringList listSceneResources(const QString& directoryPath)
+{
+    QDir dir(directoryPath);
+    if (!dir.exists()) {
+        return {};
+    }
+
+    const QStringList fileNames = dir.entryList({"*.json"}, QDir::Files, QDir::Name);
+    QStringList absoluteResourcePaths;
+    absoluteResourcePaths.reserve(fileNames.size());
+    for (const QString& fileName : fileNames) {
+        absoluteResourcePaths.append(dir.filePath(fileName));
+    }
+
+    return absoluteResourcePaths;
+}
+
+}
 
 Topic::Topic(QObject *parent)
-    : QObject{parent}, explanation(nullptr), score(0)
+    : QObject{parent}, explanation(nullptr), score(0), m_visualTopicNumber(-1)
 {}
 
 Topic::Topic(const QJsonObject& json, QObject *parent)
-    : QObject{parent}, score(0)
+    : QObject{parent}, score(0), m_visualTopicNumber(-1)
 {
     title = json["title"].toString();
     explanation = new Explanation(json["explanations"].toArray(), this);
@@ -75,6 +98,60 @@ Question* Topic::getQuestion(int index) const
 int Topic::getQuestionCount() const
 {
     return static_cast<int>(questions.size());
+}
+
+void Topic::setVisualTopicNumber(int visualTopicNumber)
+{
+    if (visualTopicNumber <= 0) {
+        return;
+    }
+
+    m_visualTopicNumber = visualTopicNumber;
+    loadVisualPathsForTopic(visualTopicNumber);
+    rebuildPlaceholderQuestionsFromVisuals();
+}
+
+QString Topic::getExplanationVisualPathForSlide(int slideIndex) const
+{
+    if (slideIndex < 0 || slideIndex >= m_explanationVisualPaths.size()) {
+        return "";
+    }
+
+    return m_explanationVisualPaths[slideIndex];
+}
+
+QString Topic::getQuestionVisualPath(int questionIndex) const
+{
+    if (questionIndex < 0 || questionIndex >= m_questionVisualPaths.size()) {
+        return "";
+    }
+
+    return m_questionVisualPaths[questionIndex];
+}
+
+void Topic::loadVisualPathsForTopic(int visualTopicNumber)
+{
+    const QString topicBase = QString(":/visuals/Topic%1").arg(visualTopicNumber);
+    m_explanationVisualPaths = listSceneResources(topicBase + "/Explinations");
+    m_questionVisualPaths = listSceneResources(topicBase + "/Questions");
+}
+
+void Topic::rebuildPlaceholderQuestionsFromVisuals()
+{
+    if (m_questionVisualPaths.isEmpty()) {
+        return;
+    }
+
+    qDeleteAll(questions);
+    questions.clear();
+
+    for (int i = 0; i < m_questionVisualPaths.size(); ++i) {
+        Question* q = new Question(QString("Question %1").arg(i + 1), this);
+        q->addAnswerChoice("red");
+        q->addAnswerChoice("blue");
+        q->setCorrectAnswer(0);
+        questions.push_back(q);
+    }
 }
 
 void Topic::checkAnswerChoice(int currentQuestionIndex, int answerChoiceIndex)
