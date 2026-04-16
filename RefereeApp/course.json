@@ -14,7 +14,96 @@
               "Any ball that is still on the line is still considered in bound"
             ],
             "questions": [
-              "Making calls about balls being in/out of bounds with visuals, could be in blowing whistle button/sound"
+              {
+                "question": "What is the correct call for this play?",
+                "visualPath": ":/visuals/Topic1/Questions/ib_1.json",
+                "answers": [
+                  "In Bounds",
+                  "Out of Bounds"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct call for this play?",
+                "visualPath": ":/visuals/Topic1/Questions/ib_2.json",
+                "answers": [
+                  "In Bounds",
+                  "Out of Bounds"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct call for this play?",
+                "visualPath": ":/visuals/Topic1/Questions/ol_1.json",
+                "answers": [
+                  "In Bounds",
+                  "Out of Bounds"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct call for this play?",
+                "visualPath": ":/visuals/Topic1/Questions/ol_2.json",
+                "answers": [
+                  "In Bounds",
+                  "Out of Bounds"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct call for this play?",
+                "visualPath": ":/visuals/Topic1/Questions/ol_3.json",
+                "answers": [
+                  "In Bounds",
+                  "Out of Bounds"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct call for this play?",
+                "visualPath": ":/visuals/Topic1/Questions/ol_4.json",
+                "answers": [
+                  "In Bounds",
+                  "Out of Bounds"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct call for this play?",
+                "visualPath": ":/visuals/Topic1/Questions/oob_1.json",
+                "answers": [
+                  "In Bounds",
+                  "Out of Bounds"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct call for this play?",
+                "visualPath": ":/visuals/Topic1/Questions/oob_2.json",
+                "answers": [
+                  "In Bounds",
+                  "Out of Bounds"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct call for this play?",
+                "visualPath": ":/visuals/Topic1/Questions/oob_3.json",
+                "answers": [
+                  "In Bounds",
+                  "Out of Bounds"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct call for this play?",
+                "visualPath": ":/visuals/Topic1/Questions/oob_4.json",
+                "answers": [
+                  "In Bounds",
+                  "Out of Bounds"
+                ],
+                "correctAnswer": 0
+              }
             ]
           },
           {
@@ -23,6 +112,98 @@
             "explanations": [
               "When the ball goes out of bounds on a sideline, the game is re-started by a throw in.",
               "What team gets the throw in the ball is determined by who touched it last."
+            ],
+            "questions": [
+              {
+                "question": "Which team gets the throw in?",
+                "visualPath": ":/visuals/Topic2/Questions/off_attacker_1.json",
+                "answers": [
+                  "Red Throw In",
+                  "Blue Throw In"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Which team gets the throw in?",
+                "visualPath": ":/visuals/Topic2/Questions/off_attacker_2.json",
+                "answers": [
+                  "Red Throw In",
+                  "Blue Throw In"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Which team gets the throw in?",
+                "visualPath": ":/visuals/Topic2/Questions/off_attacker_3.json",
+                "answers": [
+                  "Red Throw In",
+                  "Blue Throw In"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Which team gets the throw in?",
+                "visualPath": ":/visuals/Topic2/Questions/off_attacker_4.json",
+                "answers": [
+                  "Red Throw In",
+                  "Blue Throw In"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Which team gets the throw in?",
+                "visualPath": ":/visuals/Topic2/Questions/off_attacker_5.json",
+                "answers": [
+                  "Red Throw In",
+                  "Blue Throw In"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Which team gets the throw in?",
+                "visualPath": ":/visuals/Topic2/Questions/off_defender_1.json",
+                "answers": [
+                  "Red Throw In",
+                  "Blue Throw In"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Which team gets the throw in?",
+                "visualPath": ":/visuals/Topic2/Questions/off_defender_2.json",
+                "answers": [
+                  "Red Throw In",
+                  "Blue Throw In"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Which team gets the throw in?",
+                "visualPath": ":/visuals/Topic2/Questions/off_defender_3.json",
+                "answers": [
+                  "Red Throw In",
+                  "Blue Throw In"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Which team gets the throw in?",
+                "visualPath": ":/visuals/Topic2/Questions/off_defender_4.json",
+                "answers": [
+                  "Red Throw In",
+                  "Blue Throw In"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Which team gets the throw in?",
+                "visualPath": ":/visuals/Topic2/Questions/off_defender_5.json",
+                "answers": [
+                  "Red Throw In",
+                  "Blue Throw In"
+                ],
+                "correctAnswer": 0
+              }
             ]
           }
         ]
@@ -38,6 +219,98 @@
               "When the ball exits play on either of the goal lines, it can re-enter play through a goal kick or corner kick.",
               "This depends on which goal line the ball exits. If the defending team kicks the ball out of bounds on their own goal line, then the attacking team gets a corner kick",
               "If the attacking team kicks the ball out of bounds on the other team's goal line, than the defending team gets a goal kick."
+            ],
+            "questions": [
+              {
+                "question": "What is the correct restart?",
+                "visualPath": ":/visuals/Topic3/Questions/ck_1.json",
+                "answers": [
+                  "Corner Kick",
+                  "Goal Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct restart?",
+                "visualPath": ":/visuals/Topic3/Questions/ck_2.json",
+                "answers": [
+                  "Corner Kick",
+                  "Goal Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct restart?",
+                "visualPath": ":/visuals/Topic3/Questions/ck_3.json",
+                "answers": [
+                  "Corner Kick",
+                  "Goal Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct restart?",
+                "visualPath": ":/visuals/Topic3/Questions/ck_4.json",
+                "answers": [
+                  "Corner Kick",
+                  "Goal Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct restart?",
+                "visualPath": ":/visuals/Topic3/Questions/ck_5.json",
+                "answers": [
+                  "Corner Kick",
+                  "Goal Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct restart?",
+                "visualPath": ":/visuals/Topic3/Questions/gk_1.json",
+                "answers": [
+                  "Corner Kick",
+                  "Goal Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct restart?",
+                "visualPath": ":/visuals/Topic3/Questions/gk_2.json",
+                "answers": [
+                  "Corner Kick",
+                  "Goal Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct restart?",
+                "visualPath": ":/visuals/Topic3/Questions/gk_3.json",
+                "answers": [
+                  "Corner Kick",
+                  "Goal Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct restart?",
+                "visualPath": ":/visuals/Topic3/Questions/gk_4.json",
+                "answers": [
+                  "Corner Kick",
+                  "Goal Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct restart?",
+                "visualPath": ":/visuals/Topic3/Questions/gk_5.json",
+                "answers": [
+                  "Corner Kick",
+                  "Goal Kick"
+                ],
+                "correctAnswer": 0
+              }
             ]
           },
           {
@@ -49,6 +322,98 @@
               "They must be standing at least even when the ball is kicked to receive the ball.",
               "If they are closer to the goal than the last defender, AND they receive a ball, than offside is called, and the other team gets an indirect free kick (explained later).",
               "Key, they can run past the last defender as soon as the ball is kicked."
+            ],
+            "questions": [
+              {
+                "question": "What is the correct offside decision?",
+                "visualPath": ":/visuals/Topic4/Questions/ofs_1.json",
+                "answers": [
+                  "Onside",
+                  "Offside"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct offside decision?",
+                "visualPath": ":/visuals/Topic4/Questions/ofs_2.json",
+                "answers": [
+                  "Onside",
+                  "Offside"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct offside decision?",
+                "visualPath": ":/visuals/Topic4/Questions/ofs_3.json",
+                "answers": [
+                  "Onside",
+                  "Offside"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct offside decision?",
+                "visualPath": ":/visuals/Topic4/Questions/ofs_4.json",
+                "answers": [
+                  "Onside",
+                  "Offside"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct offside decision?",
+                "visualPath": ":/visuals/Topic4/Questions/ofs_5.json",
+                "answers": [
+                  "Onside",
+                  "Offside"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct offside decision?",
+                "visualPath": ":/visuals/Topic4/Questions/ons_1.json",
+                "answers": [
+                  "Onside",
+                  "Offside"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct offside decision?",
+                "visualPath": ":/visuals/Topic4/Questions/ons_2.json",
+                "answers": [
+                  "Onside",
+                  "Offside"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct offside decision?",
+                "visualPath": ":/visuals/Topic4/Questions/ons_3.json",
+                "answers": [
+                  "Onside",
+                  "Offside"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct offside decision?",
+                "visualPath": ":/visuals/Topic4/Questions/ons_4.json",
+                "answers": [
+                  "Onside",
+                  "Offside"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct offside decision?",
+                "visualPath": ":/visuals/Topic4/Questions/ons_5.json",
+                "answers": [
+                  "Onside",
+                  "Offside"
+                ],
+                "correctAnswer": 0
+              }
             ]
           }
         ]
@@ -68,6 +433,98 @@
               "They must touch at least one other player before being able to count as a goal. Direct free kicks are the same as any other kick in soccer, which means that they can be directly scored from",
               "Generally, a direct kick is awarded for any misconduct, such as aggressive/dangerous/illegal contact with another player.",
               "Generally, an indirect free kick is awarded for offside, along with other niche infractions that are not full penalties."
+            ],
+            "questions": [
+              {
+                "question": "Is this a goal?",
+                "visualPath": ":/visuals/Topic5/Questions/dfk_1.json",
+                "answers": [
+                  "Goal",
+                  "No Goal"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Is this a goal?",
+                "visualPath": ":/visuals/Topic5/Questions/dfk_2.json",
+                "answers": [
+                  "Goal",
+                  "No Goal"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Is this a goal?",
+                "visualPath": ":/visuals/Topic5/Questions/dfk_3.json",
+                "answers": [
+                  "Goal",
+                  "No Goal"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Is this a goal?",
+                "visualPath": ":/visuals/Topic5/Questions/dfk_4.json",
+                "answers": [
+                  "Goal",
+                  "No Goal"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Is this a goal?",
+                "visualPath": ":/visuals/Topic5/Questions/dfk_5.json",
+                "answers": [
+                  "Goal",
+                  "No Goal"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Is this a goal?",
+                "visualPath": ":/visuals/Topic5/Questions/ifk_1.json",
+                "answers": [
+                  "Goal",
+                  "No Goal"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Is this a goal?",
+                "visualPath": ":/visuals/Topic5/Questions/ifk_2.json",
+                "answers": [
+                  "Goal",
+                  "No Goal"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Is this a goal?",
+                "visualPath": ":/visuals/Topic5/Questions/ifk_3.json",
+                "answers": [
+                  "Goal",
+                  "No Goal"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Is this a goal?",
+                "visualPath": ":/visuals/Topic5/Questions/ifk_4.json",
+                "answers": [
+                  "Goal",
+                  "No Goal"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "Is this a goal?",
+                "visualPath": ":/visuals/Topic5/Questions/ifk_5.json",
+                "answers": [
+                  "Goal",
+                  "No Goal"
+                ],
+                "correctAnswer": 0
+              }
             ]
           },
           {
@@ -80,6 +537,98 @@
               "The ball is placed on the penalty mark, and the attacker gets to take a shot on goal.",
               "As soon as the ball is touched, play is resumed.",
               "Until the ball is touched, the goalie must remain on the goal line, and not advance towards the player"
+            ],
+            "questions": [
+              {
+                "question": "What is the correct free-kick decision?",
+                "visualPath": ":/visuals/Topic6/Questions/dfk_1.json",
+                "answers": [
+                  "Direct Free Kick",
+                  "Penalty Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct free-kick decision?",
+                "visualPath": ":/visuals/Topic6/Questions/dfk_2.json",
+                "answers": [
+                  "Direct Free Kick",
+                  "Penalty Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct free-kick decision?",
+                "visualPath": ":/visuals/Topic6/Questions/dfk_3.json",
+                "answers": [
+                  "Direct Free Kick",
+                  "Penalty Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct free-kick decision?",
+                "visualPath": ":/visuals/Topic6/Questions/dfk_4.json",
+                "answers": [
+                  "Direct Free Kick",
+                  "Penalty Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct free-kick decision?",
+                "visualPath": ":/visuals/Topic6/Questions/dfk_5.json",
+                "answers": [
+                  "Direct Free Kick",
+                  "Penalty Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct free-kick decision?",
+                "visualPath": ":/visuals/Topic6/Questions/pk_1.json",
+                "answers": [
+                  "Direct Free Kick",
+                  "Penalty Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct free-kick decision?",
+                "visualPath": ":/visuals/Topic6/Questions/pk_2.json",
+                "answers": [
+                  "Direct Free Kick",
+                  "Penalty Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct free-kick decision?",
+                "visualPath": ":/visuals/Topic6/Questions/pk_3.json",
+                "answers": [
+                  "Direct Free Kick",
+                  "Penalty Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct free-kick decision?",
+                "visualPath": ":/visuals/Topic6/Questions/pk_4.json",
+                "answers": [
+                  "Direct Free Kick",
+                  "Penalty Kick"
+                ],
+                "correctAnswer": 0
+              },
+              {
+                "question": "What is the correct free-kick decision?",
+                "visualPath": ":/visuals/Topic6/Questions/pk_5.json",
+                "answers": [
+                  "Direct Free Kick",
+                  "Penalty Kick"
+                ],
+                "correctAnswer": 0
+              }
             ]
           }
         ]

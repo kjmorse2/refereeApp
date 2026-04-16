@@ -110,6 +110,8 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     connect(&m_simulationTimer, &QTimer::timeout, this, &QuestionScreen::onSimulationStep);
     connect(m_soccerField, &SoccerFieldWidget::replayRequested, this, &QuestionScreen::onReplayRequested);
 
+    m_topic->shuffleQuestionsForRun();
+
     if (m_topic->getQuestionCount() > 0) {
         m_callOnTeam1->setText(m_topic->getQuestion(0)->getAnswerChoice(0));
         m_callOnTeam2->setText(m_topic->getQuestion(0)->getAnswerChoice(1));
@@ -121,6 +123,7 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
 void QuestionScreen::resetForTopicStart()
 {
     m_simulationTimer.stop();
+    m_topic->shuffleQuestionsForRun();
     m_currentQuestionIndex = 0;
     m_answerChoiceIndex = 0;
     m_correctAnswerCount = 0;

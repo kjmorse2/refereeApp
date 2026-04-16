@@ -25,18 +25,6 @@ void Question::addAnswerChoice(QString answerChoice)
     answerChoices.push_back(answerChoice);
 }
 
-void Question::removeAnswerChoice(int index)
-{
-    if(index >= 0 && (size_t)index < answerChoices.size() && answerChoices.size() > 0)
-        answerChoices.erase(answerChoices.begin() + index);
-}
-
-void Question::modifyAnswerChoice(int index, QString newAnswerChoice)
-{
-    if(index >= 0 && (size_t)index < answerChoices.size())
-        answerChoices[index] = newAnswerChoice;
-}
-
 QString Question::getAnswerChoice(int index)
 {
     if(index >= 0 && (size_t)index < answerChoices.size())
@@ -55,4 +43,14 @@ void Question::setCorrectAnswer(int correctIndex)
 bool Question::isCorrect(int index)
 {
     return index == correctAnswer;
+}
+
+void Question::setVisualScenePath(const QString& visualScenePath)
+{
+    m_visualScenePath = visualScenePath;
+}
+
+QString Question::getVisualScenePath() const
+{
+    return m_visualScenePath;
 }

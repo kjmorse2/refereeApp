@@ -2,6 +2,9 @@
 #include <QJsonArray>
 #include <QDir>
 #include <QDebug>
+#include <QRandomGenerator>
+
+#include <algorithm>
 
 namespace {
 
@@ -33,21 +36,40 @@ Topic::Topic(const QJsonObject& json, QObject *parent)
 {
     title = json["title"].toString();
     explanation = new Explanation(json["explanations"].toArray(), this);
-    
-    // Future: Parse questions array here if present
+
     QJsonArray questionArray = json["questions"].toArray();
     for (const QJsonValue& value : questionArray)
     {
+        if (!value.isObject()) {
+            continue;
+        }
+
         QJsonObject questionObj = value.toObject();
 
         QString questionText = questionObj["question"].toString();
+        if (questionText.isEmpty()) {
+            continue;
+        }
+
         Question* q = new Question(questionText, this);
+        q->setVisualScenePath(questionObj["visualPath"].toString());
 
+        int addedAnswerCount = 0;
         QJsonArray answers = questionObj["answers"].toArray();
-        for (const QJsonValue& answerValue : answers)
-            q ->addAnswerChoice(answerValue.toString());
+        for (const QJsonValue& answerValue : answers) {
+            const QString answerText = answerValue.toString();
+            if (!answerText.isEmpty()) {
+                q->addAnswerChoice(answerText);
+                ++addedAnswerCount;
+            }
+        }
 
-        q -> setCorrectAnswer(questionObj["correctAnswer"].toInt());
+        if (addedAnswerCount < 2) {
+            delete q;
+            continue;
+        }
+
+        q->setCorrectAnswer(questionObj["correctAnswer"].toInt());
 
         questions.push_back(q);
     }
@@ -108,7 +130,6 @@ void Topic::setVisualTopicNumber(int visualTopicNumber)
 
     m_visualTopicNumber = visualTopicNumber;
     loadVisualPathsForTopic(visualTopicNumber);
-    rebuildPlaceholderQuestionsFromVisuals();
 }
 
 QString Topic::getExplanationVisualPathForSlide(int slideIndex) const
@@ -122,11 +143,20 @@ QString Topic::getExplanationVisualPathForSlide(int slideIndex) const
 
 QString Topic::getQuestionVisualPath(int questionIndex) const
 {
-    if (questionIndex < 0 || questionIndex >= m_questionVisualPaths.size()) {
+    if (questionIndex < 0 || questionIndex >= getQuestionCount()) {
         return "";
     }
 
-    return m_questionVisualPaths[questionIndex];
+    Question* question = questions[questionIndex];
+    if (question != nullptr && !question->getVisualScenePath().isEmpty()) {
+        return question->getVisualScenePath();
+    }
+
+    if (questionIndex >= 0 && questionIndex < m_questionVisualPaths.size()) {
+        return m_questionVisualPaths[questionIndex];
+    }
+
+    return "";
 }
 
 void Topic::loadVisualPathsForTopic(int visualTopicNumber)
@@ -136,22 +166,13 @@ void Topic::loadVisualPathsForTopic(int visualTopicNumber)
     m_questionVisualPaths = listSceneResources(topicBase + "/Questions");
 }
 
-void Topic::rebuildPlaceholderQuestionsFromVisuals()
+void Topic::shuffleQuestionsForRun()
 {
-    if (m_questionVisualPaths.isEmpty()) {
+    if (questions.size() <= 1) {
         return;
     }
 
-    qDeleteAll(questions);
-    questions.clear();
-
-    for (int i = 0; i < m_questionVisualPaths.size(); ++i) {
-        Question* q = new Question(QString("Question %1").arg(i + 1), this);
-        q->addAnswerChoice("red");
-        q->addAnswerChoice("blue");
-        q->setCorrectAnswer(0);
-        questions.push_back(q);
-    }
+    std::shuffle(questions.begin(), questions.end(), *QRandomGenerator::global());
 }
 
 void Topic::checkAnswerChoice(int currentQuestionIndex, int answerChoiceIndex)

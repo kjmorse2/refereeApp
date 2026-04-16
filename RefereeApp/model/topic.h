@@ -29,7 +29,6 @@ private:
 
     // methods
     void loadVisualPathsForTopic(int visualTopicNumber);
-    void rebuildPlaceholderQuestionsFromVisuals();
 
 
 public:
@@ -76,6 +75,9 @@ public:
     /// \param questionIndex zero-based question index.
     /// \return resource path if available, otherwise empty string.
     QString getQuestionVisualPath(int questionIndex) const;
+
+    /// \brief Randomizes question order for a new topic attempt.
+    void shuffleQuestionsForRun();
 
 signals:
     /// \brief returns if the user has passed this topic.

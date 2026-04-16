@@ -26,18 +26,6 @@ public:
     /// \param answerChoice - the text of the possible answer to add
     void addAnswerChoice(QString answerChoice);
 
-    /// \brief Removes the answer choice at the given index.
-    ///        The index must be within bounds of the list.
-    /// \param index - the index of the list to remove
-    void removeAnswerChoice(int index);
-
-    /// \brief Modifies the current answer at the given index with
-    ///        the given new answer choice text.
-    ///        The index must be within bounds of the list.
-    /// \param index - the index of the answer choice to modify
-    /// \param newAnswerChoice - the text of the new answer choice
-    void modifyAnswerChoice(int index, QString newAnswerChoice);
-
     /// \brief Gets the answer choice at the given index.
     ///        The index must be within bounds of the list.
     /// \param index - the index of the desired answer choice in the list
@@ -54,6 +42,14 @@ public:
     /// \return true if the index is that of the correct answer, false otherwise
     bool isCorrect(int index);
 
+    /// \brief Sets the visual scene resource path associated with this question.
+    /// \param visualScenePath - Qt resource path to a SoccerFieldLib scene JSON.
+    void setVisualScenePath(const QString& visualScenePath);
+
+    /// \brief Returns the visual scene resource path associated with this question.
+    /// \return Qt resource path to a SoccerFieldLib scene JSON.
+    QString getVisualScenePath() const;
+
 private:
     /// \brief The question itself.
     QString questionString;
@@ -63,6 +59,9 @@ private:
 
     /// \brief The index of the correct answer choice.
     int correctAnswer;
+
+    /// \brief Qt resource path for this question's visual JSON scene.
+    QString m_visualScenePath;
 };
 
 #endif // QUESTION_H
