@@ -4,7 +4,6 @@
 #include <QObject>
 #include <vector>
 #include <QString>
-#include <QStringList>
 #include <QJsonObject>
 #include "explanation.h"
 #include "question.h"
@@ -23,12 +22,6 @@ private:
     int score; // score for the topic
     const double requiredScore = .8; // score percentage needed to pass a topic
     QString title;
-    int m_visualTopicNumber;
-    QStringList m_explanationVisualPaths;
-    QStringList m_questionVisualPaths;
-
-    // methods
-    void loadVisualPathsForTopic(int visualTopicNumber);
 
 
 public:
@@ -61,20 +54,6 @@ public:
     /// \brief Returns the number of questions for this topic.
     /// \return the number of questions for this topic
     int getQuestionCount() const;
-
-    /// \brief Sets the 1-based visual topic number used to load visuals from :/visuals/TopicN.
-    /// \param visualTopicNumber The 1-based topic number matching visuals folder naming.
-    void setVisualTopicNumber(int visualTopicNumber);
-
-    /// \brief Returns the visual scene path for the given explanation slide index.
-    /// \param slideIndex zero-based explanation slide index.
-    /// \return resource path if mapped, otherwise empty string.
-    QString getExplanationVisualPathForSlide(int slideIndex) const;
-
-    /// \brief Returns the visual scene path for the given question index.
-    /// \param questionIndex zero-based question index.
-    /// \return resource path if available, otherwise empty string.
-    QString getQuestionVisualPath(int questionIndex) const;
 
     /// \brief Randomizes question order for a new topic attempt.
     void shuffleQuestionsForRun();

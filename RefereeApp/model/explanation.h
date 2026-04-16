@@ -2,14 +2,19 @@
 #define EXPLANATION_H
 
 #include <QObject>
-#include <QStringList>
+#include <QVector>
 #include <QJsonArray>
 
 class Explanation : public QObject
 {
     Q_OBJECT
 private:
-    QStringList textStrings;
+    struct ExplanationItem {
+        QString text;
+        QString visualPath;
+    };
+
+    QVector<ExplanationItem> m_items;
 public:
     explicit Explanation(QObject *parent = nullptr);
 
@@ -18,6 +23,8 @@ public:
     Explanation(const QJsonArray& json, QObject *parent = nullptr);
 
     QString getText(int index) const;
+
+    QString getVisualPath(int index) const;
 
     int getCount() const;
 

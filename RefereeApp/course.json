@@ -9,9 +9,18 @@
             "title": "Out of bounds",
             "score": 0,
             "explanations": [
-              "During the game, if the ball ever leaves the field of play, it is considered out of bounds and play stops until the ball is re-entered via the appropriate means.",
-              "For the ball to be considered out of bounds, it must fully cross the line.",
-              "Any ball that is still on the line is still considered in bound"
+              {
+                "text": "During the game, if the ball ever leaves the field of play, it is considered out of bounds and play stops until the ball is re-entered via the appropriate means.",
+                "visualPath": ":/visuals/Topic1/Explinations/in_bounds_demo.json"
+              },
+              {
+                "text": "For the ball to be considered out of bounds, it must fully cross the line.",
+                "visualPath": ":/visuals/Topic1/Explinations/on_line_demo.json"
+              },
+              {
+                "text": "Any ball that is still on the line is still considered in bound",
+                "visualPath": ":/visuals/Topic1/Explinations/out_of_bounds_demo.json"
+              }
             ],
             "questions": [
               {
@@ -110,8 +119,14 @@
             "title": "Re-entering play: Throw Ins",
             "score": 0,
             "explanations": [
-              "When the ball goes out of bounds on a sideline, the game is re-started by a throw in.",
-              "What team gets the throw in the ball is determined by who touched it last."
+              {
+                "text": "When the ball goes out of bounds on a sideline, the game is re-started by a throw in.",
+                "visualPath": ":/visuals/Topic2/Explinations/off_attacker_demo.json"
+              },
+              {
+                "text": "What team gets the throw in the ball is determined by who touched it last.",
+                "visualPath": ":/visuals/Topic2/Explinations/off_defender_demo.json"
+              }
             ],
             "questions": [
               {
@@ -216,9 +231,18 @@
             "title": "Re-entering play from the goal lines",
             "score": 0,
             "explanations": [
-              "When the ball exits play on either of the goal lines, it can re-enter play through a goal kick or corner kick.",
-              "This depends on which goal line the ball exits. If the defending team kicks the ball out of bounds on their own goal line, then the attacking team gets a corner kick",
-              "If the attacking team kicks the ball out of bounds on the other team's goal line, than the defending team gets a goal kick."
+              {
+                "text": "When the ball exits play on either of the goal lines, it can re-enter play through a goal kick or corner kick.",
+                "visualPath": ":/visuals/Topic3/Explinations/corner_kick_demo.json"
+              },
+              {
+                "text": "This depends on which goal line the ball exits. If the defending team kicks the ball out of bounds on their own goal line, then the attacking team gets a corner kick",
+                "visualPath": ":/visuals/Topic3/Explinations/goal_kick_demo.json"
+              },
+              {
+                "text": "If the attacking team kicks the ball out of bounds on the other team's goal line, than the defending team gets a goal kick.",
+                "visualPath": ""
+              }
             ],
             "questions": [
               {
@@ -317,11 +341,26 @@
             "title": "Offside",
             "score": 0,
             "explanations": [
-              "One of the more confusing points in soccer, but its goal is to ensure that defenders always have an opportunity to confront an attacker.",
-              "Essentially, for an attacker standing in the other team's half, they cannot receive a pass if they are past the last defender.",
-              "They must be standing at least even when the ball is kicked to receive the ball.",
-              "If they are closer to the goal than the last defender, AND they receive a ball, than offside is called, and the other team gets an indirect free kick (explained later).",
-              "Key, they can run past the last defender as soon as the ball is kicked."
+              {
+                "text": "One of the more confusing points in soccer, but its goal is to ensure that defenders always have an opportunity to confront an attacker.",
+                "visualPath": ":/visuals/Topic4/Explinations/illegal_offside_receive.json"
+              },
+              {
+                "text": "Essentially, for an attacker standing in the other team's half, they cannot receive a pass if they are past the last defender.",
+                "visualPath": ":/visuals/Topic4/Explinations/legal_receive_in_attacking_half.json"
+              },
+              {
+                "text": "They must be standing at least even when the ball is kicked to receive the ball.",
+                "visualPath": ":/visuals/Topic4/Explinations/legal_receive_in_defending_half.json"
+              },
+              {
+                "text": "If they are closer to the goal than the last defender, AND they receive a ball, than offside is called, and the other team gets an indirect free kick (explained later).",
+                "visualPath": ""
+              },
+              {
+                "text": "Key, they can run past the last defender as soon as the ball is kicked.",
+                "visualPath": ""
+              }
             ],
             "questions": [
               {
@@ -426,13 +465,34 @@
             "title": "Direct vs indirect kick",
             "score": 0,
             "explanations": [
-              "As discussed previously, an offside call gets an Indirect Free Kick.",
-              "This is one of 2 types of free kicks, direct and indirect",
-              "A free kick is awarded after some type of infraction, like an offside offense, and has the ball placed at the place of the infraction and is awarded to the opposite team. That team then gets to kick the ball, with play restarting as soon as the ball is kicked",
-              "Indirect free kicks, as hinted by their name, cannot be used to directly score.",
-              "They must touch at least one other player before being able to count as a goal. Direct free kicks are the same as any other kick in soccer, which means that they can be directly scored from",
-              "Generally, a direct kick is awarded for any misconduct, such as aggressive/dangerous/illegal contact with another player.",
-              "Generally, an indirect free kick is awarded for offside, along with other niche infractions that are not full penalties."
+              {
+                "text": "As discussed previously, an offside call gets an Indirect Free Kick.",
+                "visualPath": ":/visuals/Topic5/Explinations/direct_kick_goal_no_touch.json"
+              },
+              {
+                "text": "This is one of 2 types of free kicks, direct and indirect",
+                "visualPath": ":/visuals/Topic5/Explinations/goal_after_goalie_deflection.json"
+              },
+              {
+                "text": "A free kick is awarded after some type of infraction, like an offside offense, and has the ball placed at the place of the infraction and is awarded to the opposite team. That team then gets to kick the ball, with play restarting as soon as the ball is kicked",
+                "visualPath": ""
+              },
+              {
+                "text": "Indirect free kicks, as hinted by their name, cannot be used to directly score.",
+                "visualPath": ""
+              },
+              {
+                "text": "They must touch at least one other player before being able to count as a goal. Direct free kicks are the same as any other kick in soccer, which means that they can be directly scored from",
+                "visualPath": ""
+              },
+              {
+                "text": "Generally, a direct kick is awarded for any misconduct, such as aggressive/dangerous/illegal contact with another player.",
+                "visualPath": ""
+              },
+              {
+                "text": "Generally, an indirect free kick is awarded for offside, along with other niche infractions that are not full penalties.",
+                "visualPath": ""
+              }
             ],
             "questions": [
               {
@@ -531,12 +591,30 @@
             "title": "Penalty Kicks",
             "score": 0,
             "explanations": [
-              "There is a small caveat to direct free kicks.",
-              "If an offense that results in a direct free kick for the attacking team, occurs within a defending teams penalty box (18-yard box), the attacking team gets a penalty shot",
-              "This involves all but a single attacking player and the defending goalie leaving the penalty area, with all other players standing outside the penalty area",
-              "The ball is placed on the penalty mark, and the attacker gets to take a shot on goal.",
-              "As soon as the ball is touched, play is resumed.",
-              "Until the ball is touched, the goalie must remain on the goal line, and not advance towards the player"
+              {
+                "text": "There is a small caveat to direct free kicks.",
+                "visualPath": ":/visuals/Topic6/Explinations/foul_inside_penalty_area.json"
+              },
+              {
+                "text": "If an offense that results in a direct free kick for the attacking team, occurs within a defending teams penalty box (18-yard box), the attacking team gets a penalty shot",
+                "visualPath": ":/visuals/Topic6/Explinations/foul_outside_penalty_area.json"
+              },
+              {
+                "text": "This involves all but a single attacking player and the defending goalie leaving the penalty area, with all other players standing outside the penalty area",
+                "visualPath": ""
+              },
+              {
+                "text": "The ball is placed on the penalty mark, and the attacker gets to take a shot on goal.",
+                "visualPath": ""
+              },
+              {
+                "text": "As soon as the ball is touched, play is resumed.",
+                "visualPath": ""
+              },
+              {
+                "text": "Until the ball is touched, the goalie must remain on the goal line, and not advance towards the player",
+                "visualPath": ""
+              }
             ],
             "questions": [
               {

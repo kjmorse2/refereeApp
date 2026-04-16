@@ -75,7 +75,7 @@ void ExplanationScreen::onNextClicked()
 
 void ExplanationScreen::loadCurrentExplanationScene()
 {
-   const QString scenePath = m_topic->getExplanationVisualPathForSlide(m_currentSlideIndex);
+   const QString scenePath = m_topic->getExplanation()->getVisualPath(m_currentSlideIndex);
    if (scenePath.isEmpty()) {
       m_currentSceneBytes.clear();
       m_soccerField->setReplayEnabled(false);

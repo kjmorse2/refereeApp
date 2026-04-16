@@ -35,14 +35,12 @@ MainWindow::MainWindow(QWidget *parent)
         connect(topicScreen, &TopicOverviewScreen::topicSelected, this, &MainWindow::onTopicSelected);
     }
 
-    int globalTopicNumber = 1;
     for (int moduleIndex = 0; moduleIndex < m_course->getModuleCount(); moduleIndex++)
     {
         Module* mod = m_course->getModule(moduleIndex);
         for (int topicIndex = 0; topicIndex < mod->getTopicCount(); topicIndex++)
         {
             Topic* topic = mod->getTopic(topicIndex);
-            topic->setVisualTopicNumber(globalTopicNumber);
 
             auto *explanationScreen = new ExplanationScreen(topic, topicIndex, this);
             m_explanationScreens.append(explanationScreen);
@@ -55,8 +53,6 @@ MainWindow::MainWindow(QWidget *parent)
             m_stack->addWidget(questionScreen);
             connect(questionScreen, &QuestionScreen::questionsFinished, this, &MainWindow::onQuestionsFinished);
             connect(questionScreen, &QuestionScreen::backRequested, this, &MainWindow::onBackToTopicOverview);
-
-            ++globalTopicNumber;
         }
     }
 

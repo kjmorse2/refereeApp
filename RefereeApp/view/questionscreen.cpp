@@ -207,7 +207,14 @@ void QuestionScreen::onNextClicked()
 
 void QuestionScreen::loadCurrentQuestionScene()
 {
-    const QString scenePath = m_topic->getQuestionVisualPath(m_currentQuestionIndex);
+    if (m_currentQuestionIndex < 0 || m_currentQuestionIndex >= m_topic->getQuestionCount()) {
+        m_currentSceneBytes.clear();
+        m_soccerField->setReplayEnabled(false);
+        return;
+    }
+
+    Question* currentQuestion = m_topic->getQuestion(m_currentQuestionIndex);
+    const QString scenePath = (currentQuestion != nullptr) ? currentQuestion->getVisualScenePath() : "";
     if (scenePath.isEmpty()) {
         m_currentSceneBytes.clear();
         m_soccerField->setReplayEnabled(false);
