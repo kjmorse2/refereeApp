@@ -1,18 +1,26 @@
 {
-  "windowTitle": "Question - Out of Bounds 4",
-  "simulationDurationSeconds": 2.5,
-  "view": {
-    "orientation": "vertical",
-    "focusRegionNormalized": {
-      "x": 0.66,
-      "y": 0.86,
-      "width": 0.20,
-      "height": 0.14
-    }
-  },
-  "boundaryMode": "open",
-  "ball": {
-    "position": { "x": 76.0, "y": 62.8 },
-    "velocity": { "x": -0.8, "y": 6.4 }
-  }
+    "ball": {
+        "position": {
+            "x": 79.35552978515625,
+            "y": 54.62201690673828
+        },
+        "velocity": {
+            "x": -24.460372924804688,
+            "y": 9.506473541259766
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.42,
+            "width": 0.48,
+            "x": 0.36,
+            "y": 0.58
+        },
+        "orientation": "vertical"
+    },
+    "windowTitle": "Question - Out of Bounds 4"
 }

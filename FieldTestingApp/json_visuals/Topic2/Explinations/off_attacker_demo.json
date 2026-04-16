@@ -1,0 +1,50 @@
+{
+    "ball": {
+        "position": {
+            "x": 43.75046920776367,
+            "y": 14.198089599609375
+        },
+        "velocity": {
+            "x": -10.672645568847656,
+            "y": -21.76752471923828
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "14",
+            "position": {
+                "x": 39.25507354736328,
+                "y": 10.722301483154297
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 18.05889129638672,
+                "y": -0.23440837860107422
+            }
+        },
+        {
+            "number": "11",
+            "position": {
+                "x": 45.23516845703125,
+                "y": 16.2121524810791
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -4.372100830078125,
+                "y": -4.856810569763184
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.44,
+            "width": 0.38,
+            "x": 0.21,
+            "y": 0
+        },
+        "orientation": "vertical"
+    },
+    "windowTitle": "Topic 2 - Attack Last Touch Throw-In"
+}

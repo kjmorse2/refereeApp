@@ -1,0 +1,62 @@
+{
+    "ball": {
+        "position": {
+            "x": 89.675537109375,
+            "y": 35.733863830566406
+        },
+        "velocity": {
+            "x": 0.6942367553710938,
+            "y": -0.23027420043945312
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "9",
+            "position": {
+                "x": 85.48784637451172,
+                "y": 35.974979400634766
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 24.946327209472656,
+                "y": -4.253387451171875
+            }
+        },
+        {
+            "number": "4",
+            "position": {
+                "x": 87.14517974853516,
+                "y": 32.371116638183594
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 0.5994033813476562,
+                "y": 43.40250015258789
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 97,
+                "y": 34
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 0,
+                "y": 0
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.64,
+            "width": 0.28,
+            "x": 0.72,
+            "y": 0.18
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 6 - Foul Inside Penalty Area (Static)"
+}

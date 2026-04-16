@@ -24,7 +24,7 @@ class SOCCERFIELDLIB_EXPORT SoccerFieldWidget : public QWidget
     Q_OBJECT
 
 public:
-    /// \brief Creates the field widget and internal replay control.
+    /// \brief Creates the field widget and replay control.
     explicit SoccerFieldWidget(QWidget *parent = nullptr);
 
     /// \brief Sets the model to render.
@@ -45,7 +45,7 @@ public:
     void setReplayEnabled(bool enabled);
 
 signals:
-    /// \brief Emitted when the replay button is clicked.
+    /// \brief Emitted when the replay button is pressed.
     void replayRequested();
 
 public slots:
@@ -63,6 +63,8 @@ private:
     QRectF clampedNormalizedRegion(const QRectF& normalizedRegion) const;
     /// \brief Returns full oriented field rectangle in meters.
     QRectF orientedFieldRect(float fieldWidth, float fieldHeight) const;
+
+
     /// \brief Converts world coordinates to oriented coordinates.
     QPointF toOrientedPoint(const b2Vec2& worldPoint, float fieldWidth) const;
     /// \brief Ensures cached static field background is up to date.

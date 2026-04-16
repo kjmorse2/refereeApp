@@ -1,18 +1,26 @@
 {
-  "windowTitle": "Question - In Bounds 1",
-  "simulationDurationSeconds": 2.5,
-  "view": {
-    "orientation": "vertical",
-    "focusRegionNormalized": {
-      "x": 0.08,
-      "y": 0.0,
-      "width": 0.20,
-      "height": 0.14
-    }
-  },
-  "boundaryMode": "open",
-  "ball": {
-    "position": { "x": 12.0, "y": 4.8 },
-    "velocity": { "x": 0.6, "y": -1.2 }
-  }
+    "ball": {
+        "position": {
+            "x": 13.484630584716797,
+            "y": 25.68648338317871
+        },
+        "velocity": {
+            "x": 20.7529354095459,
+            "y": -13.75575065612793
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+    ],
+    "simulationDurationSeconds": 3.5,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.44,
+            "width": 0.4,
+            "x": 0.08,
+            "y": 0
+        },
+        "orientation": "vertical"
+    },
+    "windowTitle": "Question - In Bounds 1"
 }

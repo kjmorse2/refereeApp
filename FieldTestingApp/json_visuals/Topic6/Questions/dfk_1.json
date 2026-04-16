@@ -1,0 +1,62 @@
+{
+    "ball": {
+        "position": {
+            "x": 79.85491943359375,
+            "y": 42.19670104980469
+        },
+        "velocity": {
+            "x": 3.3544921875,
+            "y": -2.402057647705078
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "14",
+            "position": {
+                "x": 76.60938262939453,
+                "y": 44.19453811645508
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 20.770835876464844,
+                "y": -16.98772430419922
+            }
+        },
+        {
+            "number": "7",
+            "position": {
+                "x": 82.0870590209961,
+                "y": 46.575260162353516
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -45.32661437988281,
+                "y": -60.16185760498047
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 97,
+                "y": 34
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 0,
+                "y": 0
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.72,
+            "width": 0.44,
+            "x": 0.56,
+            "y": 0.14
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 6 Question - Direct Free Kick 1"
+}

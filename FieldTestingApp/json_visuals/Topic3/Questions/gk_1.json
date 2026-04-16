@@ -1,0 +1,62 @@
+{
+    "ball": {
+        "position": {
+            "x": 91.43147277832031,
+            "y": 29.90541648864746
+        },
+        "velocity": {
+            "x": -1.4131927490234375,
+            "y": 12.373151779174805
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "G",
+            "position": {
+                "x": 96.60470581054688,
+                "y": 33.51736831665039
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -1.8788528442382812,
+                "y": -0.17810821533203125
+            }
+        },
+        {
+            "number": "3",
+            "position": {
+                "x": 88.30821228027344,
+                "y": 39.85725402832031
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 21.908226013183594,
+                "y": 0.5145454406738281
+            }
+        },
+        {
+            "number": "9",
+            "position": {
+                "x": 91.21751403808594,
+                "y": 27.463382720947266
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": -0.9708404541015625,
+                "y": 42.856101989746094
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.44,
+            "width": 0.24,
+            "x": 0.76,
+            "y": 0.28
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 3 Question - Goal Kick 1"
+}

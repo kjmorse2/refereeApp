@@ -1,18 +1,26 @@
 {
-  "windowTitle": "Question - On Line 4",
-  "simulationDurationSeconds": 2.5,
-  "view": {
-    "orientation": "vertical",
-    "focusRegionNormalized": {
-      "x": 0.82,
-      "y": 0.86,
-      "width": 0.18,
-      "height": 0.14
-    }
-  },
-  "boundaryMode": "open",
-  "ball": {
-    "position": { "x": 96.0, "y": 62.1 },
-    "velocity": { "x": -0.5, "y": 5.7 }
-  }
+    "ball": {
+        "position": {
+            "x": 59.0072021484375,
+            "y": 41.29059982299805
+        },
+        "velocity": {
+            "x": 0.4490470886230469,
+            "y": 17.650108337402344
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.42,
+            "width": 0.48,
+            "x": 0.36,
+            "y": 0.58
+        },
+        "orientation": "vertical"
+    },
+    "windowTitle": "Question - On Line 4"
 }

@@ -1,0 +1,62 @@
+{
+    "ball": {
+        "position": {
+            "x": 85.86842346191406,
+            "y": 28.302757263183594
+        },
+        "velocity": {
+            "x": 0.1727294921875,
+            "y": -0.14392852783203125
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "12",
+            "position": {
+                "x": 83.72575378417969,
+                "y": 27.71698570251465
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 19.47834014892578,
+                "y": 7.223196029663086
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 97.08109283447266,
+                "y": 34.8231315612793
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 1.09619140625,
+                "y": -8.21390151977539
+            }
+        },
+        {
+            "number": "5",
+            "position": {
+                "x": 92.56031036376953,
+                "y": 34.473487854003906
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 3.5651016235351562,
+                "y": -7.521724700927734
+            }
+        }
+    ],
+    "simulationDurationSeconds": 1.2,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.68,
+            "width": 0.32,
+            "x": 0.68,
+            "y": 0.16
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 5 Question - Direct Goal 3"
+}

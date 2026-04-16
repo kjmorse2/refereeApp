@@ -11,7 +11,7 @@
 
 namespace {
 
-constexpr float kBallRadiusFieldWidthRatio = 0.42f / 105.0f;
+constexpr float kBallRadiusFieldWidthRatio = 0.82f / 105.0f;
 constexpr float kPlayerRadiusFieldWidthRatio = 0.95f / 105.0f;
 
 void assignError(QString* errorMessage, const QString& message)

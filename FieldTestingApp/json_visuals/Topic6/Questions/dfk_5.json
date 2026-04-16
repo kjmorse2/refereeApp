@@ -1,0 +1,62 @@
+{
+    "ball": {
+        "position": {
+            "x": 78.3283462524414,
+            "y": 29.326946258544922
+        },
+        "velocity": {
+            "x": 11.916961669921875,
+            "y": -7.390928268432617
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "18",
+            "position": {
+                "x": 74.8667984008789,
+                "y": 28.720434188842773
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 45.387611389160156,
+                "y": 15.44285774230957
+            }
+        },
+        {
+            "number": "11",
+            "position": {
+                "x": 83.41171264648438,
+                "y": 29.883934020996094
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -63.186798095703125,
+                "y": 3.2116317749023438
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 97,
+                "y": 34
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 0,
+                "y": 0
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.72,
+            "width": 0.44,
+            "x": 0.56,
+            "y": 0.14
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 6 Question - Direct Free Kick 5"
+}

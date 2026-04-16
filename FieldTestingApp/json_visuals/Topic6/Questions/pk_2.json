@@ -1,0 +1,62 @@
+{
+    "ball": {
+        "position": {
+            "x": 88.34649658203125,
+            "y": 28.60576057434082
+        },
+        "velocity": {
+            "x": 6.7584991455078125,
+            "y": 2.0420265197753906
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "9",
+            "position": {
+                "x": 87.76893615722656,
+                "y": 24.49540901184082
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 2.9658889770507812,
+                "y": 26.99596405029297
+            }
+        },
+        {
+            "number": "2",
+            "position": {
+                "x": 91.35087585449219,
+                "y": 23.989471435546875
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -62.63439178466797,
+                "y": 28.31414222717285
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 97.15123748779297,
+                "y": 32.051307678222656
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -12.391242980957031,
+                "y": -1.06292724609375
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 0.72,
+            "width": 0.44,
+            "x": 0.56,
+            "y": 0.14
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 6 Question - Penalty Kick 2"
+}

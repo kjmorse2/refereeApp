@@ -1,0 +1,86 @@
+{
+    "ball": {
+        "position": {
+            "x": 42,
+            "y": 41
+        },
+        "velocity": {
+            "x": 5.800000190734863,
+            "y": -0.4000000059604645
+        }
+    },
+    "boundaryMode": "open",
+    "players": [
+        {
+            "number": "6",
+            "position": {
+                "x": 39.57360076904297,
+                "y": 41.580875396728516
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 30.343475341796875,
+                "y": -7.641868591308594
+            }
+        },
+        {
+            "number": "9",
+            "position": {
+                "x": 57.685237884521484,
+                "y": 34.832183837890625
+            },
+            "team": "attacker",
+            "velocity": {
+                "x": 16.832618713378906,
+                "y": 16.41704559326172
+            }
+        },
+        {
+            "number": "3",
+            "position": {
+                "x": 65.39887237548828,
+                "y": 34.699424743652344
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -4.436817169189453,
+                "y": -10.188770294189453
+            }
+        },
+        {
+            "number": "2",
+            "position": {
+                "x": 49.29646301269531,
+                "y": 45.383995056152344
+            },
+            "team": "defender",
+            "velocity": {
+                "x": -6.7459869384765625,
+                "y": -6.195507049560547
+            }
+        },
+        {
+            "number": "G",
+            "position": {
+                "x": 96.5869369506836,
+                "y": 34.412315368652344
+            },
+            "team": "defender",
+            "velocity": {
+                "x": 1.4571380615234375,
+                "y": -0.615234375
+            }
+        }
+    ],
+    "simulationDurationSeconds": 4,
+    "view": {
+        "focusRegionNormalized": {
+            "height": 1,
+            "width": 1,
+            "x": 0,
+            "y": 0
+        },
+        "orientation": "horizontal"
+    },
+    "windowTitle": "Topic 4 - Legal Receive In Opponents Half"
+}

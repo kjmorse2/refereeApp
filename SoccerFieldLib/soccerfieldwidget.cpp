@@ -1,11 +1,13 @@
 #include "soccerfieldwidget.h"
 
 #include <QColor>
+#include <QImage>
 #include <QPainter>
 #include <QPaintEvent>
-#include <QRectF>
 #include <QPushButton>
+#include <QRectF>
 #include <QResizeEvent>
+#include <QTransform>
 
 SoccerFieldWidget::SoccerFieldWidget(QWidget *parent)
     : QWidget{parent}
@@ -160,8 +162,8 @@ void SoccerFieldWidget::paintEvent(QPaintEvent *event)
         const float radius = metersToPixels(player.radius);
 
         const QColor fillColor = (player.team == TeamId::Attacker)
-            ? QColor(45, 105, 255)
-            : QColor(220, 65, 65);
+            ? QColor(220, 65, 65)
+            : QColor(45, 105, 255);
 
         painter.setBrush(fillColor);
         painter.setPen(QPen(Qt::black, 1));
@@ -239,49 +241,24 @@ void SoccerFieldWidget::rebuildFieldBackground(float fieldWidth, float fieldHeig
     const int widthPx = qMax(1, qRound(fullOrientedRect.width() * m_backgroundPixelsPerMeter));
     const int heightPx = qMax(1, qRound(fullOrientedRect.height() * m_backgroundPixelsPerMeter));
 
-    m_fieldBackground = QPixmap(widthPx, heightPx);
-    m_fieldBackground.fill(QColor(37, 125, 56));
+    QImage fieldImage(":/images/field.jpg");
+    if (fieldImage.isNull()) {
+        m_fieldBackground = QPixmap(widthPx, heightPx);
+        m_fieldBackground.fill(QColor(37, 125, 56));
+        m_cachedFieldWidth = fieldWidth;
+        m_cachedFieldHeight = fieldHeight;
+        m_cachedOrientation = m_orientation;
+        return;
+    }
 
-    QPainter painter(&m_fieldBackground);
-    painter.setRenderHint(QPainter::Antialiasing, true);
+    if (m_orientation == FieldOrientation::Vertical) {
+        QTransform rotation;
+        rotation.rotate(-90.0);
+        fieldImage = fieldImage.transformed(rotation, Qt::SmoothTransformation);
+    }
 
-    const auto mapOrientedMetersToPixels = [&](const QPointF& orientedPoint) {
-        return QPointF(
-            (orientedPoint.x() - fullOrientedRect.left()) * m_backgroundPixelsPerMeter,
-            (orientedPoint.y() - fullOrientedRect.top()) * m_backgroundPixelsPerMeter);
-    };
-
-    const auto mapWorldToPixels = [&](const b2Vec2& worldPoint) {
-        return mapOrientedMetersToPixels(toOrientedPoint(worldPoint, fieldWidth));
-    };
-
-    // Field markings are rendered once into a full-field pixmap, independent of focus window.
-    painter.setPen(QPen(Qt::white, 2));
-    painter.setBrush(Qt::NoBrush);
-    painter.drawRect(QRectF(0.0, 0.0, widthPx, heightPx));
-
-    const QPointF center = mapWorldToPixels(b2Vec2(fieldWidth * 0.5f, fieldHeight * 0.5f));
-    const QPointF centerLineStart = mapWorldToPixels(b2Vec2(fieldWidth * 0.5f, 0.0f));
-    const QPointF centerLineEnd = mapWorldToPixels(b2Vec2(fieldWidth * 0.5f, fieldHeight));
-    painter.drawLine(centerLineStart, centerLineEnd);
-    painter.drawEllipse(center, 9.15f * m_backgroundPixelsPerMeter, 9.15f * m_backgroundPixelsPerMeter);
-
-    const float penaltyBoxDepth = 16.5f;
-    const float penaltyBoxWidth = 40.3f;
-    const float penaltyTop = (fieldHeight - penaltyBoxWidth) * 0.5f;
-
-    const auto drawWorldRect = [&](float x, float y, float width, float height) {
-        const QPointF p1 = mapWorldToPixels(b2Vec2(x, y));
-        const QPointF p2 = mapWorldToPixels(b2Vec2(x + width, y + height));
-        const qreal left = qMin(p1.x(), p2.x());
-        const qreal right = qMax(p1.x(), p2.x());
-        const qreal top = qMin(p1.y(), p2.y());
-        const qreal bottom = qMax(p1.y(), p2.y());
-        painter.drawRect(QRectF(QPointF(left, top), QPointF(right, bottom)));
-    };
-
-    drawWorldRect(0.0f, penaltyTop, penaltyBoxDepth, penaltyBoxWidth);
-    drawWorldRect(fieldWidth - penaltyBoxDepth, penaltyTop, penaltyBoxDepth, penaltyBoxWidth);
+    m_fieldBackground = QPixmap::fromImage(
+        fieldImage.scaled(widthPx, heightPx, Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
 
     m_cachedFieldWidth = fieldWidth;
     m_cachedFieldHeight = fieldHeight;
