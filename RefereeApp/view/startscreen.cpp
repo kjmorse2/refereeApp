@@ -22,17 +22,24 @@ StartScreen::StartScreen(QWidget *parent) : QWidget(parent) {
     subFont.setPointSize(13);
     subtitle->setFont(subFont);
 
+    // Start button
     auto *startBtn = new QPushButton("Begin", this);
     startBtn->setFixedSize(160, 48);
     QFont btnFont = startBtn->font();
     btnFont.setPointSize(13);
     startBtn->setFont(btnFont);
 
+    // Load button
+    auto *loadBtn = new QPushButton("Load Progress", this);
+    loadBtn->setFixedSize(160, 48);
+    loadBtn->setFont(btnFont);
+
     layout->addStretch();
     layout->addWidget(title);
     layout->addWidget(subtitle);
     layout->addSpacing(16);
     layout->addWidget(startBtn, 0, Qt::AlignCenter);
+    layout->addWidget(loadBtn, 0, Qt::AlignCenter);
     layout->addStretch();
 
     connect(startBtn, &QPushButton::clicked, this, &StartScreen::startClicked);

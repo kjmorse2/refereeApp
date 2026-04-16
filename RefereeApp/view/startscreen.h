@@ -13,6 +13,7 @@ public:
 signals:
     /// \brief Emitted when the Begin button is pressed.
     void startClicked();
+    void loadClicked();
 };
 
 #endif // STARTSCREEN_H
