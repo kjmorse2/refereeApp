@@ -21,8 +21,8 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     // ── Top section: question text ──────────────────────────────────────────
     auto *topSection = new QWidget(this);
     topSection->setObjectName("topSection");
-    topSection->setStyleSheet("#topSection { background: palette(window); "
-                              "border-bottom: 1px solid palette(mid); }");
+    topSection->setStyleSheet("#topSection {background: palette(window); "
+                              "border-bottom: 1px solid palette(mid);}");
     auto *topLayout = new QVBoxLayout(topSection);
     topLayout->setContentsMargins(24, 20, 24, 20);
 
@@ -49,8 +49,8 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     // ── Bottom section: team buttons + next ─────────────────────────────────
     auto *bottomSection = new QWidget(this);
     bottomSection->setObjectName("bottomSection");
-    bottomSection->setStyleSheet("#bottomSection { background: palette(window); "
-                                 "border-top: 1px solid palette(mid); }");
+    bottomSection->setStyleSheet("#bottomSection {background: palette(window); "
+                                 "border-top: 1px solid palette(mid);}");
     auto *bottomLayout = new QVBoxLayout(bottomSection);
     bottomLayout->setContentsMargins(24, 20, 24, 20);
     bottomLayout->setSpacing(16);
@@ -86,11 +86,13 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
 
     outerLayout->addWidget(bottomSection);
     // Signals / slots
-    connect(m_callOnTeam1, &QPushButton::clicked, this, [this]() {
+    connect(m_callOnTeam1, &QPushButton::clicked, this, [this]()
+    {
         m_answerChoiceIndex = 0;
         emit answerChoiceSelected(m_currentQuestionIndex, 0);
     });
-    connect(m_callOnTeam2, &QPushButton::clicked, this, [this]() {
+    connect(m_callOnTeam2, &QPushButton::clicked, this, [this]()
+    {
         m_answerChoiceIndex = 1;
         emit answerChoiceSelected(m_currentQuestionIndex, 1);
     });
@@ -106,9 +108,10 @@ void QuestionScreen::flashButton(QPushButton *button, const QString &color, cons
     const QString originalStyle = button->styleSheet();
 
     button->setText(text);
-    button->setStyleSheet(QString("QPushButton { background-color: %1; color: white; }").arg(color));
+    button->setStyleSheet(QString("QPushButton {background-color: %1; color: white;}").arg(color));
 
-    QTimer::singleShot(1500, this, [button, originalText, originalStyle]() {
+    QTimer::singleShot(1500, this, [button, originalText, originalStyle]()
+    {
         button->setText(originalText);
         button->setStyleSheet(originalStyle);
     });
