@@ -29,7 +29,7 @@ QString Module::getTitle() const
 
 Topic* Module::getTopic(int index) const
 {
-    Q_ASSERT(index >= 0 && index < topics.size());
+    Q_ASSERT(index >= 0 && index < static_cast<int>(topics.size()));
     return topics[index];
 }
 
@@ -57,10 +57,4 @@ bool Module::isCompleted() const
             return false;
     }
     return true;
-}
-
-void Module::moduleSelected()
-{
-    // Check if unlocked before emitting
-    emit validModuleSelected();
 }

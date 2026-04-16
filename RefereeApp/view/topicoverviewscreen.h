@@ -10,7 +10,9 @@ class TopicOverviewScreen : public QWidget {
     Q_OBJECT
 
 public:
+    /// \brief Builds topic cards for a module and wires selection callbacks.
     explicit TopicOverviewScreen(QVector<Topic*> &topics, QWidget *parent = nullptr);
+    /// \brief Refreshes score labels from each topic's latest accuracy.
     void refreshScores();
 
 private:
@@ -18,7 +20,9 @@ private:
     QVector<QLabel*> m_scoreLabels;
 
 signals:
+    /// \brief Emitted when a topic is selected.
     void topicSelected(int topicIndex);
+    /// \brief Emitted when user requests back navigation.
     void backClicked();
 };
 

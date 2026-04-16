@@ -16,7 +16,7 @@ class Topic : public QObject
 
 private:
     // member variables
-    Explanation* explanation; // TODO: should this be a list?
+    Explanation* explanation;
     vector<Question*> questions; // list of questions contained for the topic
     bool topicPassed = false; // indicates if the user has passed the topic
     int score; // score for the topic
@@ -25,6 +25,7 @@ private:
 
 
 public:
+    /// \brief Constructs an empty topic.
     explicit Topic(QObject *parent = nullptr);
     
     /// \brief Constructs a Topic from a JSON object.

@@ -13,16 +13,25 @@ class MainWindow : public QMainWindow {
     Q_OBJECT
 
 public:
+    /// \brief Builds all primary screens and wires navigation between them.
     explicit MainWindow(QWidget *parent = nullptr);
 
 private slots:
+    /// \brief Shows the module overview screen.
     void showModuleOverview();
+    /// \brief Handles module selection from module overview.
     void onModuleSelected(int moduleIndex);
+    /// \brief Handles topic selection from topic overview.
     void onTopicSelected(int topicIndex);
+    /// \brief Advances from explanation flow to question flow.
     void onExplanationsFinished(int topicIndex);
+    /// \brief Handles completion of all topic questions.
     void onQuestionsFinished(int topicIndex);
+    /// \brief Navigates back to start screen.
     void onBackToStart();
+    /// \brief Navigates back to module overview.
     void onBackToModuleOverview();
+    /// \brief Navigates back to the current module topic overview.
     void onBackToTopicOverview();
 
 private:

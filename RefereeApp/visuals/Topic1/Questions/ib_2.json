@@ -12,7 +12,7 @@
   },
   "boundaryMode": "open",
   "ball": {
-    "position": { "x": 84.0, "y": 63.0 },
-    "velocity": { "x": -0.8, "y": 1.1 }
+    "position": { "x": 84.0, "y": 57.0 },
+    "velocity": { "x": -2.8, "y": 2.1 }
   }
 }

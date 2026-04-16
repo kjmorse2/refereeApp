@@ -207,6 +207,7 @@ void QuestionScreen::onNextClicked()
 
 void QuestionScreen::loadCurrentQuestionScene()
 {
+    // Guard against stale index values during transitions.
     if (m_currentQuestionIndex < 0 || m_currentQuestionIndex >= m_topic->getQuestionCount()) {
         m_currentSceneBytes.clear();
         m_soccerField->setReplayEnabled(false);
@@ -214,6 +215,7 @@ void QuestionScreen::loadCurrentQuestionScene()
     }
 
     Question* currentQuestion = m_topic->getQuestion(m_currentQuestionIndex);
+    // Visuals are sourced directly from course.json question.visualPath.
     const QString scenePath = (currentQuestion != nullptr) ? currentQuestion->getVisualScenePath() : "";
     if (scenePath.isEmpty()) {
         m_currentSceneBytes.clear();

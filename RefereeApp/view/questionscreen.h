@@ -12,7 +12,9 @@ class QuestionScreen : public QWidget
 {
     Q_OBJECT
 public:
+    /// \brief Constructs the question screen for a specific topic.
     explicit QuestionScreen(Topic* topic, int topicIndex, QWidget *parent = nullptr);
+    /// \brief Resets state so question flow restarts from question zero.
     void resetForTopicStart();
 public slots:
     /// \brief Sequence for showing answer validity and making 'Next' button visible
@@ -28,6 +30,7 @@ signals:
     /// \param topicIndex - the index of the topic for these questions
     void questionsFinished(int topicIndex);
 
+    /// \brief Emitted when user taps Back.
     void backRequested();
 
 private:

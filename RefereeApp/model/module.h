@@ -14,38 +14,39 @@ class Module : public QObject
     Q_OBJECT
 private:
     QString title;
-    double score;
+    double score = 0.0;
     vector<Topic*> topics;
 
 public:
+    /// \brief Constructs an empty module instance.
     explicit Module(QObject *parent = nullptr);
     
     /// \brief Constructs a Module from a JSON object.
     Module(const QJsonObject& json, QObject *parent = nullptr);
 
+    /// \brief Appends a topic to this module.
+    /// \param topic Topic pointer owned by the module after insertion.
     void addTopic(Topic* topic);
 
+    /// \brief Returns the module title.
     QString getTitle() const;
 
+    /// \brief Returns the topic at a given index.
+    /// \param index Zero-based topic index.
+    /// \return Topic pointer at the requested index.
     Topic* getTopic(int index) const;
 
+    /// \brief Returns all topics contained in the module.
     const vector<Topic*>& getTopics() const;
 
+    /// \brief Returns topic count for this module.
     int getTopicCount() const;
 
+    /// \brief Returns the module score value.
     double getScore() const;
 
+    /// \brief Returns whether all topics in the module are passed.
     bool isCompleted() const;
-
-public slots: // ** My current plan is that if a user tries to select a module that isn't unlocked yet, we just do nothing. **
-    /// \brief when a user selects a module from the view, this slot is called. It will emit a signal to update the view if
-    ///     the module is unlocked.
-    void moduleSelected();
-
-signals:
-    /// \brief emitted from moduleSelected when the user has selected an unlocked module.
-    ///     Probably needs contain a reference to the module but don't know what that looks like yet.
-    void validModuleSelected();
 };
 
 #endif // MODULE_H

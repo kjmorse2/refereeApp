@@ -11,6 +11,7 @@ class Question : public QObject
 { 
     Q_OBJECT
 public:
+    /// \brief Constructs an empty question.
     explicit Question(QObject *parent = nullptr);
 
 

@@ -10,6 +10,7 @@ Explanation::Explanation(const QJsonArray& json, QObject *parent)
     : QObject{parent}
 {
     for (const QJsonValue& val : json) {
+        // Preferred schema: { "text": "...", "visualPath": ":/..." }
         if (val.isObject()) {
             const QJsonObject object = val.toObject();
             const QString text = object["text"].toString();
@@ -17,11 +18,6 @@ Explanation::Explanation(const QJsonArray& json, QObject *parent)
                 m_items.append({text, object["visualPath"].toString()});
             }
             continue;
-        }
-
-        const QString text = val.toString();
-        if (!text.isEmpty()) {
-            m_items.append({text, ""});
         }
     }
 }

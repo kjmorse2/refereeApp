@@ -5,8 +5,6 @@
 #include "explanationscreen.h"
 #include "questionscreen.h"
 
-#include <QDebug>
-
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent),
       m_course(new Course(":/course.json", this))

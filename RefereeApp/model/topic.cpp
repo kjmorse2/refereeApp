@@ -15,6 +15,7 @@ Topic::Topic(const QJsonObject& json, QObject *parent)
     title = json["title"].toString();
     explanation = new Explanation(json["explanations"].toArray(), this);
 
+    // Each question entry is self-contained in JSON (text, visualPath, answers, correctAnswer).
     QJsonArray questionArray = json["questions"].toArray();
     for (const QJsonValue& value : questionArray)
     {
@@ -42,6 +43,7 @@ Topic::Topic(const QJsonObject& json, QObject *parent)
             }
         }
 
+        // Enforce minimum viable multiple-choice payload.
         if (addedAnswerCount < 2) {
             delete q;
             continue;
@@ -111,7 +113,6 @@ void Topic::shuffleQuestionsForRun()
 
 void Topic::checkAnswerChoice(int currentQuestionIndex, int answerChoiceIndex)
 {
-    //emit answerValidityChecked(questions[currentQuestionIndex]->isCorrect(answerChoiceIndex));
     if (currentQuestionIndex < 0 || currentQuestionIndex >= static_cast<int>(questions.size())) {
         qDebug() << "Invalid question index";
         return;

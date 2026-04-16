@@ -284,7 +284,7 @@ bool MainWindow::loadConfiguredScene()
     const QString appDir = QCoreApplication::applicationDirPath();
     // Resolve scene path relative to build output directory.
     // Placeholder: update this relative path to whichever visual you want to test.
-    const QString sceneRelativePath = "../../json_visuals/Topic6/Questions/pk_5.json";
+    const QString sceneRelativePath = "../../visuals/Topic6/Questions/pk_5.json";
     const QString scenePath = QDir(appDir).filePath(sceneRelativePath);
 
     QFile sceneFile(scenePath);

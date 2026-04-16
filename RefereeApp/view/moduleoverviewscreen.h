@@ -9,11 +9,15 @@ class ModuleOverviewScreen : public QWidget {
     Q_OBJECT
 
 public:
+    /// \brief Builds module cards and navigation controls.
     explicit ModuleOverviewScreen(Course* course, QWidget *parent = nullptr);
+    /// \brief Recomputes lock/complete state visuals based on current progress.
     void refreshModuleStates();
 
 signals:
+    /// \brief Emitted when the user chooses a module to start.
     void moduleSelected(int moduleIndex);
+    /// \brief Emitted when user requests back navigation.
     void backClicked();
 
 private:
