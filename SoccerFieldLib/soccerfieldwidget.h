@@ -5,7 +5,10 @@
 #include <QRectF>
 #include <QPixmap>
 
+#include <memory>
+
 class QPushButton;
+class QJsonObject;
 
 #include "soccerfield.h"
 
@@ -41,6 +44,12 @@ public:
     void setFocusRegionNormalized(const QRectF& normalizedRegion);
     /// \brief Returns visible focus region in normalized coordinates.
     QRectF focusRegionNormalized() const;
+    /// \brief Loads a scene directly from a scenario JSON object.
+    bool loadSceneFromJsonObject(const QJsonObject& sceneObject, QString* errorMessage = nullptr);
+    /// \brief Loads a scene directly from raw scenario JSON bytes.
+    bool loadSceneFromJson(const QByteArray& jsonBytes, QString* errorMessage = nullptr);
+    /// \brief Returns the last parsed simulation duration from loaded scene metadata.
+    float sceneSimulationDurationSeconds() const;
     /// \brief Enables or disables the replay button.
     void setReplayEnabled(bool enabled);
 
@@ -59,6 +68,8 @@ protected:
     void resizeEvent(QResizeEvent* event) override;
 
 private:
+    /// \brief Creates an internal model if no external model is attached.
+    void ensureModel();
     /// \brief Clamps an input region into a valid normalized rectangle.
     QRectF clampedNormalizedRegion(const QRectF& normalizedRegion) const;
     /// \brief Returns full oriented field rectangle in meters.
@@ -74,6 +85,8 @@ private:
 
     /// \brief Model used as the render data source.
     SoccerFieldModel* m_model;
+    /// \brief Optional internally-owned model used for plug-and-play loading.
+    std::unique_ptr<SoccerFieldModel> m_ownedModel;
     /// \brief Current rendering orientation mode.
     FieldOrientation m_orientation;
     /// \brief Visible region of the field in normalized coordinates.
@@ -88,6 +101,8 @@ private:
     float m_cachedFieldHeight;
     /// \brief Cached orientation used to validate background cache.
     FieldOrientation m_cachedOrientation;
+    /// \brief Last parsed simulation duration from scene metadata.
+    float m_sceneSimulationDurationSeconds;
     /// \brief Overlay replay button anchored to top-right.
     QPushButton* m_replayButton;
 };

@@ -2,6 +2,10 @@
 
 #include <QColor>
 #include <QImage>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonParseError>
+#include <QJsonValue>
 #include <QPainter>
 #include <QPaintEvent>
 #include <QPushButton>
@@ -9,15 +13,116 @@
 #include <QResizeEvent>
 #include <QTransform>
 
+namespace {
+
+struct SceneViewConfig
+{
+    FieldOrientation orientation = FieldOrientation::Horizontal;
+    QRectF focusRegionNormalized = QRectF(0.0, 0.0, 1.0, 1.0);
+    float simulationDurationSeconds = 5.0f;
+};
+
+bool parseOrientation(const QJsonValue& value, FieldOrientation* outOrientation)
+{
+    if (outOrientation == nullptr || !value.isString()) {
+        return false;
+    }
+
+    const QString orientationText = value.toString().trimmed().toLower();
+    if (orientationText == "horizontal") {
+        *outOrientation = FieldOrientation::Horizontal;
+        return true;
+    }
+    if (orientationText == "vertical") {
+        *outOrientation = FieldOrientation::Vertical;
+        return true;
+    }
+    return false;
+}
+
+bool readNormalizedRect(const QJsonValue& value, QRectF* outRect)
+{
+    if (outRect == nullptr || !value.isObject()) {
+        return false;
+    }
+
+    const QJsonObject object = value.toObject();
+    if (!object.contains("x") || !object.contains("y") ||
+        !object.contains("width") || !object.contains("height")) {
+        return false;
+    }
+
+    const QJsonValue x = object.value("x");
+    const QJsonValue y = object.value("y");
+    const QJsonValue width = object.value("width");
+    const QJsonValue height = object.value("height");
+    if (!x.isDouble() || !y.isDouble() || !width.isDouble() || !height.isDouble()) {
+        return false;
+    }
+
+    *outRect = QRectF(x.toDouble(), y.toDouble(), width.toDouble(), height.toDouble());
+    return true;
+}
+
+bool parseSceneViewConfig(const QJsonObject& root, SceneViewConfig* outConfig, QString* errorMessage)
+{
+    if (outConfig == nullptr) {
+        return false;
+    }
+
+    if (root.contains("view")) {
+        if (!root.value("view").isObject()) {
+            if (errorMessage != nullptr) {
+                *errorMessage = "Invalid 'view' object in scene JSON.";
+            }
+            return false;
+        }
+
+        const QJsonObject viewObject = root.value("view").toObject();
+        if (viewObject.contains("orientation") &&
+            !parseOrientation(viewObject.value("orientation"), &outConfig->orientation)) {
+            if (errorMessage != nullptr) {
+                *errorMessage = "Invalid view.orientation. Use 'horizontal' or 'vertical'.";
+            }
+            return false;
+        }
+
+        if (viewObject.contains("focusRegionNormalized") &&
+            !readNormalizedRect(viewObject.value("focusRegionNormalized"), &outConfig->focusRegionNormalized)) {
+            if (errorMessage != nullptr) {
+                *errorMessage = "Invalid view.focusRegionNormalized. Use object with x, y, width, height.";
+            }
+            return false;
+        }
+    }
+
+    if (root.contains("simulationDurationSeconds")) {
+        const QJsonValue durationValue = root.value("simulationDurationSeconds");
+        if (!durationValue.isDouble() || durationValue.toDouble() <= 0.0) {
+            if (errorMessage != nullptr) {
+                *errorMessage = "Invalid simulationDurationSeconds. Use a positive number.";
+            }
+            return false;
+        }
+        outConfig->simulationDurationSeconds = static_cast<float>(durationValue.toDouble());
+    }
+
+    return true;
+}
+
+}
+
 SoccerFieldWidget::SoccerFieldWidget(QWidget *parent)
     : QWidget{parent}
     , m_model(nullptr)
+    , m_ownedModel(nullptr)
     , m_orientation(FieldOrientation::Horizontal)
     , m_focusRegionNormalized(0.0, 0.0, 1.0, 1.0)
     , m_backgroundPixelsPerMeter(20.0f)
     , m_cachedFieldWidth(-1.0f)
     , m_cachedFieldHeight(-1.0f)
     , m_cachedOrientation(FieldOrientation::Horizontal)
+    , m_sceneSimulationDurationSeconds(5.0f)
     , m_replayButton(new QPushButton("Replay", this))
 {
     m_replayButton->setEnabled(false);
@@ -28,6 +133,7 @@ SoccerFieldWidget::SoccerFieldWidget(QWidget *parent)
 
 void SoccerFieldWidget::setModel(SoccerFieldModel* model)
 {
+    m_ownedModel.reset();
     m_model = model;
     update();
 }
@@ -60,6 +166,54 @@ void SoccerFieldWidget::setFocusRegionNormalized(const QRectF& normalizedRegion)
 QRectF SoccerFieldWidget::focusRegionNormalized() const
 {
     return m_focusRegionNormalized;
+}
+
+bool SoccerFieldWidget::loadSceneFromJsonObject(const QJsonObject& sceneObject, QString* errorMessage)
+{
+    ensureModel();
+
+    SceneViewConfig viewConfig;
+    QString viewError;
+    if (!parseSceneViewConfig(sceneObject, &viewConfig, &viewError)) {
+        if (errorMessage != nullptr) {
+            *errorMessage = viewError;
+        }
+        return false;
+    }
+
+    QString modelError;
+    const QByteArray jsonBytes = QJsonDocument(sceneObject).toJson(QJsonDocument::Compact);
+    if (!m_model->loadSceneFromJson(jsonBytes, &modelError)) {
+        if (errorMessage != nullptr) {
+            *errorMessage = modelError;
+        }
+        return false;
+    }
+
+    m_sceneSimulationDurationSeconds = viewConfig.simulationDurationSeconds;
+    setOrientation(viewConfig.orientation);
+    setFocusRegionNormalized(viewConfig.focusRegionNormalized);
+    refresh();
+    return true;
+}
+
+bool SoccerFieldWidget::loadSceneFromJson(const QByteArray& jsonBytes, QString* errorMessage)
+{
+    QJsonParseError parseError;
+    const QJsonDocument document = QJsonDocument::fromJson(jsonBytes, &parseError);
+    if (parseError.error != QJsonParseError::NoError || !document.isObject()) {
+        if (errorMessage != nullptr) {
+            *errorMessage = QString("invalid JSON (%1)").arg(parseError.errorString());
+        }
+        return false;
+    }
+
+    return loadSceneFromJsonObject(document.object(), errorMessage);
+}
+
+float SoccerFieldWidget::sceneSimulationDurationSeconds() const
+{
+    return m_sceneSimulationDurationSeconds;
 }
 
 void SoccerFieldWidget::setReplayEnabled(bool enabled)
@@ -204,6 +358,16 @@ void SoccerFieldWidget::resizeEvent(QResizeEvent* event)
     const int x = width() - m_replayButton->width() - margin;
     const int y = margin;
     m_replayButton->move(qMax(0, x), qMax(0, y));
+}
+
+void SoccerFieldWidget::ensureModel()
+{
+    if (m_model != nullptr) {
+        return;
+    }
+
+    m_ownedModel = std::make_unique<SoccerFieldModel>(105.0f, 68.0f);
+    m_model = m_ownedModel.get();
 }
 
 QRectF SoccerFieldWidget::orientedFieldRect(float fieldWidth, float fieldHeight) const
