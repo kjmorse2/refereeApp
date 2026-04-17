@@ -4,6 +4,8 @@
 #include "topicoverviewscreen.h"
 #include "explanationscreen.h"
 #include "questionscreen.h"
+#include <QFileDialog>
+#include <QMessageBox>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent),
@@ -57,6 +59,7 @@ MainWindow::MainWindow(QWidget *parent)
     m_stack->setCurrentWidget(m_startScreen);
 
     connect(m_startScreen, &StartScreen::startClicked, this, &MainWindow::showModuleOverview);
+    connect(m_startScreen, &StartScreen::loadClicked,this, &MainWindow::loadProgress);
     connect(m_moduleOverview, &ModuleOverviewScreen::moduleSelected, this, &MainWindow::onModuleSelected);
 
     // Back from module overview to start screen
@@ -123,4 +126,27 @@ void MainWindow::onBackToTopicOverview() {
         m_topicOverviews[m_currentModuleIndex]->refreshScores();
         m_stack->setCurrentWidget(m_topicOverviews[m_currentModuleIndex]);
     }
+}
+
+void MainWindow::loadProgress()
+{
+    QString fileName = QFileDialog::getOpenFileName(this, "Load Progress",
+                                                    "", "JSON Files (*.json);All Files (*)");
+
+    if (fileName.isEmpty())
+    {
+        return;
+    }
+
+    Course* loadedCourse = new Course(fileName, this);
+
+    if (loadedCourse->getModuleCount() == 0)
+    {
+        QMessageBox::warning(this, "Load Failed", "Could not use loaded course data.");
+        loadedCourse->deleteLater();
+        return;
+    }
+
+    m_course = loadedCourse;
+    showModuleOverview();
 }

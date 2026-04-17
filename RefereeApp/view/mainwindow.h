@@ -33,6 +33,8 @@ private slots:
     void onBackToModuleOverview();
     /// \brief Navigates back to the current module topic overview.
     void onBackToTopicOverview();
+    /// \brief Prompts the user to select a file, then loads course/progress data into the application.
+    void loadProgress();
 
 private:
     QStackedWidget *m_stack;

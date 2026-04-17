@@ -43,4 +43,6 @@ StartScreen::StartScreen(QWidget *parent) : QWidget(parent) {
     layout->addStretch();
 
     connect(startBtn, &QPushButton::clicked, this, &StartScreen::startClicked);
+
+    connect(loadBtn, &QPushButton::clicked, this, &StartScreen::loadClicked);
 }
