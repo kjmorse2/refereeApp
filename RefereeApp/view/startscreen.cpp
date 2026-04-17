@@ -34,6 +34,11 @@ StartScreen::StartScreen(QWidget *parent) : QWidget(parent) {
     loadBtn->setFixedSize(160, 48);
     loadBtn->setFont(btnFont);
 
+    // Save button
+    auto *saveBtn = new QPushButton("Save Progress", this);
+    saveBtn->setFixedSize(160, 48);
+    saveBtn->setFont(btnFont);
+
     layout->addStretch();
     layout->addWidget(title);
     layout->addWidget(subtitle);
@@ -45,4 +50,6 @@ StartScreen::StartScreen(QWidget *parent) : QWidget(parent) {
     connect(startBtn, &QPushButton::clicked, this, &StartScreen::startClicked);
 
     connect(loadBtn, &QPushButton::clicked, this, &StartScreen::loadClicked);
+
+    connect(saveBtn, &QPushButton::clicked, this, &StartScreen::saveClicked);
 }

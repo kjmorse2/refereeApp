@@ -62,11 +62,11 @@ void Course::saveProgress(QString filePath){
                 {"title", topic->getTitle()},
                 {"score", topic->getBestAccuracy()}
             };
-
             moduleJson.push_back(topicJson);
         }
         modulesJson.push_back(moduleJson);
     }
+
     QJsonObject courseJson = {
         {"modules", modulesJson}
     };
