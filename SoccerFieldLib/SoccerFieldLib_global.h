@@ -4,10 +4,6 @@
 #include <QtCore/qglobal.h>
 
 /// \brief Import/export macro for SoccerFieldLib shared library symbols.
-#if defined(SOCCERFIELDLIB_LIBRARY)
-#define SOCCERFIELDLIB_EXPORT Q_DECL_EXPORT
-#else
-#define SOCCERFIELDLIB_EXPORT Q_DECL_IMPORT
-#endif
+#define SOCCERFIELDLIB_EXPORT
 
 #endif // SOCCERFIELDLIB_GLOBAL_H
