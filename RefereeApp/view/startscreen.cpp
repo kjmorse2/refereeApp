@@ -45,6 +45,7 @@ StartScreen::StartScreen(QWidget *parent) : QWidget(parent) {
     layout->addSpacing(16);
     layout->addWidget(startBtn, 0, Qt::AlignCenter);
     layout->addWidget(loadBtn, 0, Qt::AlignCenter);
+    layout->addWidget(saveBtn, 0, Qt::AlignCenter);
     layout->addStretch();
 
     connect(startBtn, &QPushButton::clicked, this, &StartScreen::startClicked);
