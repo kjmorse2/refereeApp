@@ -249,6 +249,7 @@ void SoccerFieldWidget::paintEvent(QPaintEvent *event)
     if (m_model == nullptr) {
         painter.setPen(Qt::white);
         painter.drawText(rect(), Qt::AlignCenter, "No field model connected");
+        this->setVisible(false);
         return;
     }
 

@@ -243,6 +243,7 @@ void QuestionScreen::loadCurrentQuestionScene()
     }
 
     m_soccerField->setReplayEnabled(true);
+    m_soccerField->setVisible(true);
     startScenePlayback();
 }
 
