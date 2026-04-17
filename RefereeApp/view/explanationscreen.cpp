@@ -65,7 +65,7 @@ void ExplanationScreen::onNextClicked()
      {
         emit explanationsFinished(m_topicIndex);
      }
-     else 
+     else
      {
         m_textLabel->setText(m_topic->getExplanation()->getText(m_currentSlideIndex));
       loadCurrentExplanationScene();
@@ -102,6 +102,7 @@ void ExplanationScreen::loadCurrentExplanationScene()
    }
 
    m_soccerField->setReplayEnabled(true);
+   m_soccerField->setVisible(true);
    startScenePlayback();
 }
 
