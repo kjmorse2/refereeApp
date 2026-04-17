@@ -4,6 +4,8 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QPainter>
+#include <QPainterPath>
 
 namespace {
 
@@ -24,7 +26,50 @@ QString completionText(Module* module)
     return QString::number(completedTopics) + " / " + QString::number(static_cast<int>(topics.size())) + " topics completed.";
 }
 
+QPixmap lockPixmap(int size)
+{
+    QPixmap pix(size, size);
+    pix.fill(Qt::transparent);
+    QPainter p(&pix);
+    p.setRenderHint(QPainter::Antialiasing);
+
+    const double s = size;
+    // Shackle (the U-shape on top)
+    QPen shacklePen(Qt::white, s * 0.08, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
+    p.setPen(shacklePen);
+    p.setBrush(Qt::NoBrush);
+    QRectF shackleRect(s * 0.3, s * 0.15, s * 0.4, s * 0.35);
+    p.drawArc(shackleRect, 0, 180 * 16);
+
+    // Body (rounded rect)
+    p.setPen(Qt::NoPen);
+    p.setBrush(Qt::white);
+    QRectF bodyRect(s * 0.22, s * 0.42, s * 0.56, s * 0.42);
+    p.drawRoundedRect(bodyRect, s * 0.04, s * 0.04);
+
+    p.end();
+    return pix;
 }
+
+QPixmap checkPixmap(int size)
+{
+    QPixmap pix(size, size);
+    pix.fill(Qt::transparent);
+    QPainter p(&pix);
+    p.setRenderHint(QPainter::Antialiasing);
+
+    const double s = size;
+    QPen pen(Qt::white, s * 0.12, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
+    p.setPen(pen);
+    // Checkmark path: short leg then long leg
+    p.drawLine(QPointF(s * 0.22, s * 0.52), QPointF(s * 0.42, s * 0.72));
+    p.drawLine(QPointF(s * 0.42, s * 0.72), QPointF(s * 0.78, s * 0.30));
+
+    p.end();
+    return pix;
+}
+
+} // anonymous namespace
 
 ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
     : QWidget(parent), m_course(course)
@@ -55,13 +100,19 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
 
         // Lock logic: module 0 always unlocked, module N unlocked iff module N-1 completed
         bool unlocked = (i == 0) || modules[i - 1]->isCompleted();
+        bool completed = mod->isCompleted();
 
         auto *card = new QWidget(this);
         card->setFixedWidth(480);
 
         if (unlocked) {
-            card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
-                                "background: palette(base); padding: 12px; }");
+            if (completed) {
+                card->setStyleSheet("QWidget { border: 2px solid #28a745; border-radius: 8px; "
+                                    "background: palette(base); padding: 12px; }");
+            } else {
+                card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
+                                    "background: palette(base); padding: 12px; }");
+            }
         } else {
             card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
                                 "background: #e9ecef; padding: 12px; }");
@@ -72,19 +123,23 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
         cardLayout->setSpacing(16);
 
         // Number badge
-        auto *badge = new QLabel(QString::number(i + 1), card);
+        auto *badge = new QLabel(card);
         badge->setFixedSize(40, 40);
         badge->setAlignment(Qt::AlignCenter);
 
-        if (unlocked) {
+        if (completed) {
+            badge->setPixmap(checkPixmap(24));
+            badge->setStyleSheet("QLabel { background: #28a745; "
+                                 "border-radius: 20px; border: none; padding: 0; }");
+        } else if (unlocked) {
+            badge->setText(QString::number(i + 1));
             badge->setStyleSheet("QLabel { background: #2c7be5; color: white; "
                                  "border-radius: 20px; font-weight: bold; font-size: 16px; "
                                  "border: none; padding: 0; }");
         } else {
-            badge->setText(QStringLiteral("\xF0\x9F\x94\x92")); // lock emoji
-            badge->setStyleSheet("QLabel { background: #adb5bd; color: white; "
-                                 "border-radius: 20px; font-weight: bold; font-size: 16px; "
-                                 "border: none; padding: 0; }");
+            badge->setPixmap(lockPixmap(24));
+            badge->setStyleSheet("QLabel { background: #adb5bd; "
+                                 "border-radius: 20px; border: none; padding: 0; }");
         }
 
         // Text area
@@ -120,7 +175,7 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
 
         // Select button
         auto *selectBtn = new QPushButton("Start", card);
-        selectBtn->setFixedSize(80, 36);
+        selectBtn->setMinimumSize(80, 36);
         selectBtn->setEnabled(unlocked);
 
         if (!unlocked) {
@@ -167,12 +222,23 @@ void ModuleOverviewScreen::refreshModuleStates()
         }
 
         if (unlocked) {
-            card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
-                                "background: palette(base); padding: 12px; }");
-            badge->setText(QString::number(i + 1));
-            badge->setStyleSheet("QLabel { background: #2c7be5; color: white; "
-                                 "border-radius: 20px; font-weight: bold; font-size: 16px; "
-                                 "border: none; padding: 0; }");
+            const bool completed = mod->isCompleted();
+            if (completed) {
+                card->setStyleSheet("QWidget { border: 2px solid #28a745; border-radius: 8px; "
+                                    "background: palette(base); padding: 12px; }");
+                badge->setPixmap(checkPixmap(24));
+                badge->setText(QString());
+                badge->setStyleSheet("QLabel { background: #28a745; "
+                                     "border-radius: 20px; border: none; padding: 0; }");
+            } else {
+                card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
+                                    "background: palette(base); padding: 12px; }");
+                badge->setPixmap(QPixmap());
+                badge->setText(QString::number(i + 1));
+                badge->setStyleSheet("QLabel { background: #2c7be5; color: white; "
+                                     "border-radius: 20px; font-weight: bold; font-size: 16px; "
+                                     "border: none; padding: 0; }");
+            }
             titleLabel->setStyleSheet("");
             descLabel->setStyleSheet("");
             descLabel->setText(completionText(mod));
@@ -181,10 +247,10 @@ void ModuleOverviewScreen::refreshModuleStates()
         } else {
             card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
                                 "background: #e9ecef; padding: 12px; }");
-            badge->setText(QStringLiteral("\xF0\x9F\x94\x92"));
-            badge->setStyleSheet("QLabel { background: #adb5bd; color: white; "
-                                 "border-radius: 20px; font-weight: bold; font-size: 16px; "
-                                 "border: none; padding: 0; }");
+            badge->setPixmap(lockPixmap(24));
+            badge->setText(QString());
+            badge->setStyleSheet("QLabel { background: #adb5bd; "
+                                 "border-radius: 20px; border: none; padding: 0; }");
             titleLabel->setStyleSheet("QLabel { color: #6c757d; border: none; }");
             descLabel->setStyleSheet("QLabel { color: #6c757d; border: none; }");
             descLabel->setText("Locked");

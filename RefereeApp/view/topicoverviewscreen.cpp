@@ -4,6 +4,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QPainter>
 
 namespace {
 
@@ -15,6 +16,23 @@ QString formatScoreText(const Topic* topic)
 
     const int percent = static_cast<int>(topic->getBestAccuracy() * 100.0);
     return QString::number(percent) + "%";
+}
+
+QPixmap checkPixmap(int size)
+{
+    QPixmap pix(size, size);
+    pix.fill(Qt::transparent);
+    QPainter p(&pix);
+    p.setRenderHint(QPainter::Antialiasing);
+
+    const double s = size;
+    QPen pen(Qt::white, s * 0.12, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
+    p.setPen(pen);
+    p.drawLine(QPointF(s * 0.22, s * 0.52), QPointF(s * 0.42, s * 0.72));
+    p.drawLine(QPointF(s * 0.42, s * 0.72), QPointF(s * 0.78, s * 0.30));
+
+    p.end();
+    return pix;
 }
 
 }
@@ -47,17 +65,15 @@ TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *paren
 
         auto *card = new QWidget(this);
         card->setFixedWidth(480);
-        card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; " "background: palette(base); padding: 12px; }");
 
         auto *cardLayout = new QHBoxLayout(card);
         cardLayout->setContentsMargins(16, 16, 16, 16);
         cardLayout->setSpacing(16);
 
         // Number badge
-        auto *badge = new QLabel(QString::number(i + 1), card);
+        auto *badge = new QLabel(card);
         badge->setFixedSize(40, 40);
         badge->setAlignment(Qt::AlignCenter);
-        badge->setStyleSheet("QLabel { background: #2c7be5; color: white; " "border-radius: 20px; font-weight: bold; font-size: 16px; " "border: none; padding: 0; }");
 
         // Text area
         auto *textLayout = new QVBoxLayout();
@@ -70,20 +86,24 @@ TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *paren
         titleLabel->setFont(tFont);
 
         // Display Score
-        const QString score = formatScoreText(top);
-        auto *descLabel = new QLabel(score, card);
+        auto *descLabel = new QLabel(card);
         descLabel->setWordWrap(true);
         QFont dFont = descLabel->font();
         dFont.setPointSize(11);
         descLabel->setFont(dFont);
+
+        m_cards.append(card);
+        m_badges.append(badge);
         m_scoreLabels.append(descLabel);
+
+        applyTopicStyle(i);
 
         textLayout->addWidget(titleLabel);
         textLayout->addWidget(descLabel);
 
         // Select button
         auto *selectBtn = new QPushButton("Start", card);
-        selectBtn->setFixedSize(80, 36);
+        selectBtn->setMinimumSize(80, 36);
         selectBtn->setProperty("topicIndex", i);
         connect(selectBtn, &QPushButton::clicked, this, [this, i]() {emit topicSelected(i);});
 
@@ -99,8 +119,39 @@ TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *paren
 
 void TopicOverviewScreen::refreshScores()
 {
-    const int labelCount = qMin(m_topics.size(), m_scoreLabels.size());
-    for (int i = 0; i < labelCount; ++i) {
-        m_scoreLabels[i]->setText(formatScoreText(m_topics[i]));
+    for (int i = 0; i < m_topics.size(); ++i) {
+        applyTopicStyle(i);
+    }
+}
+
+void TopicOverviewScreen::applyTopicStyle(int index)
+{
+    if (index < 0 || index >= m_topics.size())
+        return;
+
+    Topic* top = m_topics[index];
+    QWidget* card = m_cards.value(index, nullptr);
+    QLabel* badge = m_badges.value(index, nullptr);
+    QLabel* scoreLabel = m_scoreLabels.value(index, nullptr);
+    if (!card || !badge || !scoreLabel)
+        return;
+
+    scoreLabel->setText(formatScoreText(top));
+
+    if (top->passed()) {
+        card->setStyleSheet("QWidget { border: 2px solid #28a745; border-radius: 8px; "
+                            "background: palette(base); padding: 12px; }");
+        badge->setPixmap(checkPixmap(24));
+        badge->setText(QString());
+        badge->setStyleSheet("QLabel { background: #28a745; "
+                             "border-radius: 20px; border: none; padding: 0; }");
+    } else {
+        card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
+                            "background: palette(base); padding: 12px; }");
+        badge->setPixmap(QPixmap());
+        badge->setText(QString::number(index + 1));
+        badge->setStyleSheet("QLabel { background: #2c7be5; color: white; "
+                             "border-radius: 20px; font-weight: bold; font-size: 16px; "
+                             "border: none; padding: 0; }");
     }
 }
