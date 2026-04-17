@@ -59,6 +59,7 @@ MainWindow::MainWindow(QWidget *parent)
     m_stack->setCurrentWidget(m_startScreen);
 
     connect(m_startScreen, &StartScreen::startClicked, this, &MainWindow::showModuleOverview);
+    connect(m_startScreen, &StartScreen::saveClicked,this, &MainWindow::saveProgress);
     connect(m_startScreen, &StartScreen::loadClicked,this, &MainWindow::loadProgress);
     connect(m_moduleOverview, &ModuleOverviewScreen::moduleSelected, this, &MainWindow::onModuleSelected);
 
@@ -126,6 +127,18 @@ void MainWindow::onBackToTopicOverview() {
         m_topicOverviews[m_currentModuleIndex]->refreshScores();
         m_stack->setCurrentWidget(m_topicOverviews[m_currentModuleIndex]);
     }
+}
+
+void MainWindow::saveProgress()
+{
+    QString fileName = QFileDialog::getSaveFileName(this, "Save Progress",
+                                                    "", "JSON Files (*.json);;All Files (*)");
+
+    if(fileName.isEmpty())
+        return;
+
+    m_course->saveProgress(fileName);
+    QMessageBox::information(this, "Save Complete", "Progress saved successfully.");
 }
 
 void MainWindow::loadProgress()
