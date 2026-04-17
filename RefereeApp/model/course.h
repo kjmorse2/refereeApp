@@ -30,6 +30,10 @@ public:
     /// \brief Returns module count.
     int getModuleCount() const;
 
+public slots:
+    /// \brief saves the user's progress to a JSON file
+    void saveProgress(QString filePath);
+
 signals:
 };
 

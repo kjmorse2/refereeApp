@@ -50,3 +50,32 @@ int Course::getModuleCount() const
 {
     return static_cast<int>(modules.size());
 }
+
+void Course::saveProgress(QString filePath){
+    // Convert the modules vector into QJsonArray
+    QJsonArray modulesJson;
+    for(auto module : modules){
+        // Convert each module into a QJsonArray
+        QJsonArray moduleJson;
+        for(auto topic : module->getTopics()){
+            QJsonObject topicJson = {
+                {"title", topic->getTitle()},
+                {"score", topic->getBestAccuracy()}
+            };
+
+            moduleJson.push_back(topicJson);
+        }
+        modulesJson.push_back(moduleJson);
+    }
+    QJsonObject courseJson = {
+        {"modules", modulesJson}
+    };
+
+    QJsonDocument JSONDoc(courseJson);
+    // write json to file
+    QFile file(filePath);
+    if(file.open(QIODevice::WriteOnly | QIODevice::Text)){
+        file.write(JSONDoc.toJson(QJsonDocument::Indented));
+        file.close();
+    }
+}
