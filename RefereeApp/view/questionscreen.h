@@ -30,6 +30,10 @@ signals:
     /// \param topicIndex - the index of the topic for these questions
     void questionsFinished(int topicIndex);
 
+    /// \brief Emitted when the current run score should be committed to the Topic model.
+    /// \param correctAnswerCount - number of correct answers in this run
+    void topicScoreUpdateRequested(int correctAnswerCount);
+
     /// \brief Emitted when user taps Back.
     void backRequested();
 

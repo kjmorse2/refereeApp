@@ -36,9 +36,14 @@ MainWindow::MainWindow(QWidget *parent)
     for (int moduleIndex = 0; moduleIndex < m_course->getModuleCount(); moduleIndex++)
     {
         Module* mod = m_course->getModule(moduleIndex);
+        TopicOverviewScreen* topicOverview = m_topicOverviews[moduleIndex];
         for (int topicIndex = 0; topicIndex < mod->getTopicCount(); topicIndex++)
         {
             Topic* topic = mod->getTopic(topicIndex);
+
+            // Keep overview lock states reactive when a topic is newly passed.
+            connect(topic, &Topic::userPassedTopic, topicOverview, &TopicOverviewScreen::refreshScores);
+            connect(topic, &Topic::userPassedTopic, m_moduleOverview, &ModuleOverviewScreen::refreshModuleStates);
 
             auto *explanationScreen = new ExplanationScreen(topic, topicIndex, this);
             m_explanationScreens.append(explanationScreen);

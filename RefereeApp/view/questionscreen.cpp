@@ -105,6 +105,7 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     });
 
     connect(this, &QuestionScreen::answerChoiceSelected, m_topic, &Topic::checkAnswerChoice);
+    connect(this, &QuestionScreen::topicScoreUpdateRequested, m_topic, &Topic::updateScore);
     connect(m_topic, &Topic::answerValidityChecked, this, &QuestionScreen::onAnswerValidityChecked);
     connect(m_nextButton, &QPushButton::clicked, this, &QuestionScreen::onNextClicked);
     connect(&m_simulationTimer, &QTimer::timeout, this, &QuestionScreen::onSimulationStep);
@@ -179,7 +180,7 @@ void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
     m_nextButton->setVisible(true);
 
     if (m_currentQuestionIndex == m_topic->getQuestionCount() - 1) {
-        m_topic->updateScore(m_correctAnswerCount);
+        emit topicScoreUpdateRequested(m_correctAnswerCount);
     }
 }
 
