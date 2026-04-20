@@ -15,15 +15,15 @@
               },
               {
                 "text": "This ball, for example, is remains in bounds.",
-                "visualPath": ":/visuals/Topic1/Explinations/in_bounds_demo.json"
+                "visualPath": ":/visuals/Topic1/Explanations/in_bounds_demo.json"
               },
               {
                 "text": "For the ball to be considered out of bounds, it must fully cross the line.",
-                "visualPath": ":/visuals/Topic1/Explinations/out_of_bounds_demo.json"
+                "visualPath": ":/visuals/Topic1/Explanations/out_of_bounds_demo.json"
               },
               {
                 "text": "Any ball that is still on the line is still considered in bound",
-                "visualPath": ":/visuals/Topic1/Explinations/on_line_demo.json"
+                "visualPath": ":/visuals/Topic1/Explanations/on_line_demo.json"
               }
             ],
             "questions": [
@@ -133,11 +133,11 @@
               },
               {
                 "text": "Whichever team touched it last, the other team gets the throw in. In this example, the red team touched it last, so the blue team gets the throw in.",
-                "visualPath": ":/visuals/Topic2/Explinations/off_attacker_demo.json"
+                "visualPath": ":/visuals/Topic2/Explanations/off_attacker_demo.json"
               },
               {
                 "text": "In this example, the blue team touched it last, so the red team gets the throw in.",
-                "visualPath": ":/visuals/Topic2/Explinations/off_defender_demo.json"
+                "visualPath": ":/visuals/Topic2/Explanations/off_defender_demo.json"
               }
             ],
             "questions": [
@@ -253,11 +253,11 @@
               },
               {
                 "text": "If the defending team kicks the ball out of bounds on their own goal line, then the attacking team gets a corner kick",
-                "visualPath": ":/visuals/Topic3/Explinations/corner_kick_demo.json"
+                "visualPath": ":/visuals/Topic3/Explanations/corner_kick_demo.json"
               },
               {
                 "text": "If the attacking team kicks the ball out of bounds on the other team's goal line, than the defending team gets a goal kick.",
-                "visualPath": ":/visuals/Topic3/Explinations/goal_kick_demo.json"
+                "visualPath": ":/visuals/Topic3/Explanations/goal_kick_demo.json"
               }
             ],
             "questions": [
@@ -379,15 +379,15 @@
               }, 
               {
                 "text": "For example, this play, 11 receives the ball from 8. Because 11 is closer to the opposing teams goal than blue's last defender (4), this pass is offside.",
-                "visualPath": ":/visuals/Topic4/Explinations/illegal_offside_receive.json"
+                "visualPath": ":/visuals/Topic4/Explanations/illegal_offside_receive.json"
               },
               {
                 "text": "This pass is not offside, because when 6 passes to 9, 3 (the last defender) is still closer to the goal.",
-                "visualPath": ":/visuals/Topic4/Explinations/legal_receive_in_attacking_half.json"
+                "visualPath": ":/visuals/Topic4/Explanations/legal_receive_in_attacking_half.json"
               }, 
               {
                 "text": "This pass is also not offside. Even though 10 is closer to blue's goal than 4, you cannot be called offside in your own half.",
-                "visualPath": ":/visuals/Topic4/Explinations/legal_receive_in_defending_half.json"
+                "visualPath": ":/visuals/Topic4/Explanations/legal_receive_in_defending_half.json"
               }
             ],
             "questions": [
@@ -515,15 +515,15 @@
               },
               {
                 "text": "Indirect free kicks, as hinted by their name, cannot be used to directly score. So the goal shown below would not count if it was an indirect free kick.",
-                "visualPath": ":/visuals/Topic5/Explinations/direct_kick_goal_no_touch.json"
+                "visualPath": ":/visuals/Topic5/Explanations/direct_kick_goal_no_touch.json"
               },
               {
                 "text": "They must touch at least one other player (besides the kicker) before being able to count as a goal. This can be any other player, so this goal would count on an indirect free kick.",
-                "visualPath": ":/visuals/Topic5/Explinations/goal_after_goalie_deflection.json"
+                "visualPath": ":/visuals/Topic5/Explanations/goal_after_goalie_deflection.json"
               },
               {
                 "text": "Direct free kicks have no such requirement, so this goal would count on a direct free kick.",
-                "visualPath": ":/visuals/Topic5/Explinations/direct_kick_goal_no_touch.json"
+                "visualPath": ":/visuals/Topic5/Explanations/direct_kick_goal_no_touch.json"
               }
             ],
             "questions": [
@@ -645,11 +645,11 @@
               },
               {
                 "text": "In this example, 4 fouls 9 inside the 18 yard box, so 9 would get a penalty kick",
-                "visualPath": ":/visuals/Topic6/Explinations/foul_inside_penalty_area.json"
+                "visualPath": ":/visuals/Topic6/Explanations/foul_inside_penalty_area.json"
               },
               {
                 "text": "In this example 2 fouls 11 outside the 18 yard box, so 11 would get a direct free kick, not a penalty kick.",
-                "visualPath": ":/visuals/Topic6/Explinations/foul_outside_penalty_area.json"
+                "visualPath": ":/visuals/Topic6/Explanations/foul_outside_penalty_area.json"
               }
             ],
             "questions": [
