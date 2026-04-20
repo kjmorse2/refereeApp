@@ -26,6 +26,9 @@ signals:
     /// \param answerChoiceIndex - the index of the answer choice selected
     void answerChoiceSelected(int currentQuestionIndex, int answerChoiceIndex);
 
+    /// \brief Emitted when a new topic run should randomize question order.
+    void questionShuffleRequested();
+
     /// \brief Emitted when all questions for the topic are finished.
     /// \param topicIndex - the index of the topic for these questions
     void questionsFinished(int topicIndex);

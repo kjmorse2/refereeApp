@@ -105,13 +105,14 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     });
 
     connect(this, &QuestionScreen::answerChoiceSelected, m_topic, &Topic::checkAnswerChoice);
+    connect(this, &QuestionScreen::questionShuffleRequested, m_topic, &Topic::shuffleQuestionsForRun);
     connect(this, &QuestionScreen::topicScoreUpdateRequested, m_topic, &Topic::updateScore);
     connect(m_topic, &Topic::answerValidityChecked, this, &QuestionScreen::onAnswerValidityChecked);
     connect(m_nextButton, &QPushButton::clicked, this, &QuestionScreen::onNextClicked);
     connect(&m_simulationTimer, &QTimer::timeout, this, &QuestionScreen::onSimulationStep);
     connect(m_soccerField, &SoccerFieldWidget::replayRequested, this, &QuestionScreen::onReplayRequested);
 
-    m_topic->shuffleQuestionsForRun();
+    emit questionShuffleRequested();
 
     if (m_topic->getQuestionCount() > 0) {
         m_callOnTeam1->setText(m_topic->getQuestion(0)->getAnswerChoice(0));
@@ -124,7 +125,7 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
 void QuestionScreen::resetForTopicStart()
 {
     m_simulationTimer.stop();
-    m_topic->shuffleQuestionsForRun();
+    emit questionShuffleRequested();
     m_currentQuestionIndex = 0;
     m_answerChoiceIndex = 0;
     m_correctAnswerCount = 0;
