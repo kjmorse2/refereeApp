@@ -58,3 +58,28 @@ bool Module::isCompleted() const
     }
     return true;
 }
+
+bool Module::isTopicUnlocked(int topicIndex) const
+{
+    if (topicIndex < 0 || topicIndex >= static_cast<int>(topics.size())) {
+        return false;
+    }
+
+    // The first topic is always available when entering a module.
+    if (topicIndex == 0) {
+        return true;
+    }
+
+    Topic* previousTopic = topics[topicIndex - 1];
+    return previousTopic != nullptr && previousTopic->passed();
+}
+
+bool Module::isTopicCompleted(int topicIndex) const
+{
+    if (topicIndex < 0 || topicIndex >= static_cast<int>(topics.size())) {
+        return false;
+    }
+
+    Topic* topic = topics[topicIndex];
+    return topic != nullptr && topic->passed();
+}

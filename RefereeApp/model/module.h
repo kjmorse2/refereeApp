@@ -47,6 +47,14 @@ public:
 
     /// \brief Returns whether all topics in the module are passed.
     bool isCompleted() const;
+
+    /// \brief Returns whether the topic at index is currently unlocked.
+    /// \param topicIndex Zero-based topic index.
+    bool isTopicUnlocked(int topicIndex) const;
+
+    /// \brief Returns whether the topic at index is completed.
+    /// \param topicIndex Zero-based topic index.
+    bool isTopicCompleted(int topicIndex) const;
 };
 
 #endif // MODULE_H

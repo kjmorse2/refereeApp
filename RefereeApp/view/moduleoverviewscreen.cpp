@@ -15,15 +15,14 @@ QString completionText(Module* module)
         return "0 / 0 topics completed.";
     }
 
-    const auto topics = module->getTopics();
     int completedTopics = 0;
-    for (Topic* topic : topics) {
-        if (topic != nullptr && topic->passed()) {
+    for (int i = 0; i < module->getTopicCount(); ++i) {
+        if (module->isTopicCompleted(i)) {
             ++completedTopics;
         }
     }
 
-    return QString::number(completedTopics) + " / " + QString::number(static_cast<int>(topics.size())) + " topics completed.";
+    return QString::number(completedTopics) + " / " + QString::number(module->getTopicCount()) + " topics completed.";
 }
 
 QPixmap lockPixmap(int size)

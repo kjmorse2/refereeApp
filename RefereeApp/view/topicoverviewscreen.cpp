@@ -35,12 +35,33 @@ QPixmap checkPixmap(int size)
     return pix;
 }
 
+QPixmap lockPixmap(int size)
+{
+    QPixmap pix(size, size);
+    pix.fill(Qt::transparent);
+    QPainter p(&pix);
+    p.setRenderHint(QPainter::Antialiasing);
+
+    const double s = size;
+    QPen shacklePen(Qt::white, s * 0.08, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
+    p.setPen(shacklePen);
+    p.setBrush(Qt::NoBrush);
+    QRectF shackleRect(s * 0.3, s * 0.15, s * 0.4, s * 0.35);
+    p.drawArc(shackleRect, 0, 180 * 16);
+
+    p.setPen(Qt::NoPen);
+    p.setBrush(Qt::white);
+    QRectF bodyRect(s * 0.22, s * 0.42, s * 0.56, s * 0.42);
+    p.drawRoundedRect(bodyRect, s * 0.04, s * 0.04);
+
+    p.end();
+    return pix;
 }
 
-TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *parent) : QWidget(parent)
-{
-    m_topics = topics;
+}
 
+TopicOverviewScreen::TopicOverviewScreen(Module* module, QWidget *parent) : QWidget(parent), m_module(module)
+{
     auto *outerLayout = new QVBoxLayout(this);
     outerLayout->setAlignment(Qt::AlignCenter);
     outerLayout->setSpacing(20);
@@ -60,8 +81,9 @@ TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *paren
     outerLayout->addWidget(heading);
 
     // One card-style button per topic
-    for (int i = 0; i < m_topics.size(); ++i) {
-        Topic *top = m_topics[i];
+    const int topicCount = (m_module != nullptr) ? m_module->getTopicCount() : 0;
+    for (int i = 0; i < topicCount; ++i) {
+        Topic *top = m_module->getTopic(i);
 
         auto *card = new QWidget(this);
         card->setFixedWidth(480);
@@ -96,8 +118,6 @@ TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *paren
         m_badges.append(badge);
         m_scoreLabels.append(descLabel);
 
-        applyTopicStyle(i);
-
         textLayout->addWidget(titleLabel);
         textLayout->addWidget(descLabel);
 
@@ -105,7 +125,10 @@ TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *paren
         auto *selectBtn = new QPushButton("Start", card);
         selectBtn->setMinimumSize(80, 36);
         selectBtn->setProperty("topicIndex", i);
+        m_startButtons.append(selectBtn);
         connect(selectBtn, &QPushButton::clicked, this, [this, i]() {emit topicSelected(i);});
+
+        applyTopicStyle(i);
 
         cardLayout->addWidget(badge);
         cardLayout->addLayout(textLayout, 1);
@@ -119,33 +142,42 @@ TopicOverviewScreen::TopicOverviewScreen(QVector<Topic*> &topics, QWidget *paren
 
 void TopicOverviewScreen::refreshScores()
 {
-    for (int i = 0; i < m_topics.size(); ++i) {
+    if (m_module == nullptr) {
+        return;
+    }
+
+    for (int i = 0; i < m_module->getTopicCount(); ++i) {
         applyTopicStyle(i);
     }
 }
 
 void TopicOverviewScreen::applyTopicStyle(int index)
 {
-    if (index < 0 || index >= m_topics.size())
+    if (m_module == nullptr || index < 0 || index >= m_module->getTopicCount())
         return;
 
-    Topic* top = m_topics[index];
+    Topic* top = m_module->getTopic(index);
+    const bool unlocked = m_module->isTopicUnlocked(index);
+    const bool completed = m_module->isTopicCompleted(index);
     QWidget* card = m_cards.value(index, nullptr);
     QLabel* badge = m_badges.value(index, nullptr);
     QLabel* scoreLabel = m_scoreLabels.value(index, nullptr);
-    if (!card || !badge || !scoreLabel)
+    QPushButton* startButton = m_startButtons.value(index, nullptr);
+    if (!card || !badge || !scoreLabel || !startButton)
         return;
 
-    scoreLabel->setText(formatScoreText(top));
-
-    if (top->passed()) {
+    if (completed) {
         card->setStyleSheet("QWidget { border: 2px solid #28a745; border-radius: 8px; "
                             "background: palette(base); padding: 12px; }");
         badge->setPixmap(checkPixmap(24));
         badge->setText(QString());
         badge->setStyleSheet("QLabel { background: #28a745; "
                              "border-radius: 20px; border: none; padding: 0; }");
-    } else {
+        scoreLabel->setStyleSheet("");
+        scoreLabel->setText(formatScoreText(top));
+        startButton->setEnabled(true);
+        startButton->setStyleSheet("");
+    } else if (unlocked) {
         card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
                             "background: palette(base); padding: 12px; }");
         badge->setPixmap(QPixmap());
@@ -153,5 +185,20 @@ void TopicOverviewScreen::applyTopicStyle(int index)
         badge->setStyleSheet("QLabel { background: #2c7be5; color: white; "
                              "border-radius: 20px; font-weight: bold; font-size: 16px; "
                              "border: none; padding: 0; }");
+        scoreLabel->setStyleSheet("");
+        scoreLabel->setText(formatScoreText(top));
+        startButton->setEnabled(true);
+        startButton->setStyleSheet("");
+    } else {
+        card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
+                            "background: #e9ecef; padding: 12px; }");
+        badge->setPixmap(lockPixmap(24));
+        badge->setText(QString());
+        badge->setStyleSheet("QLabel { background: #adb5bd; "
+                             "border-radius: 20px; border: none; padding: 0; }");
+        scoreLabel->setStyleSheet("QLabel { color: #6c757d; border: none; }");
+        scoreLabel->setText("Locked");
+        startButton->setEnabled(false);
+        startButton->setStyleSheet("QPushButton { background: #cccccc; color: #888888; }");
     }
 }

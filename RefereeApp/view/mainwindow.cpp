@@ -27,9 +27,7 @@ MainWindow::MainWindow(QWidget *parent)
     // Build a TopicOverviewScreen for each module from Course data
     for (int i = 0; i < m_course->getModuleCount(); ++i) {
         Module* mod = m_course->getModule(i);
-        const auto& topics = mod->getTopics();
-        QVector<Topic*> topicVec(topics.begin(), topics.end());
-        auto *topicScreen = new TopicOverviewScreen(topicVec, this);
+        auto *topicScreen = new TopicOverviewScreen(mod, this);
         m_topicOverviews.append(topicScreen);
         m_stack->addWidget(topicScreen);
         connect(topicScreen, &TopicOverviewScreen::topicSelected, this, &MainWindow::onTopicSelected);
@@ -82,6 +80,7 @@ void MainWindow::showModuleOverview() {
 void MainWindow::onModuleSelected(int moduleIndex) {
     m_currentModuleIndex = moduleIndex;
     if (moduleIndex >= 0 && moduleIndex < m_topicOverviews.size()) {
+        m_topicOverviews[moduleIndex]->refreshScores();
         m_stack->setCurrentWidget(m_topicOverviews[moduleIndex]);
     }
 }

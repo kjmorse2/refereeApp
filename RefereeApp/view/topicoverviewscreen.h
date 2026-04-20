@@ -4,22 +4,24 @@
 #include <QWidget>
 #include <QVector>
 #include <QLabel>
-#include "../model/topic.h"
+#include <QPushButton>
+#include "../model/module.h"
 
 class TopicOverviewScreen : public QWidget {
     Q_OBJECT
 
 public:
     /// \brief Builds topic cards for a module and wires selection callbacks.
-    explicit TopicOverviewScreen(QVector<Topic*> &topics, QWidget *parent = nullptr);
+    explicit TopicOverviewScreen(Module* module, QWidget *parent = nullptr);
     /// \brief Refreshes score labels and visual states from each topic's latest progress.
     void refreshScores();
 
 private:
-    QVector<Topic*> m_topics;
+    Module* m_module;
     QVector<QWidget*> m_cards;
     QVector<QLabel*> m_badges;
     QVector<QLabel*> m_scoreLabels;
+    QVector<QPushButton*> m_startButtons;
 
     void applyTopicStyle(int index);
 
