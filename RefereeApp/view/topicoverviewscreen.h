@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <QVector>
 #include <QLabel>
+#include <QPushButton>
 #include "../model/topic.h"
 
 class TopicOverviewScreen : public QWidget {
@@ -19,7 +20,9 @@ private:
     QVector<Topic*> m_topics;
     QVector<QWidget*> m_cards;
     QVector<QLabel*> m_badges;
+    QVector<QLabel*> m_titleLabels;
     QVector<QLabel*> m_scoreLabels;
+    QVector<QPushButton*> m_startButtons;
 
     void applyTopicStyle(int index);
 
