@@ -17,7 +17,7 @@ ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *pare
     connect(backBtn, &QPushButton::clicked, this, &ExplanationScreen::backRequested);
    outerLayout->addWidget(backBtn, 0, Qt::AlignLeft);
 
-    auto *heading = new QLabel("Explanations", this);
+    auto *heading = new QLabel("Explanation", this);
     heading->setAlignment(Qt::AlignCenter);
     QFont hFont = heading->font();
     hFont.setPointSize(20);
