@@ -1,3 +1,10 @@
+/*
+    @Date: 04/20/2026
+    @Description: The view class for displaying topic selection within a module.
+                   Shows topic cards with lock and completion visuals. Emits signals
+                   when topics are selected.
+ */
+
 #ifndef TOPICOVERVIEWSCREEN_H
 #define TOPICOVERVIEWSCREEN_H
 
@@ -17,12 +24,23 @@ public:
     void refreshScores();
 
 private:
-    Module* m_module;
-    QVector<QWidget*> m_cards;
-    QVector<QLabel*> m_badges;
-    QVector<QLabel*> m_scoreLabels;
-    QVector<QPushButton*> m_startButtons;
+    /// \brief Pointer to the module being displayed.
+    Module* module;
 
+    /// \brief Container widgets for each topic card.
+    QVector<QWidget*> cards;
+
+    /// \brief Badge labels showing topic number or lock/completion state.
+    QVector<QLabel*> badges;
+
+    /// \brief Score labels showing percentage for each topic.
+    QVector<QLabel*> scoreLabels;
+
+    /// \brief Start buttons for each topic.
+    QVector<QPushButton*> startButtons;
+
+    /// \brief Applies visual styling to a topic card based on its state.
+    /// \param index - the topic index to apply styling to
     void applyTopicStyle(int index);
 
 signals:

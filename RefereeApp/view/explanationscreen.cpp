@@ -6,7 +6,10 @@
 #include <QFile>
 #include <QDebug>
 
-ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *parent) :QWidget(parent)
+ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *parent)
+    : QWidget(parent),
+      topic(topic),
+      topicIndex(topicIndex)
 {
     auto *outerLayout = new QVBoxLayout(this);
     outerLayout->setAlignment(Qt::AlignCenter);
@@ -25,49 +28,45 @@ ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *pare
     heading->setFont(hFont);
     outerLayout->addWidget(heading);
 
-    m_topic = topic;
-    m_topicIndex = topicIndex;
-    m_currentSlideIndex = 0;
-   m_simulationTimeRemainingSeconds = 0.0f;
+    currentSlideIndex = 0;
+   simulationTimeRemainingSeconds = 0.0f;
 
-    m_textLabel = new QLabel(this);
-    m_textLabel->setWordWrap(true);
-    m_textLabel->setText(m_topic->getExplanation()->getText(m_currentSlideIndex));
+    textLabel = new QLabel(this);
+    textLabel->setWordWrap(true);
+    textLabel->setText(topic->getExplanation()->getText(currentSlideIndex));
 
-   m_soccerField = new SoccerFieldWidget(this);
+   soccerField = new SoccerFieldWidget(this);
 
-    m_nextButton = new QPushButton("Next", this);
+    nextButton = new QPushButton("Next", this);
 
-    outerLayout->addWidget(m_textLabel);
-   outerLayout->addWidget(m_soccerField, 1);
-    outerLayout->addWidget(m_nextButton);
+    outerLayout->addWidget(textLabel);
+   outerLayout->addWidget(soccerField, 1);
+    outerLayout->addWidget(nextButton);
 
-    connect(m_nextButton, &QPushButton::clicked, this, &ExplanationScreen::onNextClicked);
-   connect(&m_simulationTimer, &QTimer::timeout, this, &ExplanationScreen::onSimulationStep);
-   connect(m_soccerField, &SoccerFieldWidget::replayRequested, this, &ExplanationScreen::onReplayRequested);
+    connect(nextButton, &QPushButton::clicked, this, &ExplanationScreen::onNextClicked);
+   connect(&simulationTimer, &QTimer::timeout, this, &ExplanationScreen::onSimulationStep);
+   connect(soccerField, &SoccerFieldWidget::replayRequested, this, &ExplanationScreen::onReplayRequested);
 
    loadCurrentExplanationScene();
 }
 
 void ExplanationScreen::resetForTopicStart()
 {
-   m_simulationTimer.stop();
-   m_currentSlideIndex = 0;
-   m_textLabel->setText(m_topic->getExplanation()->getText(m_currentSlideIndex));
+   simulationTimer.stop();
+   currentSlideIndex = 0;
+   textLabel->setText(topic->getExplanation()->getText(currentSlideIndex));
    loadCurrentExplanationScene();
 }
 
 void ExplanationScreen::onNextClicked()
 {
-    m_simulationTimer.stop();
-     m_currentSlideIndex++;
-     if (m_currentSlideIndex >= m_topic->getExplanation()->getCount())
-     {
-        emit explanationsFinished(m_topicIndex);
-     }
+    simulationTimer.stop();
+     currentSlideIndex++;
+     if (currentSlideIndex >= topic->getExplanation()->getCount())
+        emit explanationsFinished(topicIndex);
      else
      {
-        m_textLabel->setText(m_topic->getExplanation()->getText(m_currentSlideIndex));
+        textLabel->setText(topic->getExplanation()->getText(currentSlideIndex));
       loadCurrentExplanationScene();
      }
 
@@ -75,69 +74,74 @@ void ExplanationScreen::onNextClicked()
 
 void ExplanationScreen::loadCurrentExplanationScene()
 {
-   const QString scenePath = m_topic->getExplanation()->getVisualPath(m_currentSlideIndex);
-   if (scenePath.isEmpty()) {
-      m_currentSceneBytes.clear();
-      m_soccerField->setReplayEnabled(false);
-      m_soccerField->refresh();
+   const QString scenePath = topic->getExplanation()->getVisualPath(currentSlideIndex);
+    if (scenePath.isEmpty())
+    {
+      currentSceneBytes.clear();
+      soccerField->setReplayEnabled(false);
+      soccerField->refresh();
       return;
    }
 
    QFile sceneFile(scenePath);
-   if (!sceneFile.open(QIODevice::ReadOnly)) {
+    if (!sceneFile.open(QIODevice::ReadOnly))
+    {
       qWarning() << "Failed to open explanation scene" << scenePath;
-      m_currentSceneBytes.clear();
-      m_soccerField->setReplayEnabled(false);
+      currentSceneBytes.clear();
+      soccerField->setReplayEnabled(false);
       return;
    }
 
-   m_currentSceneBytes = sceneFile.readAll();
+   currentSceneBytes = sceneFile.readAll();
 
    QString errorMessage;
-   if (!m_soccerField->loadSceneFromJson(m_currentSceneBytes, &errorMessage)) {
+    if (!soccerField->loadSceneFromJson(currentSceneBytes, &errorMessage))
+    {
       qWarning() << "Failed to load explanation scene" << scenePath << errorMessage;
-      m_currentSceneBytes.clear();
-      m_soccerField->setReplayEnabled(false);
+      currentSceneBytes.clear();
+      soccerField->setReplayEnabled(false);
       return;
    }
 
-   m_soccerField->setReplayEnabled(true);
-   m_soccerField->setVisible(true);
+   soccerField->setReplayEnabled(true);
+   soccerField->setVisible(true);
    startScenePlayback();
 }
 
 void ExplanationScreen::startScenePlayback()
 {
-   m_simulationTimeRemainingSeconds = m_soccerField->sceneSimulationDurationSeconds();
-   m_simulationTimer.start(16);
+   simulationTimeRemainingSeconds = soccerField->sceneSimulationDurationSeconds();
+   simulationTimer.start(16);
 }
 
 void ExplanationScreen::onSimulationStep()
 {
-   SoccerFieldModel* fieldModel = m_soccerField->model();
-   if (fieldModel == nullptr) {
-      m_simulationTimer.stop();
+   SoccerFieldModel* fieldModel = soccerField->model();
+    if (fieldModel == nullptr)
+    {
+      simulationTimer.stop();
       return;
    }
 
    constexpr float kTimeStepSeconds = 1.0f / 60.0f;
    fieldModel->step(kTimeStepSeconds);
-   m_soccerField->refresh();
+   soccerField->refresh();
 
-   m_simulationTimeRemainingSeconds -= kTimeStepSeconds;
-   if (m_simulationTimeRemainingSeconds <= 0.0f) {
-      m_simulationTimer.stop();
-   }
+   simulationTimeRemainingSeconds -= kTimeStepSeconds;
+    if (simulationTimeRemainingSeconds <= 0.0f)
+      simulationTimer.stop();
 }
 
 void ExplanationScreen::onReplayRequested()
 {
-   if (m_currentSceneBytes.isEmpty()) {
+    if (currentSceneBytes.isEmpty())
+    {
       return;
    }
 
    QString errorMessage;
-   if (!m_soccerField->loadSceneFromJson(m_currentSceneBytes, &errorMessage)) {
+    if (!soccerField->loadSceneFromJson(currentSceneBytes, &errorMessage))
+    {
       qWarning() << "Failed to replay explanation scene:" << errorMessage;
       return;
    }

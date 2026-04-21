@@ -191,9 +191,9 @@ MainWindow::MainWindow(QWidget *parent)
     m_fieldWidget->setModel(&m_fieldModel);
     m_fieldWidget->setReplayEnabled(false);
 
-    connect(&m_simulationTimer, &QTimer::timeout, this, &MainWindow::onSimulationStep);
+    connect(&simulationTimer, &QTimer::timeout, this, &MainWindow::onSimulationStep);
     connect(m_fieldWidget, &SoccerFieldWidget::replayRequested, this, &MainWindow::onReplayRequested);
-    m_simulationTimer.setInterval(16);
+    simulationTimer.setInterval(16);
 
     setupPlaybackToolbar();
     if (!loadConfiguredScene()) {
@@ -229,7 +229,7 @@ void MainWindow::onReplayRequested()
 
 void MainWindow::onPlayPauseRequested()
 {
-    if (m_simulationTimer.isActive()) {
+    if (simulationTimer.isActive()) {
         stopSimulation();
         statusBar()->showMessage("Simulation paused", 1200);
         return;
@@ -371,7 +371,7 @@ void MainWindow::setupPlaybackToolbar()
 
 void MainWindow::refreshPlaybackUiState()
 {
-    const bool running = m_simulationTimer.isActive();
+    const bool running = simulationTimer.isActive();
 
     if (m_playPauseAction != nullptr) {
         m_playPauseAction->setText(running ? "Pause" : "Play");
@@ -449,14 +449,14 @@ void MainWindow::startSimulation(float durationSeconds)
     m_simulationTimeRemaining = durationSeconds;
     m_fieldWidget->setReplayEnabled(false);
     statusBar()->showMessage("Simulation running...", 1000);
-    m_simulationTimer.start();
+    simulationTimer.start();
     refreshPlaybackUiState();
 }
 
 void MainWindow::stopSimulation()
 {
-    if (m_simulationTimer.isActive()) {
-        m_simulationTimer.stop();
+    if (simulationTimer.isActive()) {
+        simulationTimer.stop();
     }
 
     m_fieldWidget->setReplayEnabled(true);

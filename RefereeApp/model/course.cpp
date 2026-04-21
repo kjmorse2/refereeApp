@@ -13,7 +13,8 @@ Course::Course(const QString& jsonFilePath, QObject* parent)
     : QObject(parent)
 {
     QFile file(jsonFilePath);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+    {
         qWarning() << "Could not open" << jsonFilePath;
         return;
     }
@@ -23,12 +24,14 @@ Course::Course(const QString& jsonFilePath, QObject* parent)
 
     QJsonObject jsonObj = QJsonDocument::fromJson(fileData).object();
 
-    if (jsonObj.contains("course") && jsonObj["course"].isObject()) {
+    if (jsonObj.contains("course") && jsonObj["course"].isObject())
+    {
         QJsonObject courseObj = jsonObj["course"].toObject();
         courseTitle = courseObj["title"].toString();
 
         QJsonArray modulesArray = courseObj["modules"].toArray();
-        for (int i = 0; i < modulesArray.size(); ++i) {
+        for (int i = 0; i < modulesArray.size(); ++i)
+        {
             Module* mod = new Module(modulesArray[i].toObject(), this);
             modules.push_back(mod);
         }
@@ -51,13 +54,16 @@ int Course::getModuleCount() const
     return static_cast<int>(modules.size());
 }
 
-void Course::saveProgress(QString filePath){
+void Course::saveProgress(QString filePath)
+{
     // Convert the modules vector into QJsonArray
     QJsonArray modulesJson;
-    for(auto module : modules){
+    for(auto module : modules)
+    {
         // Convert each module into a QJsonArray
         QJsonArray moduleJson;
-        for(auto topic : module->getTopics()){
+        for(auto topic : module->getTopics())
+        {
             QJsonObject topicJson = {
                 {"title", topic->getTitle()},
                 {"score", topic->getBestAccuracy()}
@@ -74,7 +80,8 @@ void Course::saveProgress(QString filePath){
     QJsonDocument JSONDoc(courseJson);
     // write json to file
     QFile file(filePath);
-    if(file.open(QIODevice::WriteOnly | QIODevice::Text)){
+    if(file.open(QIODevice::WriteOnly | QIODevice::Text))
+    {
         file.write(JSONDoc.toJson(QJsonDocument::Indented));
         file.close();
     }

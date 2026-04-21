@@ -9,13 +9,16 @@ Explanation::Explanation(QObject *parent)
 Explanation::Explanation(const QJsonArray& json, QObject *parent)
     : QObject{parent}
 {
-    for (const QJsonValue& val : json) {
+    for (const QJsonValue& val : json)
+    {
         // Preferred schema: { "text": "...", "visualPath": ":/..." }
-        if (val.isObject()) {
+        if (val.isObject())
+        {
             const QJsonObject object = val.toObject();
             const QString text = object["text"].toString();
-            if (!text.isEmpty()) {
-                m_items.append({text, object["visualPath"].toString()});
+            if (!text.isEmpty())
+            {
+                items.append({text, object["visualPath"].toString()});
             }
             continue;
         }
@@ -24,23 +27,25 @@ Explanation::Explanation(const QJsonArray& json, QObject *parent)
 
 QString Explanation::getText(int index) const
 {
-    if (index < 0 || index >= m_items.size()) {
+    if (index < 0 || index >= items.size())
+    {
         return "";
     }
 
-    return m_items[index].text;
+    return items[index].text;
 }
 
 QString Explanation::getVisualPath(int index) const
 {
-    if (index < 0 || index >= m_items.size()) {
+    if (index < 0 || index >= items.size())
+    {
         return "";
     }
 
-    return m_items[index].visualPath;
+    return items[index].visualPath;
 }
 
 int Explanation::getCount() const
 {
-    return m_items.count();
+    return items.count();
 }

@@ -1,3 +1,10 @@
+/*
+    @Date: 04/20/2026
+    @Description: The model class for a single question within a topic.
+                   Manages question text, answer choices, correctness, and associated
+                   visual scene paths.
+ */
+
 #ifndef QUESTION_H
 #define QUESTION_H
 
@@ -8,7 +15,7 @@
 using std::vector;
 
 class Question : public QObject
-{ 
+{
     Q_OBJECT
 public:
     /// \brief Constructs an empty question.
@@ -44,25 +51,25 @@ public:
     bool isCorrect(int index);
 
     /// \brief Sets the visual scene resource path associated with this question.
-    /// \param visualScenePath - Qt resource path to a SoccerFieldLib scene JSON.
+    /// \param visualScenePath - Qt resource path to a SoccerFieldLib scene JSON
     void setVisualScenePath(const QString& visualScenePath);
 
     /// \brief Returns the visual scene resource path associated with this question.
-    /// \return Qt resource path to a SoccerFieldLib scene JSON.
+    /// \return Qt resource path to a SoccerFieldLib scene JSON
     QString getVisualScenePath() const;
 
 private:
-    /// \brief The question itself.
+    /// \brief The question text itself.
     QString questionString;
 
-    /// \brief The list of possible answer choices.
+    /// \brief The list of all possible answer choices.
     vector<QString> answerChoices;
 
-    /// \brief The index of the correct answer choice.
+    /// \brief The index indicating which answer choice is correct.
     int correctAnswer;
 
-    /// \brief Qt resource path for this question's visual JSON scene.
-    QString m_visualScenePath;
+    /// \brief Qt resource path to this question's visual SoccerFieldLib scene JSON.
+    QString visualScenePath;
 };
 
 #endif // QUESTION_H

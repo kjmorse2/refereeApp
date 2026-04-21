@@ -1,3 +1,10 @@
+/*
+    @Date: 04/20/2026
+    @Description: The view class for displaying explanation content. Renders explanation
+                   slides with optional visual scenes and manages navigation between slides.
+                   Emits signals when explanations are finished.
+ */
+
 #ifndef EXPLANATIONSCREEN_H
 #define EXPLANATIONSCREEN_H
 
@@ -14,7 +21,11 @@ class ExplanationScreen : public QWidget
 
 public:
     /// \brief Constructs the explanation screen for a specific topic.
+    /// \param topic - pointer to the topic containing explanation content
+    /// \param topicIndex - index of the topic being displayed
+    /// \param parent - parent widget
     explicit ExplanationScreen(Topic* topic, int topicIndex, QWidget *parent = nullptr);
+
     /// \brief Resets state so the topic can be replayed from the first slide.
     void resetForTopicStart();
 
@@ -33,16 +44,32 @@ private slots:
     void onReplayRequested();
 
 private:
-    Topic* m_topic;
-    int m_topicIndex;
-    int m_currentSlideIndex;
-    QLabel* m_textLabel;
-    SoccerFieldWidget* m_soccerField;
-    QPushButton* m_nextButton;
+    /// \brief Pointer to the topic being displayed.
+    Topic* topic;
 
-    QTimer m_simulationTimer;
-    float m_simulationTimeRemainingSeconds;
-    QByteArray m_currentSceneBytes;
+    /// \brief Index of the topic in its parent module.
+    int topicIndex;
+
+    /// \brief Index of the current explanation slide being shown.
+    int currentSlideIndex;
+
+    /// \brief Label widget displaying explanation text.
+    QLabel* textLabel;
+
+    /// \brief Widget for displaying soccer field visual scenes.
+    SoccerFieldWidget* soccerField;
+
+    /// \brief Button for advancing to the next slide.
+    QPushButton* nextButton;
+
+    /// \brief Timer controlling scene simulation playback.
+    QTimer simulationTimer;
+
+    /// \brief Remaining time budget for current scene simulation in seconds.
+    float simulationTimeRemainingSeconds;
+
+    /// \brief Raw JSON bytes for the currently loaded scene (for replay reset).
+    QByteArray currentSceneBytes;
 
     /// \brief Loads the explanation scene referenced by the current slide.
     void loadCurrentExplanationScene();

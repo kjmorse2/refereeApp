@@ -9,15 +9,15 @@
 #include <QDebug>
 
 QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
-    : QWidget{parent}
+    : QWidget{parent},
+      topic(topic),
+      topicIndex(topicIndex)
 {
-    m_topic = topic;
-    m_topicIndex = topicIndex;
-    m_currentQuestionIndex = 0;
-    m_answerChoiceIndex = 0;
-    m_correctAnswerCount = 0;
-    m_hasAnsweredCurrentQuestion = false;
-    m_simulationTimeRemainingSeconds = 0.0f;
+    currentQuestionIndex = 0;
+    answerChoiceIndex = 0;
+    correctAnswerCount = 0;
+    hasAnsweredCurrentQuestion = false;
+    simulationTimeRemainingSeconds = 0.0f;
 
     auto *outerLayout = new QVBoxLayout(this);
     outerLayout->setSpacing(0);
@@ -36,22 +36,21 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     connect(backBtn, &QPushButton::clicked, this, &QuestionScreen::backRequested);
     topLayout->addWidget(backBtn, 0, Qt::AlignLeft);
 
-    m_questionTextLabel = new QLabel(topSection);
-    m_questionTextLabel->setWordWrap(true);
-    m_questionTextLabel->setAlignment(Qt::AlignCenter);
-    QFont qFont = m_questionTextLabel->font();
+    questionTextLabel = new QLabel(topSection);
+    questionTextLabel->setWordWrap(true);
+    questionTextLabel->setAlignment(Qt::AlignCenter);
+    QFont qFont = questionTextLabel->font();
     qFont.setPointSize(14);
-    m_questionTextLabel->setFont(qFont);
-    if (m_topic->getQuestionCount() > 0) {
-        m_questionTextLabel->setText(m_topic->getQuestion(0)->getQuestionText());
-    }
-    topLayout->addWidget(m_questionTextLabel);
+    questionTextLabel->setFont(qFont);
+    if (topic->getQuestionCount() > 0)
+        questionTextLabel->setText(topic->getQuestion(0)->getQuestionText());
+    topLayout->addWidget(questionTextLabel);
 
     outerLayout->addWidget(topSection);
 
     // ── Middle section: soccer field ────────────────────────────────────────
-    m_soccerField = new SoccerFieldWidget(this);
-    outerLayout->addWidget(m_soccerField, 40);
+    soccerField = new SoccerFieldWidget(this);
+    outerLayout->addWidget(soccerField, 40);
 
     // ── Bottom section: team buttons + next ─────────────────────────────────
     auto *bottomSection = new QWidget(this);
@@ -66,57 +65,58 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     auto *teamButtonLayout = new QHBoxLayout();
     teamButtonLayout->setSpacing(16);
 
-    m_callOnTeam1 = new QPushButton("Team 1", bottomSection);
-    m_callOnTeam2 = new QPushButton("Team 2", bottomSection);
+    callOnTeam1 = new QPushButton("Team 1", bottomSection);
+    callOnTeam2 = new QPushButton("Team 2", bottomSection);
 
-    QFont btnFont = m_callOnTeam1->font();
+    QFont btnFont = callOnTeam1->font();
     btnFont.setPointSize(13);
-    m_callOnTeam1->setFont(btnFont);
-    m_callOnTeam2->setFont(btnFont);
-    m_callOnTeam1->setMinimumHeight(48);
-    m_callOnTeam2->setMinimumHeight(48);
+    callOnTeam1->setFont(btnFont);
+    callOnTeam2->setFont(btnFont);
+    callOnTeam1->setMinimumHeight(48);
+    callOnTeam2->setMinimumHeight(48);
 
-    teamButtonLayout->addWidget(m_callOnTeam1);
-    teamButtonLayout->addWidget(m_callOnTeam2);
+    teamButtonLayout->addWidget(callOnTeam1);
+    teamButtonLayout->addWidget(callOnTeam2);
     bottomLayout->addLayout(teamButtonLayout);
 
     // Next button row, pinned to the right
     auto *nextRow = new QHBoxLayout();
     nextRow->addStretch();
 
-    m_nextButton = new QPushButton("Next", bottomSection);
-    m_nextButton->setFixedSize(100, 36);
-    m_nextButton->setVisible(false);
-    nextRow->addWidget(m_nextButton);
+    nextButton = new QPushButton("Next", bottomSection);
+    nextButton->setFixedSize(100, 36);
+    nextButton->setVisible(false);
+    nextRow->addWidget(nextButton);
 
     bottomLayout->addLayout(nextRow);
 
     outerLayout->addWidget(bottomSection);
     // Signals / slots
-    connect(m_callOnTeam1, &QPushButton::clicked, this, [this]()
+    connect(callOnTeam1, &QPushButton::clicked, this, [this]()
     {
-        m_answerChoiceIndex = 0;
-        emit answerChoiceSelected(m_currentQuestionIndex, 0);
+        answerChoiceIndex = 0;
+        emit answerChoiceSelected(currentQuestionIndex, 0);
     });
-    connect(m_callOnTeam2, &QPushButton::clicked, this, [this]()
+    connect(callOnTeam2, &QPushButton::clicked, this, [this]()
     {
-        m_answerChoiceIndex = 1;
-        emit answerChoiceSelected(m_currentQuestionIndex, 1);
+        answerChoiceIndex = 1;
+        emit answerChoiceSelected(currentQuestionIndex, 1);
     });
 
-    connect(this, &QuestionScreen::answerChoiceSelected, m_topic, &Topic::checkAnswerChoice);
-    connect(this, &QuestionScreen::questionShuffleRequested, m_topic, &Topic::shuffleQuestionsForRun);
-    connect(this, &QuestionScreen::topicScoreUpdateRequested, m_topic, &Topic::updateScore);
-    connect(m_topic, &Topic::answerValidityChecked, this, &QuestionScreen::onAnswerValidityChecked);
-    connect(m_nextButton, &QPushButton::clicked, this, &QuestionScreen::onNextClicked);
-    connect(&m_simulationTimer, &QTimer::timeout, this, &QuestionScreen::onSimulationStep);
-    connect(m_soccerField, &SoccerFieldWidget::replayRequested, this, &QuestionScreen::onReplayRequested);
+    connect(this, &QuestionScreen::answerChoiceSelected, topic, &Topic::checkAnswerChoice);
+    connect(this, &QuestionScreen::questionShuffleRequested, topic, &Topic::shuffleQuestionsForRun);
+    connect(this, &QuestionScreen::topicScoreUpdateRequested, topic, &Topic::updateScore);
+    connect(topic, &Topic::answerValidityChecked, this, &QuestionScreen::onAnswerValidityChecked);
+    connect(nextButton, &QPushButton::clicked, this, &QuestionScreen::onNextClicked);
+    connect(&simulationTimer, &QTimer::timeout, this, &QuestionScreen::onSimulationStep);
+    connect(soccerField, &SoccerFieldWidget::replayRequested, this, &QuestionScreen::onReplayRequested);
 
     emit questionShuffleRequested();
 
-    if (m_topic->getQuestionCount() > 0) {
-        m_callOnTeam1->setText(m_topic->getQuestion(0)->getAnswerChoice(0));
-        m_callOnTeam2->setText(m_topic->getQuestion(0)->getAnswerChoice(1));
+    if (topic->getQuestionCount() > 0) 
+    {
+        callOnTeam1->setText(topic->getQuestion(0)->getAnswerChoice(0));
+        callOnTeam2->setText(topic->getQuestion(0)->getAnswerChoice(1));
     }
 
     loadCurrentQuestionScene();
@@ -124,20 +124,21 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
 
 void QuestionScreen::resetForTopicStart()
 {
-    m_simulationTimer.stop();
+    simulationTimer.stop();
     emit questionShuffleRequested();
-    m_currentQuestionIndex = 0;
-    m_answerChoiceIndex = 0;
-    m_correctAnswerCount = 0;
-    m_hasAnsweredCurrentQuestion = false;
-    m_nextButton->setVisible(false);
-    m_callOnTeam1->setEnabled(true);
-    m_callOnTeam2->setEnabled(true);
+    currentQuestionIndex = 0;
+    answerChoiceIndex = 0;
+    correctAnswerCount = 0;
+    hasAnsweredCurrentQuestion = false;
+    nextButton->setVisible(false);
+    callOnTeam1->setEnabled(true);
+    callOnTeam2->setEnabled(true);
 
-    if (m_topic->getQuestionCount() > 0) {
-        m_questionTextLabel->setText(m_topic->getQuestion(0)->getQuestionText());
-        m_callOnTeam1->setText(m_topic->getQuestion(0)->getAnswerChoice(0));
-        m_callOnTeam2->setText(m_topic->getQuestion(0)->getAnswerChoice(1));
+    if (topic->getQuestionCount() > 0) 
+    {
+        questionTextLabel->setText(topic->getQuestion(0)->getQuestionText());
+        callOnTeam1->setText(topic->getQuestion(0)->getAnswerChoice(0));
+        callOnTeam2->setText(topic->getQuestion(0)->getAnswerChoice(1));
     }
 
     loadCurrentQuestionScene();
@@ -160,49 +161,44 @@ void QuestionScreen::flashButton(QPushButton *button, const QString &color, cons
 
 void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
 {
-    if (m_hasAnsweredCurrentQuestion) {
+    if (hasAnsweredCurrentQuestion)
         return;
-    }
 
-    m_hasAnsweredCurrentQuestion = true;
+    hasAnsweredCurrentQuestion = true;
     const QString feedbackColor = isCorrect ? "#28a745" : "#dc3545";
     const QString feedbackText  = isCorrect ? "Correct"  : "Incorrect";
 
-    QPushButton *chosenButton = (m_answerChoiceIndex == 0) ? m_callOnTeam1 : m_callOnTeam2;
+    QPushButton *chosenButton = (answerChoiceIndex == 0) ? callOnTeam1 : callOnTeam2;
     flashButton(chosenButton, feedbackColor, feedbackText);
 
-    if (isCorrect) {
-        ++m_correctAnswerCount;
-    }
+    if (isCorrect)
+        ++correctAnswerCount;
 
-    m_callOnTeam1->setEnabled(false);
-    m_callOnTeam2->setEnabled(false);
+    callOnTeam1->setEnabled(false);
+    callOnTeam2->setEnabled(false);
 
-    m_nextButton->setVisible(true);
+    nextButton->setVisible(true);
 
-    if (m_currentQuestionIndex == m_topic->getQuestionCount() - 1) {
-        emit topicScoreUpdateRequested(m_correctAnswerCount);
-    }
+    if (currentQuestionIndex == topic->getQuestionCount() - 1)
+        emit topicScoreUpdateRequested(correctAnswerCount);
 }
 
 void QuestionScreen::onNextClicked()
 {
-    m_simulationTimer.stop();
+    simulationTimer.stop();
 
-    m_currentQuestionIndex++;
-    if (m_currentQuestionIndex >= m_topic->getQuestionCount())
-    {
-        emit questionsFinished(m_topicIndex);
-    }
+    currentQuestionIndex++;
+    if (currentQuestionIndex >= topic->getQuestionCount())
+        emit questionsFinished(topicIndex);
     else
     {
-        m_hasAnsweredCurrentQuestion = false;
-        m_callOnTeam1->setEnabled(true);
-        m_callOnTeam2->setEnabled(true);
-        m_nextButton->setVisible(false);
-        m_questionTextLabel->setText(m_topic->getQuestion(m_currentQuestionIndex)->getQuestionText());
-        m_callOnTeam1->setText(m_topic->getQuestion(m_currentQuestionIndex)->getAnswerChoice(0));
-        m_callOnTeam2->setText(m_topic->getQuestion(m_currentQuestionIndex)->getAnswerChoice(1));
+        hasAnsweredCurrentQuestion = false;
+        callOnTeam1->setEnabled(true);
+        callOnTeam2->setEnabled(true);
+        nextButton->setVisible(false);
+        questionTextLabel->setText(topic->getQuestion(currentQuestionIndex)->getQuestionText());
+        callOnTeam1->setText(topic->getQuestion(currentQuestionIndex)->getAnswerChoice(0));
+        callOnTeam2->setText(topic->getQuestion(currentQuestionIndex)->getAnswerChoice(1));
         loadCurrentQuestionScene();
     }
 }
@@ -210,77 +206,83 @@ void QuestionScreen::onNextClicked()
 void QuestionScreen::loadCurrentQuestionScene()
 {
     // Guard against stale index values during transitions.
-    if (m_currentQuestionIndex < 0 || m_currentQuestionIndex >= m_topic->getQuestionCount()) {
-        m_currentSceneBytes.clear();
-        m_soccerField->setReplayEnabled(false);
+    if (currentQuestionIndex < 0 || currentQuestionIndex >= topic->getQuestionCount())
+    {
+        currentSceneBytes.clear();
+        soccerField->setReplayEnabled(false);
         return;
     }
 
-    Question* currentQuestion = m_topic->getQuestion(m_currentQuestionIndex);
+    Question* currentQuestion = topic->getQuestion(currentQuestionIndex);
     // Visuals are sourced directly from course.json question.visualPath.
     const QString scenePath = (currentQuestion != nullptr) ? currentQuestion->getVisualScenePath() : "";
-    if (scenePath.isEmpty()) {
-        m_currentSceneBytes.clear();
-        m_soccerField->setReplayEnabled(false);
-        m_soccerField->refresh();
+    if (scenePath.isEmpty())
+    {
+        currentSceneBytes.clear();
+        soccerField->setReplayEnabled(false);
+        soccerField->refresh();
         return;
     }
 
     QFile sceneFile(scenePath);
-    if (!sceneFile.open(QIODevice::ReadOnly)) {
+    if (!sceneFile.open(QIODevice::ReadOnly))
+    {
         qWarning() << "Failed to open question scene" << scenePath;
-        m_currentSceneBytes.clear();
-        m_soccerField->setReplayEnabled(false);
+        currentSceneBytes.clear();
+        soccerField->setReplayEnabled(false);
         return;
     }
 
-    m_currentSceneBytes = sceneFile.readAll();
+    currentSceneBytes = sceneFile.readAll();
 
     QString errorMessage;
-    if (!m_soccerField->loadSceneFromJson(m_currentSceneBytes, &errorMessage)) {
+    if (!soccerField->loadSceneFromJson(currentSceneBytes, &errorMessage))
+    {
         qWarning() << "Failed to load question scene" << scenePath << errorMessage;
-        m_currentSceneBytes.clear();
-        m_soccerField->setReplayEnabled(false);
+        currentSceneBytes.clear();
+        soccerField->setReplayEnabled(false);
         return;
     }
 
-    m_soccerField->setReplayEnabled(true);
-    m_soccerField->setVisible(true);
+    soccerField->setReplayEnabled(true);
+    soccerField->setVisible(true);
     startScenePlayback();
 }
 
 void QuestionScreen::startScenePlayback()
 {
-    m_simulationTimeRemainingSeconds = m_soccerField->sceneSimulationDurationSeconds();
-    m_simulationTimer.start(16);
+    simulationTimeRemainingSeconds = soccerField->sceneSimulationDurationSeconds();
+    simulationTimer.start(16);
 }
 
 void QuestionScreen::onSimulationStep()
 {
-    SoccerFieldModel* fieldModel = m_soccerField->model();
-    if (fieldModel == nullptr) {
-        m_simulationTimer.stop();
+    SoccerFieldModel* fieldModel = soccerField->model();
+    if (fieldModel == nullptr)
+    {
+        simulationTimer.stop();
         return;
     }
 
     constexpr float kTimeStepSeconds = 1.0f / 60.0f;
     fieldModel->step(kTimeStepSeconds);
-    m_soccerField->refresh();
+    soccerField->refresh();
 
-    m_simulationTimeRemainingSeconds -= kTimeStepSeconds;
-    if (m_simulationTimeRemainingSeconds <= 0.0f) {
-        m_simulationTimer.stop();
-    }
+    simulationTimeRemainingSeconds -= kTimeStepSeconds;
+    if (simulationTimeRemainingSeconds <= 0.0f)
+      simulationTimer.stop();
 }
 
 void QuestionScreen::onReplayRequested()
 {
-    if (m_currentSceneBytes.isEmpty()) {
+    if (currentSceneBytes.isEmpty())
+    {
         return;
     }
 
     QString errorMessage;
-    if (!m_soccerField->loadSceneFromJson(m_currentSceneBytes, &errorMessage)) {
+    if (!soccerField->loadSceneFromJson(currentSceneBytes, &errorMessage))
+    {
         qWarning() << "Failed to replay question scene:" << errorMessage;
         return;
     }

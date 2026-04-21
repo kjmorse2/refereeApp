@@ -47,10 +47,10 @@ bool Question::isCorrect(int index)
 
 void Question::setVisualScenePath(const QString& visualScenePath)
 {
-    m_visualScenePath = visualScenePath;
+    this->visualScenePath = visualScenePath;
 }
 
 QString Question::getVisualScenePath() const
 {
-    return m_visualScenePath;
+    return visualScenePath;
 }

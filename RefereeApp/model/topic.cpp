@@ -19,14 +19,16 @@ Topic::Topic(const QJsonObject& json, QObject *parent)
     QJsonArray questionArray = json["questions"].toArray();
     for (const QJsonValue& value : questionArray)
     {
-        if (!value.isObject()) {
+        if (!value.isObject())
+        {
             continue;
         }
 
         QJsonObject questionObj = value.toObject();
 
         QString questionText = questionObj["question"].toString();
-        if (questionText.isEmpty()) {
+        if (questionText.isEmpty())
+        {
             continue;
         }
 
@@ -35,16 +37,19 @@ Topic::Topic(const QJsonObject& json, QObject *parent)
 
         int addedAnswerCount = 0;
         QJsonArray answers = questionObj["answers"].toArray();
-        for (const QJsonValue& answerValue : answers) {
+        for (const QJsonValue& answerValue : answers)
+        {
             const QString answerText = answerValue.toString();
-            if (!answerText.isEmpty()) {
+            if (!answerText.isEmpty())
+            {
                 q->addAnswerChoice(answerText);
                 ++addedAnswerCount;
             }
         }
 
         // Enforce minimum viable multiple-choice payload.
-        if (addedAnswerCount < 2) {
+        if (addedAnswerCount < 2)
+        {
             delete q;
             continue;
         }
@@ -55,12 +60,15 @@ Topic::Topic(const QJsonObject& json, QObject *parent)
     }
 }
 
-bool Topic::passed() const {
+bool Topic::passed() const
+{
     return this->topicPassed;
 }
 
-void Topic::updateScore(int score) {
-    if (questions.empty()) {
+void Topic::updateScore(int score)
+{
+    if (questions.empty())
+    {
         this->score = 0;
         topicPassed = false;
         return;
@@ -68,7 +76,7 @@ void Topic::updateScore(int score) {
 
     this->score = qBound(0, score, getQuestionCount());
 
-    // get a score for the topic so we can see if the user passed or not
+    // Get a score for the topic so we can see if the user passed or not
     double percentage = static_cast<double>(this->score) / static_cast<double>(this->questions.size());
 
     topicPassed = (percentage >= requiredScore);
@@ -77,11 +85,13 @@ void Topic::updateScore(int score) {
         emit userPassedTopic(this);
 }
 
-QString Topic::getTitle() const{
+QString Topic::getTitle() const
+{
     return title;
 }
 
-double Topic::getBestAccuracy() const{
+double Topic::getBestAccuracy() const
+{
     if (questions.empty())
         return 0.0;
     return static_cast<double>(score) / static_cast<double>(questions.size());
@@ -104,7 +114,8 @@ int Topic::getQuestionCount() const
 
 void Topic::shuffleQuestionsForRun()
 {
-    if (questions.size() <= 1) {
+    if (questions.size() <= 1)
+    {
         return;
     }
 
@@ -113,14 +124,16 @@ void Topic::shuffleQuestionsForRun()
 
 void Topic::checkAnswerChoice(int currentQuestionIndex, int answerChoiceIndex)
 {
-    if (currentQuestionIndex < 0 || currentQuestionIndex >= static_cast<int>(questions.size())) {
+    if (currentQuestionIndex < 0 || currentQuestionIndex >= static_cast<int>(questions.size()))
+    {
         qDebug() << "Invalid question index";
         return;
     }
 
     Question* q = questions[currentQuestionIndex];
 
-    if (q == nullptr){
+    if (q == nullptr)
+    {
         qDebug() << "Questions pointer is null";
         return;
     }

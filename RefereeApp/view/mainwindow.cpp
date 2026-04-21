@@ -9,106 +9,112 @@
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent),
-      m_course(new Course(":/course.json", this))
+      course(new Course(":/course.json", this))
 {
     setWindowTitle("Soccer Referee Training");
     setMinimumSize(700, 500);
     resize(800, 600);
 
-    m_stack = new QStackedWidget(this);
-    setCentralWidget(m_stack);
+    stack = new QStackedWidget(this);
+    setCentralWidget(stack);
 
-    m_startScreen = new StartScreen(this);
-    m_moduleOverview = new ModuleOverviewScreen(m_course, this);
+    startScreen = new StartScreen(this);
+    moduleOverview = new ModuleOverviewScreen(course, this);
 
-    m_stack->addWidget(m_startScreen);
-    m_stack->addWidget(m_moduleOverview);
+    stack->addWidget(startScreen);
+    stack->addWidget(moduleOverview);
 
     // Build a TopicOverviewScreen for each module from Course data
-    for (int i = 0; i < m_course->getModuleCount(); ++i) {
-        Module* mod = m_course->getModule(i);
+    for (int i = 0; i < course->getModuleCount(); ++i)
+    {
+        Module* mod = course->getModule(i);
         auto *topicScreen = new TopicOverviewScreen(mod, this);
-        m_topicOverviews.append(topicScreen);
-        m_stack->addWidget(topicScreen);
+        topicOverviews.append(topicScreen);
+        stack->addWidget(topicScreen);
         connect(topicScreen, &TopicOverviewScreen::topicSelected, this, &MainWindow::onTopicSelected);
     }
 
-    for (int moduleIndex = 0; moduleIndex < m_course->getModuleCount(); moduleIndex++)
+    for (int moduleIndex = 0; moduleIndex < course->getModuleCount(); moduleIndex++)
     {
-        Module* mod = m_course->getModule(moduleIndex);
-        TopicOverviewScreen* topicOverview = m_topicOverviews[moduleIndex];
+        Module* mod = course->getModule(moduleIndex);
+        TopicOverviewScreen* topicOverview = topicOverviews[moduleIndex];
         for (int topicIndex = 0; topicIndex < mod->getTopicCount(); topicIndex++)
         {
             Topic* topic = mod->getTopic(topicIndex);
 
             // Keep overview lock states reactive when a topic is newly passed.
             connect(topic, &Topic::userPassedTopic, topicOverview, &TopicOverviewScreen::refreshScores);
-            connect(topic, &Topic::userPassedTopic, m_moduleOverview, &ModuleOverviewScreen::refreshModuleStates);
+            connect(topic, &Topic::userPassedTopic, moduleOverview, &ModuleOverviewScreen::refreshModuleStates);
 
             auto *explanationScreen = new ExplanationScreen(topic, topicIndex, this);
-            m_explanationScreens.append(explanationScreen);
-            m_stack->addWidget(explanationScreen);
+            explanationScreens.append(explanationScreen);
+            stack->addWidget(explanationScreen);
             connect(explanationScreen, &ExplanationScreen::explanationsFinished, this, &MainWindow::onExplanationsFinished);
             connect(explanationScreen, &ExplanationScreen::backRequested, this, &MainWindow::onBackToTopicOverview);
 
             auto *questionScreen = new QuestionScreen(topic, topicIndex, this);
-            m_questionScreens.append(questionScreen);
-            m_stack->addWidget(questionScreen);
+            questionScreens.append(questionScreen);
+            stack->addWidget(questionScreen);
             connect(questionScreen, &QuestionScreen::questionsFinished, this, &MainWindow::onQuestionsFinished);
             connect(questionScreen, &QuestionScreen::backRequested, this, &MainWindow::onBackToTopicOverview);
         }
     }
 
-    m_stack->setCurrentWidget(m_startScreen);
+    stack->setCurrentWidget(startScreen);
 
-    connect(m_startScreen, &StartScreen::startClicked, this, &MainWindow::showModuleOverview);
-    connect(m_startScreen, &StartScreen::saveClicked,this, &MainWindow::saveProgress);
-    connect(m_startScreen, &StartScreen::loadClicked,this, &MainWindow::loadProgress);
-    connect(m_moduleOverview, &ModuleOverviewScreen::moduleSelected, this, &MainWindow::onModuleSelected);
+    connect(startScreen, &StartScreen::startClicked, this, &MainWindow::showModuleOverview);
+    connect(startScreen, &StartScreen::saveClicked,this, &MainWindow::saveProgress);
+    connect(startScreen, &StartScreen::loadClicked,this, &MainWindow::loadProgress);
+    connect(moduleOverview, &ModuleOverviewScreen::moduleSelected, this, &MainWindow::onModuleSelected);
 
     // Back from module overview to start screen
-    connect(m_moduleOverview, &ModuleOverviewScreen::backClicked,
+    connect(moduleOverview, &ModuleOverviewScreen::backClicked,
             this, &MainWindow::onBackToStart);
 
     // Back from each topic overview to module overview
-    for (auto *topicScreen : m_topicOverviews) {
+    for (auto *topicScreen : topicOverviews)
+    {
         connect(topicScreen, &TopicOverviewScreen::backClicked,
                 this, &MainWindow::onBackToModuleOverview);
     }
 }
 
-void MainWindow::showModuleOverview() {
-    m_moduleOverview->refreshModuleStates();
-    m_stack->setCurrentWidget(m_moduleOverview);
+void MainWindow::showModuleOverview()
+{
+    moduleOverview->refreshModuleStates();
+    stack->setCurrentWidget(moduleOverview);
 }
 
-void MainWindow::onModuleSelected(int moduleIndex) {
-    m_currentModuleIndex = moduleIndex;
-    if (moduleIndex >= 0 && moduleIndex < m_topicOverviews.size()) {
-        m_topicOverviews[moduleIndex]->refreshScores();
-        m_stack->setCurrentWidget(m_topicOverviews[moduleIndex]);
-    }
-}
-
-void MainWindow::onTopicSelected(int topicIndex) {
-    int offset = 0;
-    for (int i = 0; i < m_currentModuleIndex; i++)
+void MainWindow::onModuleSelected(int moduleIndex)
+{
+    currentModuleIndex = moduleIndex;
+    if (moduleIndex >= 0 && moduleIndex < topicOverviews.size())
     {
-        offset += m_course->getModule(i)->getTopics().size();
+        topicOverviews[moduleIndex]->refreshScores();
+        stack->setCurrentWidget(topicOverviews[moduleIndex]);
     }
-    m_explanationScreens[offset + topicIndex]->resetForTopicStart();
-    m_stack->setCurrentWidget(m_explanationScreens[offset + topicIndex]);
+}
+
+void MainWindow::onTopicSelected(int topicIndex)
+{
+    int offset = 0;
+    for (int i = 0; i < currentModuleIndex; i++)
+    {
+        offset += course->getModule(i)->getTopics().size();
+    }
+    explanationScreens[offset + topicIndex]->resetForTopicStart();
+    stack->setCurrentWidget(explanationScreens[offset + topicIndex]);
 }
 
 void MainWindow::onExplanationsFinished(int topicIndex)
 {
     int offset = 0;
-    for (int i = 0; i < m_currentModuleIndex; i++)
+    for (int i = 0; i < currentModuleIndex; i++)
     {
-        offset += m_course->getModule(i)->getTopics().size();
+        offset += course->getModule(i)->getTopics().size();
     }
-    m_questionScreens[offset + topicIndex]->resetForTopicStart();
-    m_stack->setCurrentWidget(m_questionScreens[offset + topicIndex]);
+    questionScreens[offset + topicIndex]->resetForTopicStart();
+    stack->setCurrentWidget(questionScreens[offset + topicIndex]);
 }
 
 void MainWindow::onQuestionsFinished(int topicIndex)
@@ -117,19 +123,23 @@ void MainWindow::onQuestionsFinished(int topicIndex)
     onBackToTopicOverview();
 }
 
-void MainWindow::onBackToStart() {
-    m_stack->setCurrentWidget(m_startScreen);
+void MainWindow::onBackToStart()
+{
+    stack->setCurrentWidget(startScreen);
 }
 
-void MainWindow::onBackToModuleOverview() {
-    m_moduleOverview->refreshModuleStates();
-    m_stack->setCurrentWidget(m_moduleOverview);
+void MainWindow::onBackToModuleOverview()
+{
+    moduleOverview->refreshModuleStates();
+    stack->setCurrentWidget(moduleOverview);
 }
 
-void MainWindow::onBackToTopicOverview() {
-    if (m_currentModuleIndex >= 0 && m_currentModuleIndex < m_topicOverviews.size()) {
-        m_topicOverviews[m_currentModuleIndex]->refreshScores();
-        m_stack->setCurrentWidget(m_topicOverviews[m_currentModuleIndex]);
+void MainWindow::onBackToTopicOverview()
+{
+    if (currentModuleIndex >= 0 && currentModuleIndex < topicOverviews.size())
+    {
+        topicOverviews[currentModuleIndex]->refreshScores();
+        stack->setCurrentWidget(topicOverviews[currentModuleIndex]);
     }
 }
 
@@ -141,7 +151,7 @@ void MainWindow::saveProgress()
     if(fileName.isEmpty())
         return;
 
-    m_course->saveProgress(fileName);
+    course->saveProgress(fileName);
     QMessageBox::information(this, "Save Complete", "Progress saved successfully.");
 }
 
@@ -164,6 +174,6 @@ void MainWindow::loadProgress()
         return;
     }
 
-    m_course = loadedCourse;
+    course = loadedCourse;
     showModuleOverview();
 }

@@ -1,3 +1,8 @@
+/*
+    @Date: 04/20/2026
+    @Description: Main window for the FieldTestingApp demonstration application.\n                 Hosts the soccer field simulation widget and manages scene loading/playback.
+ */
+
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
@@ -23,8 +28,7 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    /// \brief Constructs the main window and initializes demo wiring.
-    explicit MainWindow(QWidget *parent = nullptr);
+    /// \brief Constructs the main window and initializes demo wiring.    /// \\param parent - parent widget    explicit MainWindow(QWidget *parent = nullptr);
     /// \brief Destroys the main window and generated UI.
     ~MainWindow() override;
 
@@ -63,7 +67,7 @@ private:
     /// \brief Visual widget rendering the simulation.
     SoccerFieldWidget* m_fieldWidget;
     /// \brief Fixed-interval timer driving simulation updates.
-    QTimer m_simulationTimer;
+    QTimer simulationTimer;
     /// \brief Fixed time step applied to each simulation tick.
     float m_timeStepSeconds;
     /// \brief Remaining simulated time before auto-stop.

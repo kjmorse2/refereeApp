@@ -1,3 +1,9 @@
+/*
+    @Date: 04/20/2026
+    @Description: The view class for displaying module selection. Shows module cards
+                   with lock and completion visuals. Manages module navigation.
+ */
+
 #pragma once
 #include <QWidget>
 #include <QLabel>
@@ -21,10 +27,21 @@ signals:
     void backClicked();
 
 private:
-    Course* m_course;
-    QVector<QWidget*> m_moduleCards;
-    QVector<QLabel*> m_badges;
-    QVector<QLabel*> m_titles;
-    QVector<QLabel*> m_descriptions;
-    QVector<QPushButton*> m_startButtons;
+    /// \brief Pointer to the course being displayed.
+    Course* course;
+
+    /// \brief Container widgets for each module card.
+    QVector<QWidget*> moduleCards;
+
+    /// \brief Badge labels showing module number or completion state.
+    QVector<QLabel*> badges;
+
+    /// \brief Title labels for each module.
+    QVector<QLabel*> titles;
+
+    /// \brief Description labels for each module.
+    QVector<QLabel*> descriptions;
+
+    /// \brief Start buttons for each module.
+    QVector<QPushButton*> startButtons;
 };

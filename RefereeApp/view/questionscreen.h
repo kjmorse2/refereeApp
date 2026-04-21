@@ -1,3 +1,10 @@
+/*
+    @Date: 04/20/2026
+    @Description: The view class for displaying quiz questions. Renders questions with
+                   visual scenes and answer buttons. Manages question navigation, scoring,
+                   and emits signals for topic completion.
+ */
+
 #ifndef QUESTIONSCREEN_H
 #define QUESTIONSCREEN_H
 
@@ -13,12 +20,17 @@ class QuestionScreen : public QWidget
     Q_OBJECT
 public:
     /// \brief Constructs the question screen for a specific topic.
+    /// \param topic - pointer to the topic containing questions
+    /// \param topicIndex - index of the topic being displayed
+    /// \param parent - parent widget
     explicit QuestionScreen(Topic* topic, int topicIndex, QWidget *parent = nullptr);
+
     /// \brief Resets state so question flow restarts from question zero.
     void resetForTopicStart();
+
 public slots:
-    /// \brief Sequence for showing answer validity and making 'Next' button visible
-    /// /param isCorrect - true if the answer chosen was correct, false if not
+    /// \brief Handles answer validity check and displays feedback.
+    /// \param isCorrect - true if the answer chosen was correct, false otherwise
     void onAnswerValidityChecked(bool isCorrect);
 signals:
     /// \brief Emitted when an answer choice is selected.
@@ -41,37 +53,36 @@ signals:
     void backRequested();
 
 private:
-    /// \brief Pointer to a Topic for read-only.
-    Topic* m_topic;
+    /// \brief Pointer to the topic being displayed (read-only).
+    Topic* topic;
 
-    /// \brief The index of the Topic.
-    int m_topicIndex;
+    /// \brief Index of the topic in its parent module.
+    int topicIndex;
 
-    /// \brief The text of the question itself.
-    QLabel* m_questionTextLabel;
+    /// \brief Label widget displaying the question text.
+    QLabel* questionTextLabel;
 
-    /// \brief Widget to display soccer plays.
-    SoccerFieldWidget* m_soccerField;
+    /// \brief Widget displaying soccer field visual scenes.
+    SoccerFieldWidget* soccerField;
 
-    /// \brief Buttons to select which team to make the call on.
-    QPushButton* m_callOnTeam1;
-    QPushButton* m_callOnTeam2;
+    /// \brief Buttons for selecting Team 1 or Team 2 answer choice.
+    QPushButton* callOnTeam1;
+    QPushButton* callOnTeam2;
 
-    /// \brief Moves to the next question.
-    QPushButton* m_nextButton;
+    /// \brief Button for advancing to the next question.
+    QPushButton* nextButton;
 
-    /// \brief The index of the answer choice selected,
-    ///        0 for Team 1 button, 1 for Team 2 button.
-    int m_answerChoiceIndex;
+    /// \brief Index of the selected answer choice (0 for Team 1, 1 for Team 2).
+    int answerChoiceIndex;
 
-    /// \brief The index of the question being shown.
-    int m_currentQuestionIndex;
+    /// \brief Index of the current question being displayed.
+    int currentQuestionIndex;
 
-    /// \brief Count of correct answers for the current topic run.
-    int m_correctAnswerCount;
+    /// \brief Count of correct answers in the current topic run.
+    int correctAnswerCount;
 
-    /// \brief True after the current question has been answered once.
-    bool m_hasAnsweredCurrentQuestion;
+    /// \brief Flag indicating if the current question has been answered.
+    bool hasAnsweredCurrentQuestion;
 
     /// \brief Helper method for flashing button color and displaying answer validity.
     void flashButton(QPushButton *button, const QString &color, const QString &text);
@@ -88,14 +99,14 @@ private:
     /// \brief Reloads current scene and replays from start.
     void onReplayRequested();
 
-    /// \brief Timer driving simulation playback.
-    QTimer m_simulationTimer;
+    /// \brief Timer controlling scene simulation playback.
+    QTimer simulationTimer;
 
-    /// \brief Remaining playback budget in seconds.
-    float m_simulationTimeRemainingSeconds;
+    /// \brief Remaining time budget for current scene simulation in seconds.
+    float simulationTimeRemainingSeconds;
 
-    /// \brief Raw bytes for currently loaded scene, used for replay reset.
-    QByteArray m_currentSceneBytes;
+    /// \brief Raw JSON bytes for the currently loaded scene (for replay reset).
+    QByteArray currentSceneBytes;
 
 private slots:
     /// \brief Moves to the next Question.

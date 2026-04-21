@@ -1,3 +1,10 @@
+/*
+    @Date: 04/20/2026
+    @Description: The model class representing the entire course curriculum.
+                   Contains all modules and provides access to course data loaded from JSON.
+                   Manages course-level progress and persistence.
+ */
+
 #ifndef COURSE_H
 #define COURSE_H
 
@@ -12,7 +19,10 @@ class Course : public QObject
 {
     Q_OBJECT
 private:
+    /// \brief The title of the entire course.
     QString courseTitle;
+
+    /// \brief Collection of all modules in the course.
     vector<Module*> modules;
 
 public:
@@ -31,10 +41,9 @@ public:
     int getModuleCount() const;
 
 public slots:
-    /// \brief saves the user's progress to a JSON file
+    /// \brief Saves the user's progress to a JSON file.
+    /// \param filePath Path to the file where progress should be saved.
     void saveProgress(QString filePath);
-
-signals:
 };
 
 #endif // COURSE_H

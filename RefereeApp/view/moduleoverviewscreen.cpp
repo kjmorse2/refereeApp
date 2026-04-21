@@ -11,15 +11,16 @@ namespace {
 
 QString completionText(Module* module)
 {
-    if (module == nullptr) {
+    if (module == nullptr)
+    {
         return "0 / 0 topics completed.";
     }
 
     int completedTopics = 0;
-    for (int i = 0; i < module->getTopicCount(); ++i) {
-        if (module->isTopicCompleted(i)) {
+    for (int i = 0; i < module->getTopicCount(); ++i)
+    {
+        if (module->isTopicCompleted(i))
             ++completedTopics;
-        }
     }
 
     return QString::number(completedTopics) + " / " + QString::number(module->getTopicCount()) + " topics completed.";
@@ -71,7 +72,7 @@ QPixmap checkPixmap(int size)
 } // anonymous namespace
 
 ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
-    : QWidget(parent), m_course(course)
+    : QWidget(parent), course(course)
 {
     auto *outerLayout = new QVBoxLayout(this);
     outerLayout->setAlignment(Qt::AlignCenter);
@@ -91,10 +92,11 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
     heading->setFont(hFont);
     outerLayout->addWidget(heading);
 
-    const auto& modules = m_course->getModules();
+    const auto& modules = course->getModules();
 
     // One card-style button per module
-    for (int i = 0; i < static_cast<int>(modules.size()); ++i) {
+    for (int i = 0; i < static_cast<int>(modules.size()); ++i)
+    {
         Module *mod = modules[i];
 
         // Lock logic: module 0 always unlocked, module N unlocked iff module N-1 completed
@@ -104,15 +106,19 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
         auto *card = new QWidget(this);
         card->setFixedWidth(480);
 
-        if (unlocked) {
-            if (completed) {
+        if (unlocked)
+        {
+            if (completed)
+            {
                 card->setStyleSheet("QWidget { border: 2px solid #28a745; border-radius: 8px; "
                                     "background: palette(base); padding: 12px; }");
-            } else {
+            } else
+            {
                 card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
                                     "background: palette(base); padding: 12px; }");
             }
-        } else {
+        } else
+        {
             card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
                                 "background: #e9ecef; padding: 12px; }");
         }
@@ -126,16 +132,19 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
         badge->setFixedSize(40, 40);
         badge->setAlignment(Qt::AlignCenter);
 
-        if (completed) {
+        if (completed)
+        {
             badge->setPixmap(checkPixmap(24));
             badge->setStyleSheet("QLabel { background: #28a745; "
                                  "border-radius: 20px; border: none; padding: 0; }");
-        } else if (unlocked) {
+        } else if (unlocked)
+        {
             badge->setText(QString::number(i + 1));
             badge->setStyleSheet("QLabel { background: #2c7be5; color: white; "
                                  "border-radius: 20px; font-weight: bold; font-size: 16px; "
                                  "border: none; padding: 0; }");
-        } else {
+        } else
+        {
             badge->setPixmap(lockPixmap(24));
             badge->setStyleSheet("QLabel { background: #adb5bd; "
                                  "border-radius: 20px; border: none; padding: 0; }");
@@ -158,16 +167,17 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
         descLabel->setFont(dFont);
 
         // Display how many topics are complete
-        if (unlocked) {
+        if (unlocked)
+        {
             descLabel->setText(completionText(mod));
-        } else {
+        } else
+        {
             descLabel->setText("Locked");
             descLabel->setStyleSheet("QLabel { color: #6c757d; border: none; }");
         }
 
-        if (!unlocked) {
+        if (!unlocked)
             titleLabel->setStyleSheet("QLabel { color: #6c757d; border: none; }");
-        }
 
         textLayout->addWidget(titleLabel);
         textLayout->addWidget(descLabel);
@@ -177,19 +187,18 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
         selectBtn->setMinimumSize(80, 36);
         selectBtn->setEnabled(unlocked);
 
-        if (!unlocked) {
+        if (!unlocked)
             selectBtn->setStyleSheet("QPushButton { background: #cccccc; color: #888888; }");
-        }
 
         connect(selectBtn, &QPushButton::clicked, this, [this, i]() {
             emit moduleSelected(i);
         });
 
-        m_moduleCards.append(card);
-        m_badges.append(badge);
-        m_titles.append(titleLabel);
-        m_descriptions.append(descLabel);
-        m_startButtons.append(selectBtn);
+        moduleCards.append(card);
+        badges.append(badge);
+        titles.append(titleLabel);
+        descriptions.append(descLabel);
+        startButtons.append(selectBtn);
 
         cardLayout->addWidget(badge);
         cardLayout->addLayout(textLayout, 1);
@@ -203,33 +212,36 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
 
 void ModuleOverviewScreen::refreshModuleStates()
 {
-    const auto& modules = m_course->getModules();
+    const auto& modules = course->getModules();
     const int moduleCount = static_cast<int>(modules.size());
 
-    for (int i = 0; i < moduleCount; ++i) {
+    for (int i = 0; i < moduleCount; ++i)
+    {
         Module* mod = modules[i];
         const bool unlocked = (i == 0) || modules[i - 1]->isCompleted();
 
-        QWidget* card = m_moduleCards.value(i, nullptr);
-        QLabel* badge = m_badges.value(i, nullptr);
-        QLabel* titleLabel = m_titles.value(i, nullptr);
-        QLabel* descLabel = m_descriptions.value(i, nullptr);
-        QPushButton* startButton = m_startButtons.value(i, nullptr);
+        QWidget* card = moduleCards.value(i, nullptr);
+        QLabel* badge = badges.value(i, nullptr);
+        QLabel* titleLabel = titles.value(i, nullptr);
+        QLabel* descLabel = descriptions.value(i, nullptr);
+        QPushButton* startButton = startButtons.value(i, nullptr);
 
-        if (card == nullptr || badge == nullptr || titleLabel == nullptr || descLabel == nullptr || startButton == nullptr) {
+        if (card == nullptr || badge == nullptr || titleLabel == nullptr || descLabel == nullptr || startButton == nullptr)
             continue;
-        }
 
-        if (unlocked) {
+        if (unlocked)
+        {
             const bool completed = mod->isCompleted();
-            if (completed) {
+            if (completed)
+            {
                 card->setStyleSheet("QWidget { border: 2px solid #28a745; border-radius: 8px; "
                                     "background: palette(base); padding: 12px; }");
                 badge->setPixmap(checkPixmap(24));
                 badge->setText(QString());
                 badge->setStyleSheet("QLabel { background: #28a745; "
                                      "border-radius: 20px; border: none; padding: 0; }");
-            } else {
+            } else
+            {
                 card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
                                     "background: palette(base); padding: 12px; }");
                 badge->setPixmap(QPixmap());
@@ -243,7 +255,8 @@ void ModuleOverviewScreen::refreshModuleStates()
             descLabel->setText(completionText(mod));
             startButton->setEnabled(true);
             startButton->setStyleSheet("");
-        } else {
+        } else
+        {
             card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
                                 "background: #e9ecef; padding: 12px; }");
             badge->setPixmap(lockPixmap(24));

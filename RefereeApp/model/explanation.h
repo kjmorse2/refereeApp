@@ -1,3 +1,9 @@
+/*
+    @Date: 04/20/2026
+    @Description: The model class for explanation content. Stores and provides access
+                   to explanation slides with associated visual scene paths.
+ */
+
 #ifndef EXPLANATION_H
 #define EXPLANATION_H
 
@@ -9,12 +15,15 @@ class Explanation : public QObject
 {
     Q_OBJECT
 private:
-    struct ExplanationItem {
-        QString text;
-        QString visualPath;
+    /// \brief Structure representing a single explanation slide.
+    struct ExplanationItem
+    {
+        QString text;       ///< The text content of the slide.
+        QString visualPath; ///< The resource path to the visual JSON scene.
     };
 
-    QVector<ExplanationItem> m_items;
+    /// \brief Collection of explanation slides.
+    QVector<ExplanationItem> items;
 public:
     /// \brief Constructs an empty explanation collection.
     explicit Explanation(QObject *parent = nullptr);
@@ -24,19 +33,18 @@ public:
     Explanation(const QJsonArray& json, QObject *parent = nullptr);
 
     /// \brief Returns explanation text by slide index.
-    /// \param index Zero-based slide index.
-    /// \return Explanation sentence text, or empty string when out of range.
+    /// \param index - zero-based slide index
+    /// \return explanation sentence text, or empty string when out of range
     QString getText(int index) const;
 
     /// \brief Returns visual scene resource path by slide index.
-    /// \param index Zero-based slide index.
-    /// \return Qt resource path, or empty string when unset/out of range.
+    /// \param index - zero-based slide index
+    /// \return Qt resource path, or empty string when unset/out of range
     QString getVisualPath(int index) const;
 
-    /// \brief Returns number of explanation slides.
+    /// \brief Returns the number of explanation slides.
+    /// \return number of slides in this explanation
     int getCount() const;
-
-signals:
 };
 
 #endif // EXPLANATION_H

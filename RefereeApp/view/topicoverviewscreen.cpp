@@ -10,7 +10,8 @@ namespace {
 
 QString formatScoreText(const Topic* topic)
 {
-    if (topic == nullptr) {
+    if (topic == nullptr)
+    {
         return "0%";
     }
 
@@ -60,7 +61,7 @@ QPixmap lockPixmap(int size)
 
 }
 
-TopicOverviewScreen::TopicOverviewScreen(Module* module, QWidget *parent) : QWidget(parent), m_module(module)
+TopicOverviewScreen::TopicOverviewScreen(Module* module, QWidget *parent) : QWidget(parent), module(module)
 {
     auto *outerLayout = new QVBoxLayout(this);
     outerLayout->setAlignment(Qt::AlignCenter);
@@ -81,9 +82,10 @@ TopicOverviewScreen::TopicOverviewScreen(Module* module, QWidget *parent) : QWid
     outerLayout->addWidget(heading);
 
     // One card-style button per topic
-    const int topicCount = (m_module != nullptr) ? m_module->getTopicCount() : 0;
-    for (int i = 0; i < topicCount; ++i) {
-        Topic *top = m_module->getTopic(i);
+    const int topicCount = (module != nullptr) ? module->getTopicCount() : 0;
+    for (int i = 0; i < topicCount; ++i)
+    {
+        Topic *top = module->getTopic(i);
 
         auto *card = new QWidget(this);
         card->setFixedWidth(480);
@@ -114,9 +116,9 @@ TopicOverviewScreen::TopicOverviewScreen(Module* module, QWidget *parent) : QWid
         dFont.setPointSize(11);
         descLabel->setFont(dFont);
 
-        m_cards.append(card);
-        m_badges.append(badge);
-        m_scoreLabels.append(descLabel);
+        cards.append(card);
+        badges.append(badge);
+        scoreLabels.append(descLabel);
 
         textLayout->addWidget(titleLabel);
         textLayout->addWidget(descLabel);
@@ -125,7 +127,7 @@ TopicOverviewScreen::TopicOverviewScreen(Module* module, QWidget *parent) : QWid
         auto *selectBtn = new QPushButton("Start", card);
         selectBtn->setMinimumSize(80, 36);
         selectBtn->setProperty("topicIndex", i);
-        m_startButtons.append(selectBtn);
+        startButtons.append(selectBtn);
         connect(selectBtn, &QPushButton::clicked, this, [this, i]() {emit topicSelected(i);});
 
         applyTopicStyle(i);
@@ -142,31 +144,34 @@ TopicOverviewScreen::TopicOverviewScreen(Module* module, QWidget *parent) : QWid
 
 void TopicOverviewScreen::refreshScores()
 {
-    if (m_module == nullptr) {
+    if (module == nullptr)
+    {
         return;
     }
 
-    for (int i = 0; i < m_module->getTopicCount(); ++i) {
+    for (int i = 0; i < module->getTopicCount(); ++i)
+    {
         applyTopicStyle(i);
     }
 }
 
 void TopicOverviewScreen::applyTopicStyle(int index)
 {
-    if (m_module == nullptr || index < 0 || index >= m_module->getTopicCount())
+    if (module == nullptr || index < 0 || index >= module->getTopicCount())
         return;
 
-    Topic* top = m_module->getTopic(index);
-    const bool unlocked = m_module->isTopicUnlocked(index);
-    const bool completed = m_module->isTopicCompleted(index);
-    QWidget* card = m_cards.value(index, nullptr);
-    QLabel* badge = m_badges.value(index, nullptr);
-    QLabel* scoreLabel = m_scoreLabels.value(index, nullptr);
-    QPushButton* startButton = m_startButtons.value(index, nullptr);
+    Topic* top = module->getTopic(index);
+    const bool unlocked = module->isTopicUnlocked(index);
+    const bool completed = module->isTopicCompleted(index);
+    QWidget* card = cards.value(index, nullptr);
+    QLabel* badge = badges.value(index, nullptr);
+    QLabel* scoreLabel = scoreLabels.value(index, nullptr);
+    QPushButton* startButton = startButtons.value(index, nullptr);
     if (!card || !badge || !scoreLabel || !startButton)
         return;
 
-    if (completed) {
+    if (completed)
+    {
         card->setStyleSheet("QWidget { border: 2px solid #28a745; border-radius: 8px; "
                             "background: palette(base); padding: 12px; }");
         badge->setPixmap(checkPixmap(24));
@@ -177,7 +182,8 @@ void TopicOverviewScreen::applyTopicStyle(int index)
         scoreLabel->setText(formatScoreText(top));
         startButton->setEnabled(true);
         startButton->setStyleSheet("");
-    } else if (unlocked) {
+    } else if (unlocked)
+    {
         card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
                             "background: palette(base); padding: 12px; }");
         badge->setPixmap(QPixmap());
@@ -189,7 +195,8 @@ void TopicOverviewScreen::applyTopicStyle(int index)
         scoreLabel->setText(formatScoreText(top));
         startButton->setEnabled(true);
         startButton->setStyleSheet("");
-    } else {
+    } else
+    {
         card->setStyleSheet("QWidget { border: 1px solid #cccccc; border-radius: 8px; "
                             "background: #e9ecef; padding: 12px; }");
         badge->setPixmap(lockPixmap(24));

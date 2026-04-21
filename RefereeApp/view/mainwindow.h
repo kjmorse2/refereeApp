@@ -1,3 +1,9 @@
+/*
+    @Date: 04/20/2026
+    @Description: The main window class managing screen navigation. Creates all screens
+                   via QStackedWidget and wires signal/slot connections for course progression.
+ */
+
 #pragma once
 #include <QMainWindow>
 #include <QStackedWidget>
@@ -14,6 +20,7 @@ class MainWindow : public QMainWindow {
 
 public:
     /// \brief Builds all primary screens and wires navigation between them.
+    /// \param parent - parent widget
     explicit MainWindow(QWidget *parent = nullptr);
 
 private slots:
@@ -33,19 +40,19 @@ private slots:
     void onBackToModuleOverview();
     /// \brief Navigates back to the current module topic overview.
     void onBackToTopicOverview();
-    ///\brief Prompts the user for a file name and saves current course progress to JSON.
+    /// \brief Prompts the user for a file name and saves current course progress to JSON.
     void saveProgress();
     /// \brief Prompts the user to select a file, then loads course/progress data into the application.
     void loadProgress();
 
 private:
-    QStackedWidget *m_stack;
-    StartScreen *m_startScreen;
-    ModuleOverviewScreen *m_moduleOverview;
-    QVector<TopicOverviewScreen*> m_topicOverviews;
-    QVector<ExplanationScreen*> m_explanationScreens;
-    QVector<QuestionScreen*> m_questionScreens;
-    int m_currentModuleIndex;
+    QStackedWidget *stack;
+    StartScreen *startScreen;
+    ModuleOverviewScreen *moduleOverview;
+    QVector<TopicOverviewScreen*> topicOverviews;
+    QVector<ExplanationScreen*> explanationScreens;
+    QVector<QuestionScreen*> questionScreens;
+    int currentModuleIndex;
 
-    Course *m_course;
+    Course *course;
 };
