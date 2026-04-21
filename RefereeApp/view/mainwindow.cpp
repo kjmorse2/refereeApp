@@ -231,11 +231,12 @@ void MainWindow::onBackToTopicOverview()
 
 void MainWindow::saveProgress()
 {
-    QString fileName = QFileDialog::getSaveFileName(this, "Save Progress",
-                                                    "", "JSON Files (*.json);;All Files (*)");
+    QString fileName = QFileDialog::getSaveFileName(this, "Save Progress", "", "JSON Files (*.json);;All Files (*)");
 
     if(fileName.isEmpty())
+    {
         return;
+    }
 
     course->saveProgress(fileName);
     QMessageBox::information(this, "Save Complete", "Progress saved successfully.");
@@ -243,23 +244,13 @@ void MainWindow::saveProgress()
 
 void MainWindow::loadProgress()
 {
-    QString fileName = QFileDialog::getOpenFileName(this, "Load Progress",
-                                                    "", "JSON Files (*.json);All Files (*)");
+    QString fileName = QFileDialog::getOpenFileName(this, "Load Progress", "", "JSON Files (*.json);All Files (*)");
 
     if (fileName.isEmpty())
     {
         return;
     }
 
-    Course* loadedCourse = new Course(fileName, this);
-
-    if (loadedCourse->getModuleCount() == 0)
-    {
-        QMessageBox::warning(this, "Load Failed", "Could not use loaded course data.");
-        loadedCourse->deleteLater();
-        return;
-    }
-
-    course = loadedCourse;
+    course->loadProgress(fileName);
     showModuleOverview();
 }

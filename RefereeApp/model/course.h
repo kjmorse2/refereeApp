@@ -44,6 +44,10 @@ public slots:
     /// \brief Saves the user's progress to a JSON file.
     /// \param filePath Path to the file where progress should be saved.
     void saveProgress(QString filePath);
+
+    /// \brief Loads user progress from a file
+    /// \param QString representing the path to the desired file
+    void loadProgress(const QString& filePath);
 };
 
 #endif // COURSE_H

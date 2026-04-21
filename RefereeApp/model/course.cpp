@@ -86,3 +86,41 @@ void Course::saveProgress(QString filePath)
         file.close();
     }
 }
+
+void Course::loadProgress(const QString& filePath)
+{
+    QFile file(filePath);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        qWarning() << "Could not open progress file:" << filePath;
+        return;
+    }
+
+    QJsonObject courseJson = QJsonDocument::fromJson(file.readAll()).object();
+    file.close();
+
+    if (!courseJson.contains("modules"))
+        return;
+
+    QJsonArray modulesJson = courseJson["modules"].toArray();
+
+    // Iterate by index so we can match saved data to the loaded course structure
+    int moduleCount = qMin((int)modulesJson.size(), (int)modules.size());
+    for (int m = 0; m < moduleCount; ++m)
+    {
+        QJsonArray moduleJson = modulesJson[m].toArray();
+        const vector<Topic*>& topics = modules[m]->getTopics();
+
+        int topicCount = qMin((int)moduleJson.size(), (int)topics.size());
+        for (int t = 0; t < topicCount; ++t)
+        {
+            QJsonObject topicJson = moduleJson[t].toObject();
+
+            // Recover the raw score from the saved accuracy and question count
+            double accuracy = topicJson["score"].toDouble();
+            int questionCount = topics[t]->getQuestionCount();
+            int recoveredScore = qRound(accuracy * questionCount);
+
+            topics[t]->updateScore(recoveredScore);
+        }
+    }
+}
