@@ -73,8 +73,8 @@ private:
     QFrame* fieldCard;
 
     /// \brief Buttons for selecting Team 1 or Team 2 answer choice.
-    QPushButton* callOnTeam1;
-    QPushButton* callOnTeam2;
+    QPushButton* optionButton1;
+    QPushButton* optionButton2;
 
     /// \brief Button for advancing to the next question.
     QPushButton* nextButton;

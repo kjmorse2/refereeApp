@@ -119,21 +119,21 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     auto *teamButtonLayout = new QHBoxLayout();
     teamButtonLayout->setSpacing(16);
 
-    callOnTeam1 = new QPushButton("Team 1", answerCard);
-    callOnTeam1->setObjectName("choiceButton");
-    callOnTeam2 = new QPushButton("Team 2", answerCard);
-    callOnTeam2->setObjectName("choiceButton");
+    optionButton1 = new QPushButton("Team 1", answerCard);
+    optionButton1->setObjectName("choiceButton");
+    optionButton2 = new QPushButton("Team 2", answerCard);
+    optionButton2->setObjectName("choiceButton");
 
-    QFont btnFont = callOnTeam1->font();
+    QFont btnFont = optionButton1->font();
     btnFont.setPointSize(13);
     btnFont.setBold(true);
-    callOnTeam1->setFont(btnFont);
-    callOnTeam2->setFont(btnFont);
-    callOnTeam1->setMinimumHeight(56);
-    callOnTeam2->setMinimumHeight(56);
+    optionButton1->setFont(btnFont);
+    optionButton2->setFont(btnFont);
+    optionButton1->setMinimumHeight(56);
+    optionButton2->setMinimumHeight(56);
 
-    teamButtonLayout->addWidget(callOnTeam1);
-    teamButtonLayout->addWidget(callOnTeam2);
+    teamButtonLayout->addWidget(optionButton1);
+    teamButtonLayout->addWidget(optionButton2);
     bottomLayout->addLayout(teamButtonLayout);
 
     auto *nextRow = new QHBoxLayout();
@@ -151,12 +151,12 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     outerLayout->addWidget(fieldCard);
     outerLayout->addWidget(answerCard);
 
-    connect(callOnTeam1, &QPushButton::clicked, this, [this]()
+    connect(optionButton1, &QPushButton::clicked, this, [this]()
     {
         answerChoiceIndex = 0;
         emit answerChoiceSelected(currentQuestionIndex, 0);
     });
-    connect(callOnTeam2, &QPushButton::clicked, this, [this]()
+    connect(optionButton2, &QPushButton::clicked, this, [this]()
     {
         answerChoiceIndex = 1;
         emit answerChoiceSelected(currentQuestionIndex, 1);
@@ -184,8 +184,8 @@ void QuestionScreen::resetForTopicStart()
     correctAnswerCount = 0;
     hasAnsweredCurrentQuestion = false;
     nextButton->setVisible(false);
-    callOnTeam1->setEnabled(true);
-    callOnTeam2->setEnabled(true);
+    optionButton1->setEnabled(true);
+    optionButton2->setEnabled(true);
 
     updateQuestionContent();
     loadCurrentQuestionScene();
@@ -198,16 +198,16 @@ void QuestionScreen::updateQuestionContent()
     {
         progressLabel->setText("No questions loaded");
         questionTextLabel->setText("Questions for this topic could not be loaded.");
-        callOnTeam1->setText("Team 1");
-        callOnTeam2->setText("Team 2");
+        optionButton1->setText("Team 1");
+        optionButton2->setText("Team 2");
         nextButton->setText("Finish");
         return;
     }
 
     Question* currentQuestion = topic->getQuestion(currentQuestionIndex);
     questionTextLabel->setText(currentQuestion->getQuestionText());
-    callOnTeam1->setText(currentQuestion->getAnswerChoice(0));
-    callOnTeam2->setText(currentQuestion->getAnswerChoice(1));
+    optionButton1->setText(currentQuestion->getAnswerChoice(0));
+    optionButton2->setText(currentQuestion->getAnswerChoice(1));
     progressLabel->setText(QString("Question %1 of %2").arg(currentQuestionIndex + 1).arg(questionCount));
     nextButton->setText((currentQuestionIndex == questionCount - 1) ? "Finish Topic" : "Next Question");
 }
@@ -239,7 +239,7 @@ void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
     const QString feedbackColor = isCorrect ? "#2fb65d" : "#ef5a4c";
     const QString feedbackText = isCorrect ? "Correct" : "Incorrect";
 
-    QPushButton *chosenButton = (answerChoiceIndex == 0) ? callOnTeam1 : callOnTeam2;
+    QPushButton *chosenButton = (answerChoiceIndex == 0) ? optionButton1 : optionButton2;
     flashButton(chosenButton, feedbackColor, feedbackText);
 
     if (isCorrect)
@@ -247,8 +247,8 @@ void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
         ++correctAnswerCount;
     }
 
-    callOnTeam1->setEnabled(false);
-    callOnTeam2->setEnabled(false);
+    optionButton1->setEnabled(false);
+    optionButton2->setEnabled(false);
 
     constexpr int kFeedbackDisplayMs = 1500;
     QTimer::singleShot(kFeedbackDisplayMs, this, [this]()
@@ -274,8 +274,8 @@ void QuestionScreen::onNextClicked()
     else
     {
         hasAnsweredCurrentQuestion = false;
-        callOnTeam1->setEnabled(true);
-        callOnTeam2->setEnabled(true);
+        optionButton1->setEnabled(true);
+        optionButton2->setEnabled(true);
         nextButton->setVisible(false);
         updateQuestionContent();
         loadCurrentQuestionScene();

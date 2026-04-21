@@ -90,7 +90,8 @@ void Course::saveProgress(QString filePath)
 void Course::loadProgress(const QString& filePath)
 {
     QFile file(filePath);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+    {
         qWarning() << "Could not open progress file:" << filePath;
         return;
     }
