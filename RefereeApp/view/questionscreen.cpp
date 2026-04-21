@@ -146,13 +146,14 @@ void QuestionScreen::resetForTopicStart()
 
 void QuestionScreen::flashButton(QPushButton *button, const QString &color, const QString &text)
 {
+    constexpr int kFeedbackDisplayMs = 1500;
     const QString originalText = button->text();
     const QString originalStyle = button->styleSheet();
 
     button->setText(text);
     button->setStyleSheet(QString("QPushButton {background-color: %1; color: white;}").arg(color));
 
-    QTimer::singleShot(1500, this, [button, originalText, originalStyle]()
+    QTimer::singleShot(kFeedbackDisplayMs, this, [button, originalText, originalStyle]()
     {
         button->setText(originalText);
         button->setStyleSheet(originalStyle);
@@ -177,7 +178,11 @@ void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
     callOnTeam1->setEnabled(false);
     callOnTeam2->setEnabled(false);
 
-    nextButton->setVisible(true);
+    constexpr int kFeedbackDisplayMs = 1500;
+    QTimer::singleShot(kFeedbackDisplayMs, this, [this]()
+    {
+        nextButton->setVisible(true);
+    });
 
     if (currentQuestionIndex == topic->getQuestionCount() - 1)
         emit topicScoreUpdateRequested(correctAnswerCount);
