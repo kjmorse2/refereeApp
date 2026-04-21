@@ -80,9 +80,10 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
 
     // Back button
     auto *backBtn = new QPushButton("← Back", this);
-    backBtn->setFixedSize(80, 32);
+    backBtn->setMinimumSize(110, 36);
     connect(backBtn, &QPushButton::clicked, this, &ModuleOverviewScreen::backClicked);
     outerLayout->insertWidget(0, backBtn, 0, Qt::AlignLeft);
+    outerLayout->addStretch(1);
 
     auto *heading = new QLabel("Select a Module", this);
     heading->setAlignment(Qt::AlignCenter);
@@ -207,7 +208,7 @@ ModuleOverviewScreen::ModuleOverviewScreen(Course* course, QWidget *parent)
         outerLayout->addWidget(card, 0, Qt::AlignHCenter);
     }
 
-    outerLayout->addStretch();
+    outerLayout->addStretch(1);
 }
 
 void ModuleOverviewScreen::refreshModuleStates()

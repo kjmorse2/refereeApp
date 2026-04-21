@@ -1,18 +1,21 @@
 #include "questionscreen.h"
 
-#include <QVBoxLayout>
+#include <QDebug>
+#include <QFile>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QSizePolicy>
 #include <QTimer>
-#include <QFile>
-#include <QDebug>
+#include <QVBoxLayout>
 
 QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     : QWidget{parent},
       topic(topic),
       topicIndex(topicIndex)
 {
+    setObjectName("lessonScreen");
+
     currentQuestionIndex = 0;
     answerChoiceIndex = 0;
     correctAnswerCount = 0;
@@ -20,78 +23,134 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     simulationTimeRemainingSeconds = 0.0f;
 
     auto *outerLayout = new QVBoxLayout(this);
-    outerLayout->setSpacing(0);
-    outerLayout->setContentsMargins(0, 0, 0, 0);
+    outerLayout->setContentsMargins(28, 24, 28, 24);
+    outerLayout->setSpacing(18);
 
-    // ── Top section: question text ──────────────────────────────────────────
-    auto *topSection = new QWidget(this);
-    topSection->setObjectName("topSection");
-    topSection->setStyleSheet("#topSection {background: palette(window); "
-                              "border-bottom: 1px solid palette(mid);}");
-    auto *topLayout = new QVBoxLayout(topSection);
-    topLayout->setContentsMargins(24, 20, 24, 20);
+    auto *headerLayout = new QHBoxLayout();
+    headerLayout->setSpacing(12);
 
-    // Back button
-    auto *backBtn = new QPushButton("← Exit Topic", this);
+    auto *backBtn = new QPushButton("< Exit Topic", this);
+    backBtn->setObjectName("secondaryButton");
     connect(backBtn, &QPushButton::clicked, this, &QuestionScreen::backRequested);
-    topLayout->addWidget(backBtn, 0, Qt::AlignLeft);
+    headerLayout->addWidget(backBtn, 0, Qt::AlignLeft | Qt::AlignTop);
+    headerLayout->addStretch();
 
-    questionTextLabel = new QLabel(topSection);
+    auto *titleStack = new QVBoxLayout();
+    titleStack->setSpacing(6);
+
+    auto *eyebrow = new QLabel("MATCH DECISION", this);
+    eyebrow->setObjectName("eyebrowLabel");
+    eyebrow->setAlignment(Qt::AlignCenter);
+
+    auto *heading = new QLabel(topic->getTitle(), this);
+    heading->setObjectName("titleLabel");
+    heading->setAlignment(Qt::AlignCenter);
+    QFont headingFont = heading->font();
+    headingFont.setPointSize(22);
+    headingFont.setBold(true);
+    heading->setFont(headingFont);
+
+    progressLabel = new QLabel(this);
+    progressLabel->setObjectName("progressPill");
+    progressLabel->setAlignment(Qt::AlignCenter);
+
+    titleStack->addWidget(eyebrow, 0, Qt::AlignHCenter);
+    titleStack->addWidget(heading, 0, Qt::AlignHCenter);
+    titleStack->addWidget(progressLabel, 0, Qt::AlignHCenter);
+
+    headerLayout->addLayout(titleStack, 1);
+    headerLayout->addStretch();
+    headerLayout->addSpacing(backBtn->sizeHint().width());
+
+    outerLayout->addLayout(headerLayout);
+
+    auto *questionCard = new QFrame(this);
+    questionCard->setObjectName("lessonCard");
+    auto *questionLayout = new QVBoxLayout(questionCard);
+    questionLayout->setContentsMargins(24, 22, 24, 22);
+    questionLayout->setSpacing(12);
+
+    auto *questionPrompt = new QLabel("Who gets the call?", questionCard);
+    questionPrompt->setObjectName("sectionHeading");
+
+    questionTextLabel = new QLabel(questionCard);
+    questionTextLabel->setObjectName("bodyLabel");
     questionTextLabel->setWordWrap(true);
     questionTextLabel->setAlignment(Qt::AlignCenter);
-    QFont qFont = questionTextLabel->font();
-    qFont.setPointSize(14);
-    questionTextLabel->setFont(qFont);
-    if (topic->getQuestionCount() > 0)
-        questionTextLabel->setText(topic->getQuestion(0)->getQuestionText());
-    topLayout->addWidget(questionTextLabel);
 
-    outerLayout->addWidget(topSection);
+    questionLayout->addWidget(questionPrompt);
+    questionLayout->addWidget(questionTextLabel);
 
-    // ── Middle section: soccer field ────────────────────────────────────────
-    soccerField = new SoccerFieldWidget(this);
-    outerLayout->addWidget(soccerField, 40);
+    fieldCard = new QFrame(this);
+    fieldCard->setObjectName("fieldCard");
+    fieldCard->setMinimumHeight(390);
+    fieldCard->setMaximumHeight(390);
+    auto *fieldLayout = new QVBoxLayout(fieldCard);
+    fieldLayout->setContentsMargins(18, 18, 18, 18);
+    fieldLayout->setSpacing(12);
 
-    // ── Bottom section: team buttons + next ─────────────────────────────────
-    auto *bottomSection = new QWidget(this);
-    bottomSection->setObjectName("bottomSection");
-    bottomSection->setStyleSheet("#bottomSection {background: palette(window); "
-                                 "border-top: 1px solid palette(mid);}");
-    auto *bottomLayout = new QVBoxLayout(bottomSection);
-    bottomLayout->setContentsMargins(24, 20, 24, 20);
+    auto *fieldHeader = new QHBoxLayout();
+    auto *fieldTitle = new QLabel("Live Scenario", fieldCard);
+    fieldTitle->setObjectName("sectionHeading");
+    auto *fieldHint = new QLabel("Study the field before making the call.", fieldCard);
+    fieldHint->setObjectName("supportLabel");
+
+    fieldHeader->addWidget(fieldTitle);
+    fieldHeader->addStretch();
+    fieldHeader->addWidget(fieldHint);
+
+    soccerField = new SoccerFieldWidget(fieldCard);
+    soccerField->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    soccerField->setMinimumHeight(300);
+
+    fieldLayout->addLayout(fieldHeader);
+    fieldLayout->addWidget(soccerField, 1);
+
+    auto *answerCard = new QFrame(this);
+    answerCard->setObjectName("lessonCard");
+    auto *bottomLayout = new QVBoxLayout(answerCard);
+    bottomLayout->setContentsMargins(24, 22, 24, 22);
     bottomLayout->setSpacing(16);
 
-    // Team selection buttons row
+    auto *answerLabel = new QLabel("Make your decision", answerCard);
+    answerLabel->setObjectName("sectionHeading");
+    bottomLayout->addWidget(answerLabel);
+
     auto *teamButtonLayout = new QHBoxLayout();
     teamButtonLayout->setSpacing(16);
 
-    callOnTeam1 = new QPushButton("Team 1", bottomSection);
-    callOnTeam2 = new QPushButton("Team 2", bottomSection);
+    callOnTeam1 = new QPushButton("Team 1", answerCard);
+    callOnTeam1->setObjectName("choiceButton");
+    callOnTeam2 = new QPushButton("Team 2", answerCard);
+    callOnTeam2->setObjectName("choiceButton");
 
     QFont btnFont = callOnTeam1->font();
     btnFont.setPointSize(13);
+    btnFont.setBold(true);
     callOnTeam1->setFont(btnFont);
     callOnTeam2->setFont(btnFont);
-    callOnTeam1->setMinimumHeight(48);
-    callOnTeam2->setMinimumHeight(48);
+    callOnTeam1->setMinimumHeight(56);
+    callOnTeam2->setMinimumHeight(56);
 
     teamButtonLayout->addWidget(callOnTeam1);
     teamButtonLayout->addWidget(callOnTeam2);
     bottomLayout->addLayout(teamButtonLayout);
 
-    // Next button row, pinned to the right
     auto *nextRow = new QHBoxLayout();
     nextRow->addStretch();
 
-    nextButton = new QPushButton("Next", bottomSection);
-    nextButton->setFixedSize(100, 36);
+    nextButton = new QPushButton("Next Question", answerCard);
+    nextButton->setObjectName("primaryButton");
+    nextButton->setMinimumSize(150, 44);
     nextButton->setVisible(false);
     nextRow->addWidget(nextButton);
 
     bottomLayout->addLayout(nextRow);
 
-    outerLayout->addWidget(bottomSection);
-    // Signals / slots
+    outerLayout->addWidget(questionCard);
+    outerLayout->addWidget(fieldCard);
+    outerLayout->addWidget(answerCard);
+
     connect(callOnTeam1, &QPushButton::clicked, this, [this]()
     {
         answerChoiceIndex = 0;
@@ -112,13 +171,7 @@ QuestionScreen::QuestionScreen(Topic* topic, int topicIndex, QWidget *parent)
     connect(soccerField, &SoccerFieldWidget::replayRequested, this, &QuestionScreen::onReplayRequested);
 
     emit questionShuffleRequested();
-
-    if (topic->getQuestionCount() > 0) 
-    {
-        callOnTeam1->setText(topic->getQuestion(0)->getAnswerChoice(0));
-        callOnTeam2->setText(topic->getQuestion(0)->getAnswerChoice(1));
-    }
-
+    updateQuestionContent();
     loadCurrentQuestionScene();
 }
 
@@ -134,14 +187,29 @@ void QuestionScreen::resetForTopicStart()
     callOnTeam1->setEnabled(true);
     callOnTeam2->setEnabled(true);
 
-    if (topic->getQuestionCount() > 0) 
+    updateQuestionContent();
+    loadCurrentQuestionScene();
+}
+
+void QuestionScreen::updateQuestionContent()
+{
+    const int questionCount = topic->getQuestionCount();
+    if (questionCount <= 0)
     {
-        questionTextLabel->setText(topic->getQuestion(0)->getQuestionText());
-        callOnTeam1->setText(topic->getQuestion(0)->getAnswerChoice(0));
-        callOnTeam2->setText(topic->getQuestion(0)->getAnswerChoice(1));
+        progressLabel->setText("No questions loaded");
+        questionTextLabel->setText("Questions for this topic could not be loaded.");
+        callOnTeam1->setText("Team 1");
+        callOnTeam2->setText("Team 2");
+        nextButton->setText("Finish");
+        return;
     }
 
-    loadCurrentQuestionScene();
+    Question* currentQuestion = topic->getQuestion(currentQuestionIndex);
+    questionTextLabel->setText(currentQuestion->getQuestionText());
+    callOnTeam1->setText(currentQuestion->getAnswerChoice(0));
+    callOnTeam2->setText(currentQuestion->getAnswerChoice(1));
+    progressLabel->setText(QString("Question %1 of %2").arg(currentQuestionIndex + 1).arg(questionCount));
+    nextButton->setText((currentQuestionIndex == questionCount - 1) ? "Finish Topic" : "Next Question");
 }
 
 void QuestionScreen::flashButton(QPushButton *button, const QString &color, const QString &text)
@@ -151,7 +219,7 @@ void QuestionScreen::flashButton(QPushButton *button, const QString &color, cons
     const QString originalStyle = button->styleSheet();
 
     button->setText(text);
-    button->setStyleSheet(QString("QPushButton {background-color: %1; color: white;}").arg(color));
+    button->setStyleSheet(QString("QPushButton { background-color: %1; color: white; border: none; }").arg(color));
 
     QTimer::singleShot(kFeedbackDisplayMs, this, [button, originalText, originalStyle]()
     {
@@ -163,17 +231,21 @@ void QuestionScreen::flashButton(QPushButton *button, const QString &color, cons
 void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
 {
     if (hasAnsweredCurrentQuestion)
+    {
         return;
+    }
 
     hasAnsweredCurrentQuestion = true;
-    const QString feedbackColor = isCorrect ? "#28a745" : "#dc3545";
-    const QString feedbackText  = isCorrect ? "Correct"  : "Incorrect";
+    const QString feedbackColor = isCorrect ? "#2fb65d" : "#ef5a4c";
+    const QString feedbackText = isCorrect ? "Correct" : "Incorrect";
 
     QPushButton *chosenButton = (answerChoiceIndex == 0) ? callOnTeam1 : callOnTeam2;
     flashButton(chosenButton, feedbackColor, feedbackText);
 
     if (isCorrect)
+    {
         ++correctAnswerCount;
+    }
 
     callOnTeam1->setEnabled(false);
     callOnTeam2->setEnabled(false);
@@ -185,7 +257,9 @@ void QuestionScreen::onAnswerValidityChecked(bool isCorrect)
     });
 
     if (currentQuestionIndex == topic->getQuestionCount() - 1)
+    {
         emit topicScoreUpdateRequested(correctAnswerCount);
+    }
 }
 
 void QuestionScreen::onNextClicked()
@@ -194,23 +268,22 @@ void QuestionScreen::onNextClicked()
 
     currentQuestionIndex++;
     if (currentQuestionIndex >= topic->getQuestionCount())
+    {
         emit questionsFinished(topicIndex);
+    }
     else
     {
         hasAnsweredCurrentQuestion = false;
         callOnTeam1->setEnabled(true);
         callOnTeam2->setEnabled(true);
         nextButton->setVisible(false);
-        questionTextLabel->setText(topic->getQuestion(currentQuestionIndex)->getQuestionText());
-        callOnTeam1->setText(topic->getQuestion(currentQuestionIndex)->getAnswerChoice(0));
-        callOnTeam2->setText(topic->getQuestion(currentQuestionIndex)->getAnswerChoice(1));
+        updateQuestionContent();
         loadCurrentQuestionScene();
     }
 }
 
 void QuestionScreen::loadCurrentQuestionScene()
 {
-    // Guard against stale index values during transitions.
     if (currentQuestionIndex < 0 || currentQuestionIndex >= topic->getQuestionCount())
     {
         currentSceneBytes.clear();
@@ -219,7 +292,6 @@ void QuestionScreen::loadCurrentQuestionScene()
     }
 
     Question* currentQuestion = topic->getQuestion(currentQuestionIndex);
-    // Visuals are sourced directly from course.json question.visualPath.
     const QString scenePath = (currentQuestion != nullptr) ? currentQuestion->getVisualScenePath() : "";
     if (scenePath.isEmpty())
     {
@@ -275,7 +347,9 @@ void QuestionScreen::onSimulationStep()
 
     simulationTimeRemainingSeconds -= kTimeStepSeconds;
     if (simulationTimeRemainingSeconds <= 0.0f)
-      simulationTimer.stop();
+    {
+        simulationTimer.stop();
+    }
 }
 
 void QuestionScreen::onReplayRequested()

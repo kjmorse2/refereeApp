@@ -1,56 +1,70 @@
 #include "startscreen.h"
 
-#include <QVBoxLayout>
+#include <QFrame>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QVBoxLayout>
 
-StartScreen::StartScreen(QWidget *parent) : QWidget(parent) {
+StartScreen::StartScreen(QWidget *parent) : QWidget(parent)
+{
     auto *layout = new QVBoxLayout(this);
-    layout->setAlignment(Qt::AlignCenter);
-    layout->setSpacing(24);
+    layout->setContentsMargins(28, 28, 28, 28);
+    layout->setSpacing(20);
 
-    auto *title = new QLabel("Soccer Referee\nTraining Program", this);
+    auto *heroCard = new QFrame(this);
+    heroCard->setObjectName("lessonCard");
+    auto *heroLayout = new QVBoxLayout(heroCard);
+    heroLayout->setContentsMargins(36, 36, 36, 36);
+    heroLayout->setSpacing(14);
+
+    auto *eyebrow = new QLabel("SOCCER REFEREE ACADEMY", heroCard);
+    eyebrow->setObjectName("eyebrowLabel");
+    eyebrow->setAlignment(Qt::AlignCenter);
+
+    auto *title = new QLabel("Learn the whistle.\nRead the pitch.", heroCard);
+    title->setObjectName("titleLabel");
     title->setAlignment(Qt::AlignCenter);
     QFont titleFont = title->font();
-    titleFont.setPointSize(28);
+    titleFont.setPointSize(30);
     titleFont.setBold(true);
     title->setFont(titleFont);
 
-    auto *subtitle = new QLabel("Learn the rules of refereeing\nthrough interactive modules.", this);
+    auto *subtitle = new QLabel("Build confidence with quick lessons, visual scenarios, and match-day decisions.", heroCard);
+    subtitle->setObjectName("bodyLabel");
     subtitle->setAlignment(Qt::AlignCenter);
-    QFont subFont = subtitle->font();
-    subFont.setPointSize(13);
-    subtitle->setFont(subFont);
+    subtitle->setWordWrap(true);
 
-    // Start button
-    auto *startBtn = new QPushButton("Begin", this);
-    startBtn->setFixedSize(160, 48);
-    QFont btnFont = startBtn->font();
-    btnFont.setPointSize(13);
-    startBtn->setFont(btnFont);
+    auto *buttonColumn = new QVBoxLayout();
+    buttonColumn->setSpacing(12);
 
-    // Load button
-    auto *loadBtn = new QPushButton("Load Progress", this);
-    loadBtn->setFixedSize(160, 48);
-    loadBtn->setFont(btnFont);
+    auto *startBtn = new QPushButton("Start Training", heroCard);
+    startBtn->setObjectName("primaryButton");
+    startBtn->setMinimumSize(220, 52);
 
-    // Save button
-    auto *saveBtn = new QPushButton("Save Progress", this);
-    saveBtn->setFixedSize(160, 48);
-    saveBtn->setFont(btnFont);
+    auto *loadBtn = new QPushButton("Load Progress", heroCard);
+    loadBtn->setObjectName("secondaryButton");
+    loadBtn->setMinimumSize(220, 48);
+
+    auto *saveBtn = new QPushButton("Save Progress", heroCard);
+    saveBtn->setObjectName("secondaryButton");
+    saveBtn->setMinimumSize(220, 48);
+
+    buttonColumn->addWidget(startBtn, 0, Qt::AlignHCenter);
+    buttonColumn->addWidget(loadBtn, 0, Qt::AlignHCenter);
+    buttonColumn->addWidget(saveBtn, 0, Qt::AlignHCenter);
+
+    heroLayout->addWidget(eyebrow);
+    heroLayout->addWidget(title);
+    heroLayout->addWidget(subtitle);
+    heroLayout->addSpacing(8);
+    heroLayout->addLayout(buttonColumn);
 
     layout->addStretch();
-    layout->addWidget(title);
-    layout->addWidget(subtitle);
-    layout->addSpacing(16);
-    layout->addWidget(startBtn, 0, Qt::AlignCenter);
-    layout->addWidget(loadBtn, 0, Qt::AlignCenter);
-    layout->addWidget(saveBtn, 0, Qt::AlignCenter);
+    layout->addWidget(heroCard, 0, Qt::AlignCenter);
     layout->addStretch();
 
     connect(startBtn, &QPushButton::clicked, this, &StartScreen::startClicked);
-
     connect(loadBtn, &QPushButton::clicked, this, &StartScreen::loadClicked);
-
     connect(saveBtn, &QPushButton::clicked, this, &StartScreen::saveClicked);
 }

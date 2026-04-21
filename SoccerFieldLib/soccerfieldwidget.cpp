@@ -134,8 +134,7 @@ SoccerFieldWidget::SoccerFieldWidget(QWidget *parent)
         applyReplayButtonEnabledState();
     });
 
-    m_replayButton->setFixedHeight(30);
-    m_replayButton->setFixedWidth(92);
+    m_replayButton->setMinimumHeight(38);
     applyReplayButtonEnabledState();
     connect(m_replayButton, &QPushButton::clicked, this, &SoccerFieldWidget::replayRequested);
 }
@@ -367,6 +366,8 @@ void SoccerFieldWidget::resizeEvent(QResizeEvent* event)
     QWidget::resizeEvent(event);
 
     constexpr int margin = 14;
+    const QSize buttonSize = m_replayButton->sizeHint().expandedTo(QSize(120, 38));
+    m_replayButton->resize(buttonSize);
     const int x = width() - m_replayButton->width() - margin;
     const int y = margin;
     m_replayButton->move(qMax(0, x), qMax(0, y));

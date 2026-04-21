@@ -12,6 +12,7 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QTimer>
+#include <QFrame>
 #include "../model/topic.h"
 #include "../../SoccerFieldLib/soccerfieldwidget.h"
 
@@ -62,8 +63,14 @@ private:
     /// \brief Label widget displaying the question text.
     QLabel* questionTextLabel;
 
+    /// \brief Progress label showing the current quiz position.
+    QLabel* progressLabel;
+
     /// \brief Widget displaying soccer field visual scenes.
     SoccerFieldWidget* soccerField;
+
+    /// \brief Card containing the soccer field visual.
+    QFrame* fieldCard;
 
     /// \brief Buttons for selecting Team 1 or Team 2 answer choice.
     QPushButton* callOnTeam1;
@@ -98,6 +105,9 @@ private:
 
     /// \brief Reloads current scene and replays from start.
     void onReplayRequested();
+
+    /// \brief Refreshes question text, answers, and progress label.
+    void updateQuestionContent();
 
     /// \brief Timer controlling scene simulation playback.
     QTimer simulationTimer;

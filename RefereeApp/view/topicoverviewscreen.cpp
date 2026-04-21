@@ -69,9 +69,10 @@ TopicOverviewScreen::TopicOverviewScreen(Module* module, QWidget *parent) : QWid
 
     // Back button
     auto *backBtn = new QPushButton("← Back", this);
-    backBtn->setFixedSize(80, 32);
+    backBtn->setMinimumSize(110, 36);
     connect(backBtn, &QPushButton::clicked, this, &TopicOverviewScreen::backClicked);
     outerLayout->addWidget(backBtn, 0, Qt::AlignLeft);
+    outerLayout->addStretch(1);
 
     auto *heading = new QLabel("Select a topic", this);
     heading->setAlignment(Qt::AlignCenter);
@@ -139,7 +140,7 @@ TopicOverviewScreen::TopicOverviewScreen(Module* module, QWidget *parent) : QWid
         outerLayout->addWidget(card, 0, Qt::AlignHCenter);
     }
 
-    outerLayout->addStretch();
+    outerLayout->addStretch(1);
 }
 
 void TopicOverviewScreen::refreshScores()

@@ -1,52 +1,128 @@
 #include "explanationscreen.h"
 
-#include <QVBoxLayout>
+#include <QDebug>
+#include <QFile>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
-#include <QFile>
-#include <QDebug>
+#include <QSizePolicy>
+#include <QVBoxLayout>
 
 ExplanationScreen::ExplanationScreen(Topic* topic, int topicIndex, QWidget *parent)
     : QWidget(parent),
       topic(topic),
       topicIndex(topicIndex)
 {
+    setObjectName("lessonScreen");
+
     auto *outerLayout = new QVBoxLayout(this);
-    outerLayout->setAlignment(Qt::AlignCenter);
-    outerLayout->setSpacing(20);
+    outerLayout->setContentsMargins(28, 24, 28, 24);
+    outerLayout->setSpacing(18);
 
-    // Back button
-    auto *backBtn = new QPushButton("← Exit Topic", this);
+    auto *headerLayout = new QHBoxLayout();
+    headerLayout->setSpacing(12);
+
+    auto *backBtn = new QPushButton("< Exit Topic", this);
+    backBtn->setObjectName("secondaryButton");
     connect(backBtn, &QPushButton::clicked, this, &ExplanationScreen::backRequested);
-    outerLayout->addWidget(backBtn, 0, Qt::AlignLeft);
+    headerLayout->addWidget(backBtn, 0, Qt::AlignLeft | Qt::AlignTop);
+    headerLayout->addStretch();
 
-    auto *heading = new QLabel("Explanation", this);
+    auto *titleStack = new QVBoxLayout();
+    titleStack->setSpacing(6);
+
+    auto *eyebrow = new QLabel("TRAINING DRILL", this);
+    eyebrow->setObjectName("eyebrowLabel");
+    eyebrow->setAlignment(Qt::AlignCenter);
+
+    auto *heading = new QLabel(topic->getTitle(), this);
+    heading->setObjectName("titleLabel");
     heading->setAlignment(Qt::AlignCenter);
-    QFont hFont = heading->font();
-    hFont.setPointSize(20);
-    hFont.setBold(true);
-    heading->setFont(hFont);
-    outerLayout->addWidget(heading);
+    QFont headingFont = heading->font();
+    headingFont.setPointSize(22);
+    headingFont.setBold(true);
+    heading->setFont(headingFont);
+
+    progressLabel = new QLabel(this);
+    progressLabel->setObjectName("progressPill");
+    progressLabel->setAlignment(Qt::AlignCenter);
+
+    titleStack->addWidget(eyebrow, 0, Qt::AlignHCenter);
+    titleStack->addWidget(heading, 0, Qt::AlignHCenter);
+    titleStack->addWidget(progressLabel, 0, Qt::AlignHCenter);
+
+    headerLayout->addLayout(titleStack, 1);
+    headerLayout->addStretch();
+    headerLayout->addSpacing(backBtn->sizeHint().width());
+
+    outerLayout->addLayout(headerLayout);
 
     currentSlideIndex = 0;
     simulationTimeRemainingSeconds = 0.0f;
 
-    textLabel = new QLabel(this);
+    auto *textCard = new QFrame(this);
+    textCard->setObjectName("lessonCard");
+    auto *textLayout = new QVBoxLayout(textCard);
+    textLayout->setContentsMargins(24, 22, 24, 22);
+    textLayout->setSpacing(12);
+
+    auto *textTitle = new QLabel("Play Breakdown", textCard);
+    textTitle->setObjectName("sectionHeading");
+
+    textLabel = new QLabel(textCard);
+    textLabel->setObjectName("bodyLabel");
     textLabel->setWordWrap(true);
-    textLabel->setText(topic->getExplanation()->getText(currentSlideIndex));
+    textLabel->setAlignment(Qt::AlignLeft | Qt::AlignTop);
 
-    soccerField = new SoccerFieldWidget(this);
+    textLayout->addWidget(textTitle);
+    textLayout->addWidget(textLabel);
 
-    nextButton = new QPushButton("Next", this);
+    fieldCard = new QFrame(this);
+    fieldCard->setObjectName("fieldCard");
+    fieldCard->setMinimumHeight(410);
+    fieldCard->setMaximumHeight(410);
+    auto *fieldLayout = new QVBoxLayout(fieldCard);
+    fieldLayout->setContentsMargins(18, 18, 18, 18);
+    fieldLayout->setSpacing(12);
 
-    outerLayout->addWidget(textLabel);
-    outerLayout->addWidget(soccerField, 1);
-    outerLayout->addWidget(nextButton);
+    auto *fieldHeader = new QHBoxLayout();
+    auto *fieldTitle = new QLabel("Scenario Replay", fieldCard);
+    fieldTitle->setObjectName("sectionHeading");
+    auto *fieldHint = new QLabel("Watch the positioning on the pitch.", fieldCard);
+    fieldHint->setObjectName("supportLabel");
+
+    fieldHeader->addWidget(fieldTitle);
+    fieldHeader->addStretch();
+    fieldHeader->addWidget(fieldHint);
+
+    soccerField = new SoccerFieldWidget(fieldCard);
+    soccerField->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    soccerField->setMinimumHeight(320);
+
+    fieldLayout->addLayout(fieldHeader);
+    fieldLayout->addWidget(soccerField, 1);
+
+    actionCard = new QFrame(this);
+    actionCard->setObjectName("lessonCard");
+    auto *actionRow = new QHBoxLayout(actionCard);
+    actionRow->setContentsMargins(20, 16, 20, 16);
+    actionRow->addStretch();
+
+    nextButton = new QPushButton("Next Play", actionCard);
+    nextButton->setObjectName("primaryButton");
+    actionRow->addWidget(nextButton);
+
+    outerLayout->addStretch(1);
+    outerLayout->addWidget(textCard);
+    outerLayout->addWidget(fieldCard);
+    outerLayout->addWidget(actionCard);
+    outerLayout->addStretch(1);
 
     connect(nextButton, &QPushButton::clicked, this, &ExplanationScreen::onNextClicked);
     connect(&simulationTimer, &QTimer::timeout, this, &ExplanationScreen::onSimulationStep);
     connect(soccerField, &SoccerFieldWidget::replayRequested, this, &ExplanationScreen::onReplayRequested);
 
+    updateSlideContent();
     loadCurrentExplanationScene();
 }
 
@@ -54,7 +130,7 @@ void ExplanationScreen::resetForTopicStart()
 {
     simulationTimer.stop();
     currentSlideIndex = 0;
-    textLabel->setText(topic->getExplanation()->getText(currentSlideIndex));
+    updateSlideContent();
     loadCurrentExplanationScene();
 }
 
@@ -63,11 +139,33 @@ void ExplanationScreen::onNextClicked()
     simulationTimer.stop();
     currentSlideIndex++;
     if (currentSlideIndex >= topic->getExplanation()->getCount())
+    {
         emit explanationsFinished(topicIndex);
+    }
     else
     {
-        textLabel->setText(topic->getExplanation()->getText(currentSlideIndex));
+        updateSlideContent();
         loadCurrentExplanationScene();
+    }
+}
+
+void ExplanationScreen::updateSlideContent()
+{
+    const int slideCount = topic->getExplanation()->getCount();
+    textLabel->setText(topic->getExplanation()->getText(currentSlideIndex));
+    const bool hasVisual = !topic->getExplanation()->getVisualPath(currentSlideIndex).isEmpty();
+    fieldCard->setVisible(hasVisual);
+    actionCard->setContentsMargins(0, hasVisual ? 0 : 8, 0, 0);
+
+    if (slideCount > 0)
+    {
+        progressLabel->setText(QString("Slide %1 of %2").arg(currentSlideIndex + 1).arg(slideCount));
+        nextButton->setText((currentSlideIndex == slideCount - 1) ? "Start Questions" : "Next Play");
+    }
+    else
+    {
+        progressLabel->setText("No slides loaded");
+        nextButton->setText("Start Questions");
     }
 }
 
@@ -77,16 +175,20 @@ void ExplanationScreen::loadCurrentExplanationScene()
     if (scenePath.isEmpty())
     {
         currentSceneBytes.clear();
+        fieldCard->setVisible(false);
         soccerField->setReplayEnabled(false);
         soccerField->refresh();
         return;
     }
+
+    fieldCard->setVisible(true);
 
     QFile sceneFile(scenePath);
     if (!sceneFile.open(QIODevice::ReadOnly))
     {
         qWarning() << "Failed to open explanation scene" << scenePath;
         currentSceneBytes.clear();
+        fieldCard->setVisible(false);
         soccerField->setReplayEnabled(false);
         return;
     }
@@ -98,6 +200,7 @@ void ExplanationScreen::loadCurrentExplanationScene()
     {
         qWarning() << "Failed to load explanation scene" << scenePath << errorMessage;
         currentSceneBytes.clear();
+        fieldCard->setVisible(false);
         soccerField->setReplayEnabled(false);
         return;
     }
@@ -128,7 +231,9 @@ void ExplanationScreen::onSimulationStep()
 
     simulationTimeRemainingSeconds -= kTimeStepSeconds;
     if (simulationTimeRemainingSeconds <= 0.0f)
+    {
         simulationTimer.stop();
+    }
 }
 
 void ExplanationScreen::onReplayRequested()

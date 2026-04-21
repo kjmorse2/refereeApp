@@ -12,6 +12,7 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QTimer>
+#include <QFrame>
 #include "../model/topic.h"
 #include "../../SoccerFieldLib/soccerfieldwidget.h"
 
@@ -56,8 +57,17 @@ private:
     /// \brief Label widget displaying explanation text.
     QLabel* textLabel;
 
+    /// \brief Progress label showing current explanation slide.
+    QLabel* progressLabel;
+
     /// \brief Widget for displaying soccer field visual scenes.
     SoccerFieldWidget* soccerField;
+
+    /// \brief Card containing the soccer field so its size stays stable.
+    QFrame* fieldCard;
+
+    /// \brief Separate footer card containing the advance action.
+    QFrame* actionCard;
 
     /// \brief Button for advancing to the next slide.
     QPushButton* nextButton;
@@ -75,6 +85,8 @@ private:
     void loadCurrentExplanationScene();
     /// \brief Starts timer-driven playback for the loaded scene.
     void startScenePlayback();
+    /// \brief Refreshes slide text/progress labels for the current index.
+    void updateSlideContent();
 };
 
 #endif // EXPLANATIONSCREEN_H
