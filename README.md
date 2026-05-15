@@ -1,15 +1,21 @@
 # Soccer Referee Training App
 ## Authors: 
-[kjmorse2]<https://github.com/kjmorse2>
-[jughkoop]<https://github.com/jughkoop>
-[BrianGKelelr]<https://github.com/BrianGKelelr>
-[iansmith1112]<https://github.com/iansmith1112>
-[ugiravi]<https://github.com/ugiravi>
-[23August-Harvey]<https://github.com/23August-Harvey>
+[kjmorse2](https://github.com/kjmorse2)
+
+[jughkoop](https://github.com/jughkoop)
+
+[BrianGKelelr](https://github.com/BrianGKelelr)
+
+[iansmith1112](https://github.com/iansmith1112)
+
+[ugiravi](https://github.com/ugiravi)
+
+[23August-Harvey](https://github.com/23August-Harvey)
+
 
 The final project of CS3505 at the University of Utah
 
-### [Demonstration Video]<https://www.youtube.com/watch?v=Suk7HN3Qqk4>
+### [Demonstration Video](https://www.youtube.com/watch?v=Suk7HN3Qqk4)
 
 This app, while not finished, contains the framework to teach the rules of soccer in the context of learning to referee the sport. It contains a subset of topics, as well as a visualization system to help teach different rules and concepts, as well as provide visual aides for questions.
 
